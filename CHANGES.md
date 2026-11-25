@@ -1,6 +1,22 @@
 # ISP Website Redesign — Change Log (`CHANGES.md`)
 
-This document records all content, navigation, layout, search, and Faculty Explorer changes implemented from Raphael's user-testing session (`2026-11-23`) and the follow-up unified navigation and sticky categories refinement (`2026-11-24`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, and `docs/screenshots/after-2026-11-24/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-11-25`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, and `docs/screenshots/after-2026-11-25/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+
+---
+
+## 2026-11-25 Update — Homepage Hero Image Replacement
+
+- **Replaced Homepage Hero Image (`redesign/assets/pitt-campus.jpg`, `redesign/src/pages/index.html`, `redesign/index.html`):**
+  - Swapped the previous Cathedral of Learning walkway image (`680×350`) with the user-provided Information Sciences Building photo (`300×300`, 1:1 square).
+  - Updated the image's `alt` text to accurately describe the new photo (*"Exterior of the Information Sciences Building at the University of Pittsburgh, framed by trees with the spire of Heinz Memorial Chapel visible in the background."*) and updated intrinsic `width="300" height="300"` attributes while keeping the prototype permission-review notice intact.
+- **Responsive 1:1 Framing & Cache-Busting (`redesign/assets/styles.css`, `redesign/scripts/build.py`):**
+  - Updated `.hero-figure` and `.photo-frame img` to render at a balanced `1:1` aspect ratio (`max-width: 390px` right-aligned on desktop, `max-width: 320px` centered on mobile `<= 760px`, and `max-width: 280px` on `<= 420px`) inside the Pitt Gold 45° offset frame so the entire building remains uncropped with zero horizontal overflow down to 320px.
+  - Added `pitt-campus.jpg` to the SHA-256 `?v=` cache-busting list in `redesign/scripts/build.py` so returning visitors load the new photo immediately.
+- **Verification Screenshots (`docs/screenshots/after-2026-11-25/`):**
+  - `docs/screenshots/after-2026-11-25/01-home-desktop-1440.png` (full-page desktop `1440×900`)
+  - `docs/screenshots/after-2026-11-25/02-home-hero-desktop-1440.png` (above-the-fold desktop hero `1440×900`)
+  - `docs/screenshots/after-2026-11-25/03-home-mobile-375.png` (mobile `375×812`)
+  - `docs/screenshots/after-2026-11-25/04-home-mobile-320.png` (small mobile `320×568`)
 
 ---
 
