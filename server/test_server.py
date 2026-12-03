@@ -65,6 +65,7 @@ class SocialNavServerTests(unittest.TestCase):
         self.assertEqual(admin_html.status_code, 200)
         self.assertIn('href="/assets/styles.css"', admin_html.text)
         self.assertIn('href="/assets/social-nav.css"', admin_html.text)
+        self.assertIn("'X-Admin-Token': tok", admin_html.text)
 
         admin_sub = self.client.get('/ISP-Website-Redesign/admin/social')
         self.assertEqual(admin_sub.status_code, 200)
@@ -179,6 +180,13 @@ class SocialNavServerTests(unittest.TestCase):
         # Unauthenticated admin overview rejected
         unauth = self.client.get('/api/social/admin/overview')
         self.assertEqual(unauth.status_code, 401)
+
+        overview = self.client.get(
+            '/api/social/admin/overview',
+            headers={'X-Admin-Token': 'secret-admin-token'},
+        )
+        self.assertEqual(overview.status_code, 200)
+        self.assertEqual(overview.json()['total_events'], 0)
 
         # Submit freshness flag (below threshold=2 until 2nd session or admin confirmation)
         f1 = self.client.post(

@@ -99,11 +99,11 @@ def _render_admin_html(api_base: str, site_prefix: str = '/') -> str:
 <main id="main" tabindex="-1">
 <section class="page-heading"><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{site_prefix}index.html">Home</a> / <span aria-current="page">Social Navigation Moderation</span></nav><h1>Social Navigation Moderation</h1><p>Review crowdsourced course freshness flags, approve or reject peer navigation tips, and export anonymized telemetry snapshots.</p></div></section>
 <section class="section wrap prose">
-<div class="notice"><strong>Access notice.</strong> This moderation console requires the Replit <code>ADMIN_TOKEN</code> secret. All analytics exclude IPs, cookies, and unverified free-text search strings.</div>
+<div class="notice"><strong>Access notice.</strong> Enter the <code>ADMIN_TOKEN</code> configured for this deployment. All analytics exclude IPs, cookies, and unverified free-text search strings.</div>
 <form id="admin-auth-form" class="social-admin-auth">
 <label for="admin-token-input">Admin moderation token</label>
 <div class="search-input-row">
-<input type="password" id="admin-token-input" name="token" autocomplete="off" placeholder="Enter ADMIN_TOKEN secret">
+<input type="password" id="admin-token-input" autocomplete="off" placeholder="Enter ADMIN_TOKEN secret">
 <button type="submit" class="button">Sign in &amp; load queue</button>
 <button type="button" id="admin-export-btn" class="button button-secondary" hidden>Export JSON summary</button>
 </div>
@@ -119,7 +119,7 @@ def _render_admin_html(api_base: str, site_prefix: str = '/') -> str:
 </div>
 </section>
 </main>
-<footer><div class="wrap"><p><strong>Intelligent Systems Program</strong> · Social Navigation Replit Pilot · Moderation Console</p></div></footer>
+<footer><div class="wrap"><p><strong>Intelligent Systems Program</strong> · Social Navigation Pilot · Moderation Console</p></div></footer>
 <script>
 (() => {{
   const meta = document.querySelector('meta[name="social-api-base"]');
@@ -139,7 +139,7 @@ def _render_admin_html(api_base: str, site_prefix: str = '/') -> str:
 
   function getHeaders() {{
     const tok = (tokenInput.value || '').trim();
-    return {{ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }};
+    return {{ 'Content-Type': 'application/json', 'X-Admin-Token': tok }};
   }}
 
   async function loadOverview() {{
