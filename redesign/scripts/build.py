@@ -10,6 +10,7 @@ import json
 from render_people import render as render_people_page
 import render_courses
 import build_search_index
+import build_social_targets
 import snapshot_content
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,9 +35,10 @@ PAGES.update(snapshot_content.pages())
 IMPORTED_BODIES = snapshot_content.bodies()
 IMPORTED_PARENTS = snapshot_content.parents()
 
-# Keep src/pages/courses.html and assets/search-index.json fresh on every build.
+# Keep src/pages/courses.html, assets/search-index.json, and social nav assets fresh on every build.
 render_courses.write_page_fragment()
 build_search_index.write_search_index()
+build_social_targets.write_social_assets()
 
 NAV = ['about', 'academics', 'courses', 'funding', 'admissions', 'people', 'research', 'events', 'news', 'resources']
 NAV_LABELS = {
@@ -191,7 +193,11 @@ for slug, (title, description) in PAGES.items():
         template = template.replace('{{' + key + '}}', value)
 
     # Keep returning visitors on matching markup, behavior and styles after a build.
-    for asset in ('styles.css', 'main.js', 'search.js', 'search-index.json', 'people.css', 'people.js', 'courses.js', 'pitt-campus.jpg'):
+    for asset in (
+        'styles.css', 'main.js', 'search.js', 'search-index.json',
+        'social-nav.css', 'social-nav.js', 'social-targets.json', 'social-demo.json',
+        'people.css', 'people.js', 'courses.js', 'pitt-campus.jpg',
+    ):
         asset_path = ROOT / 'assets' / asset
         if asset_path.exists():
             version = hashlib.sha256(asset_path.read_bytes()).hexdigest()[:12]
@@ -203,6 +209,7 @@ subprocess.run([sys.executable, str(ROOT / 'scripts/test_navigation.py')], check
 subprocess.run([sys.executable, str(ROOT / 'scripts/test_people.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/test_courses.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/test_search.py')], check=True)
+subprocess.run([sys.executable, str(ROOT / 'scripts/test_social_nav.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/check.py')], check=True)
 
 dist = ROOT / 'dist'

@@ -1,2 +1,8 @@
 __pycache__/
+*.pyc
 redesign/dist/
+server/data/*.db
+server/data/*.db-*
+.env
+.pythonlibs/
+.upm/

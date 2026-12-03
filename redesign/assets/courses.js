@@ -5,11 +5,16 @@ if (courseDirectory) {
   const degreeSelect = courseDirectory.querySelector('#course-degree');
   const trackSelect = courseDirectory.querySelector('#course-track');
   const groupSelect = courseDirectory.querySelector('#course-group');
+  const sortSelect = courseDirectory.querySelector('#course-sort');
   const resetBtn = courseDirectory.querySelector('#course-reset');
   const emptyBox = courseDirectory.querySelector('#course-empty');
   const emptyResetBtn = courseDirectory.querySelector('#course-empty-reset');
   const countEl = courseDirectory.querySelector('#course-count');
+  const tbody = courseDirectory.querySelector('#course-results');
   const rows = [...courseDirectory.querySelectorAll('tr.course-row[data-course-code]')];
+  rows.forEach((row, idx) => {
+    row.dataset.catalogOrder = String(idx);
+  });
 
   // Normalize hyphens, punctuation, and diacritics so "ISSP-2170" === "issp 2170" === "ISSP 2170".
   const normalize = (value) =>
@@ -35,6 +40,7 @@ if (courseDirectory) {
     const degree = params.get('degree') || params.get('program') || '';
     const track = params.get('track') || '';
     const group = params.get('group') || '';
+    const sort = params.get('sort') || '';
 
     if (searchInput && q) searchInput.value = q;
     if (degreeSelect && degree) {
@@ -57,12 +63,19 @@ if (courseDirectory) {
       );
       if (opt) groupSelect.value = opt.value;
     }
+    if (sortSelect && sort) {
+      const opt = [...sortSelect.options].find(
+        (o) => o.value.toLowerCase() === sort.toLowerCase()
+      );
+      if (opt) sortSelect.value = opt.value;
+    }
   }
 
   function filterCourses() {
     const degreeVal = degreeSelect ? degreeSelect.value : '';
     const trackVal = trackSelect ? trackSelect.value : '';
     const groupVal = groupSelect ? groupSelect.value : '';
+    const sortVal = sortSelect ? sortSelect.value : '';
     const rawQuery = searchInput ? searchInput.value.trim() : '';
     const terms = normalize(rawQuery).split(' ').filter(Boolean);
 
@@ -84,6 +97,26 @@ if (courseDirectory) {
       if (show) visibleCount += 1;
     }
 
+    if (tbody) {
+      const sorted = [...rows].sort((a, b) => {
+        if (sortVal === 'popular') {
+          const diff =
+            Number(b.dataset.peerScore || 0) - Number(a.dataset.peerScore || 0);
+          if (diff !== 0) return diff;
+        } else if (sortVal === 'code') {
+          return (a.dataset.courseCode || '').localeCompare(
+            b.dataset.courseCode || '',
+            'en'
+          );
+        }
+        return (
+          Number(a.dataset.catalogOrder || 0) -
+          Number(b.dataset.catalogOrder || 0)
+        );
+      });
+      sorted.forEach((row) => tbody.append(row));
+    }
+
     if (emptyBox) {
       emptyBox.hidden = visibleCount !== 0;
     }
@@ -93,6 +126,8 @@ if (courseDirectory) {
         degreeVal ? `Degree: ${degreeVal}` : '',
         trackVal ? `Track: ${trackVal}` : '',
         groupVal ? `Group: ${groupVal}` : '',
+        sortVal === 'popular' ? 'Sorted: Most explored by peers' : '',
+        sortVal === 'code' ? 'Sorted: Code A–Z' : '',
         rawQuery ? `Search: “${rawQuery}”` : '',
       ].filter(Boolean);
       const suffix = activeFilters.length
@@ -109,6 +144,7 @@ if (courseDirectory) {
     if (degreeSelect) degreeSelect.value = '';
     if (trackSelect) trackSelect.value = '';
     if (groupSelect) groupSelect.value = '';
+    if (sortSelect) sortSelect.value = '';
     filterCourses();
     if (searchInput) searchInput.focus();
   }
@@ -121,11 +157,16 @@ if (courseDirectory) {
     searchInput.addEventListener('input', filterCourses);
     searchInput.addEventListener('change', filterCourses);
   }
-  for (const select of [degreeSelect, trackSelect, groupSelect]) {
+  for (const select of [degreeSelect, trackSelect, groupSelect, sortSelect]) {
     if (select) select.addEventListener('change', filterCourses);
   }
   if (resetBtn) resetBtn.addEventListener('click', resetFilters);
   if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+  document.addEventListener('isp:social-updated', () => {
+    if (sortSelect && sortSelect.value === 'popular') {
+      filterCourses();
+    }
+  });
 
   readUrlParams();
   filterCourses();

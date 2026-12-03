@@ -1,0 +1,909 @@
+{
+  "version": 1,
+  "is_demo": true,
+  "notice": "Simulated usability-pilot dataset for walkthrough evaluation. Interactions in Demo Mode are never written to the database.",
+  "cohorts": {
+    "all": {
+      "items": {
+        "guide:registration": {
+          "views": 38,
+          "saves": 14,
+          "helpful": 19,
+          "score": 104,
+          "level": "high",
+          "label": "High peer activity (simulated)",
+          "cohort_hint": "all"
+        },
+        "guide:permissions": {
+          "views": 31,
+          "saves": 11,
+          "helpful": 15,
+          "score": 83,
+          "level": "high",
+          "label": "High peer activity (simulated)",
+          "cohort_hint": "all"
+        },
+        "guide:travel-grants": {
+          "views": 24,
+          "saves": 12,
+          "helpful": 14,
+          "score": 76,
+          "level": "medium",
+          "label": "Active this month (simulated)",
+          "cohort_hint": "all"
+        },
+        "guide:aar": {
+          "views": 18,
+          "saves": 6,
+          "helpful": 9,
+          "score": 48,
+          "level": "medium",
+          "label": "Active this month (simulated)",
+          "cohort_hint": "all"
+        },
+        "guide:pche": {
+          "views": 14,
+          "saves": 5,
+          "helpful": 7,
+          "score": 38,
+          "level": "low",
+          "label": "Growing interest (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:infsci-2440": {
+          "views": 42,
+          "saves": 18,
+          "helpful": 12,
+          "score": 102,
+          "level": "high",
+          "label": "Frequently explored (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:issp-2071": {
+          "views": 35,
+          "saves": 16,
+          "helpful": 11,
+          "score": 89,
+          "level": "high",
+          "label": "2026\u20132027 core highlight (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:infsci-2595": {
+          "views": 33,
+          "saves": 15,
+          "helpful": 10,
+          "score": 83,
+          "level": "high",
+          "label": "Frequently explored (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:issp-2078": {
+          "views": 29,
+          "saves": 14,
+          "helpful": 9,
+          "score": 75,
+          "level": "medium",
+          "label": "New 2026\u20132027 elective (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:issp-2170": {
+          "views": 25,
+          "saves": 11,
+          "helpful": 8,
+          "score": 63,
+          "level": "medium",
+          "label": "Active course (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:issp-2180": {
+          "views": 21,
+          "saves": 9,
+          "helpful": 6,
+          "score": 51,
+          "level": "medium",
+          "label": "Check enrollment plan (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:biost-2142": {
+          "views": 19,
+          "saves": 8,
+          "helpful": 7,
+          "score": 49,
+          "level": "medium",
+          "label": "Updated stats theory (simulated)",
+          "cohort_hint": "all"
+        },
+        "course:issp-2083": {
+          "views": 17,
+          "saves": 8,
+          "helpful": 6,
+          "score": 45,
+          "level": "low",
+          "label": "BMI core path (simulated)",
+          "cohort_hint": "all"
+        },
+        "person:peter-brusilovsky": {
+          "views": 34,
+          "saves": 14,
+          "helpful": 0,
+          "score": 62,
+          "level": "high",
+          "label": "Frequently viewed (simulated)",
+          "cohort_hint": "all"
+        },
+        "person:diane-litman": {
+          "views": 29,
+          "saves": 13,
+          "helpful": 0,
+          "score": 55,
+          "level": "high",
+          "label": "Frequently viewed (simulated)",
+          "cohort_hint": "all"
+        },
+        "person:milos-hauskrecht": {
+          "views": 23,
+          "saves": 10,
+          "helpful": 0,
+          "score": 43,
+          "level": "medium",
+          "label": "Active faculty profile (simulated)",
+          "cohort_hint": "all"
+        },
+        "person:adriana-kovashka": {
+          "views": 20,
+          "saves": 9,
+          "helpful": 0,
+          "score": 38,
+          "level": "medium",
+          "label": "Active faculty profile (simulated)",
+          "cohort_hint": "all"
+        },
+        "person:kevin-ashley": {
+          "views": 18,
+          "saves": 8,
+          "helpful": 0,
+          "score": 34,
+          "level": "medium",
+          "label": "Active faculty profile (simulated)",
+          "cohort_hint": "all"
+        },
+        "person:yanshan-wang": {
+          "views": 17,
+          "saves": 7,
+          "helpful": 0,
+          "score": 31,
+          "level": "low",
+          "label": "Active faculty profile (simulated)",
+          "cohort_hint": "all"
+        },
+        "topic:machine-learning-and-reasoning": {
+          "views": 36,
+          "saves": 0,
+          "helpful": 0,
+          "score": 36,
+          "level": "high",
+          "label": "Popular topic (simulated)",
+          "cohort_hint": "all"
+        },
+        "topic:language-and-information-retrieval": {
+          "views": 30,
+          "saves": 0,
+          "helpful": 0,
+          "score": 30,
+          "level": "high",
+          "label": "Popular topic (simulated)",
+          "cohort_hint": "all"
+        },
+        "topic:health-and-biomedicine": {
+          "views": 24,
+          "saves": 0,
+          "helpful": 0,
+          "score": 24,
+          "level": "medium",
+          "label": "Active topic (simulated)",
+          "cohort_hint": "all"
+        },
+        "topic:human-computer-interaction": {
+          "views": 19,
+          "saves": 0,
+          "helpful": 0,
+          "score": 19,
+          "level": "medium",
+          "label": "Active topic (simulated)",
+          "cohort_hint": "all"
+        },
+        "topic:computer-vision": {
+          "views": 16,
+          "saves": 0,
+          "helpful": 0,
+          "score": 16,
+          "level": "low",
+          "label": "Active topic (simulated)",
+          "cohort_hint": "all"
+        },
+        "funding:phd-funding": {
+          "views": 31,
+          "saves": 13,
+          "helpful": 15,
+          "score": 87,
+          "level": "high",
+          "label": "High peer interest (simulated)",
+          "cohort_hint": "all"
+        },
+        "funding:ms-funding": {
+          "views": 28,
+          "saves": 12,
+          "helpful": 14,
+          "score": 80,
+          "level": "high",
+          "label": "High peer interest (simulated)",
+          "cohort_hint": "all"
+        },
+        "funding:travel-grants": {
+          "views": 22,
+          "saves": 11,
+          "helpful": 12,
+          "score": 68,
+          "level": "medium",
+          "label": "Active this term (simulated)",
+          "cohort_hint": "all"
+        },
+        "funding:external-and-university-aid": {
+          "views": 14,
+          "saves": 5,
+          "helpful": 7,
+          "score": 38,
+          "level": "low",
+          "label": "Useful reference (simulated)",
+          "cohort_hint": "all"
+        }
+      },
+      "co_navigation": {
+        "index": [
+          {
+            "target_id": "page:academics",
+            "label": "Academics & Degree Requirements (MS 30 cr. / PhD 72 cr.)",
+            "url": "academics.html#requirements",
+            "count": 28
+          },
+          {
+            "target_id": "page:courses",
+            "label": "2026\u20132027 Courses & Prerequisites Explorer",
+            "url": "courses.html",
+            "count": 24
+          },
+          {
+            "target_id": "page:funding",
+            "label": "Scholarships, Fellowships & Travel Grants",
+            "url": "funding.html",
+            "count": 21
+          }
+        ],
+        "academics": [
+          {
+            "target_id": "page:courses",
+            "label": "Filter all 47 courses & verified prerequisites",
+            "url": "courses.html",
+            "count": 26
+          },
+          {
+            "target_id": "page:ms",
+            "label": "MS 30-credit track tables & project requirements",
+            "url": "ms.html#requirements",
+            "count": 19
+          },
+          {
+            "target_id": "page:phd",
+            "label": "PhD 72-credit milestones & core sequence",
+            "url": "phd.html#requirements",
+            "count": 17
+          }
+        ],
+        "ms": [
+          {
+            "target_id": "page:courses",
+            "label": "Filter MS courses & check PeopleSoft verification steps",
+            "url": "courses.html?degree=MS",
+            "count": 22
+          },
+          {
+            "target_id": "funding:ms-funding",
+            "label": "MS scholarships & Pitt2Pitt (up to $7,500/yr)",
+            "url": "funding.html#ms-funding",
+            "count": 18
+          },
+          {
+            "target_id": "guide:registration",
+            "label": "How to lift your term advising hold",
+            "url": "resources.html#registration",
+            "count": 14
+          }
+        ],
+        "phd": [
+          {
+            "target_id": "page:people",
+            "label": "Explore ISP faculty advisors by AI research topic",
+            "url": "people.html",
+            "count": 24
+          },
+          {
+            "target_id": "funding:phd-funding",
+            "label": "PhD fellowships & GSR assistantships",
+            "url": "funding.html#phd-funding",
+            "count": 20
+          },
+          {
+            "target_id": "page:courses",
+            "label": "2026\u20132027 PhD core & 3000-level seminars",
+            "url": "courses.html?degree=PhD",
+            "count": 16
+          }
+        ],
+        "courses": [
+          {
+            "target_id": "guide:permissions",
+            "label": "Request a course permission number (SCI & outside SCI)",
+            "url": "resources.html#permissions",
+            "count": 25
+          },
+          {
+            "target_id": "guide:registration",
+            "label": "Lift your advising hold with Heidi Davis",
+            "url": "resources.html#registration",
+            "count": 21
+          },
+          {
+            "target_id": "page:academics",
+            "label": "Compare MS & PhD requirement counts",
+            "url": "academics.html#requirements",
+            "count": 15
+          }
+        ],
+        "funding": [
+          {
+            "target_id": "page:admissions",
+            "label": "Admissions steps & January 15 priority note",
+            "url": "admissions.html",
+            "count": 21
+          },
+          {
+            "target_id": "page:people",
+            "label": "Find potential GSR faculty PIs in Faculty Explorer",
+            "url": "people.html",
+            "count": 18
+          },
+          {
+            "target_id": "guide:travel-grants",
+            "label": "Apply 1 month prior for $750\u2013$1,000 travel grant",
+            "url": "resources.html#travel-grants",
+            "count": 15
+          }
+        ],
+        "people": [
+          {
+            "target_id": "page:research",
+            "label": "Browse ISP research groups & centers",
+            "url": "research.html",
+            "count": 19
+          },
+          {
+            "target_id": "page:courses",
+            "label": "Explore 2026\u20132027 courses in AI, NLP, ML & CV",
+            "url": "courses.html",
+            "count": 16
+          },
+          {
+            "target_id": "page:admissions",
+            "label": "Plan your PhD or MS application",
+            "url": "admissions.html",
+            "count": 13
+          }
+        ],
+        "resources": [
+          {
+            "target_id": "page:courses",
+            "label": "Check live SCI schedules & permission routes",
+            "url": "courses.html",
+            "count": 22
+          },
+          {
+            "target_id": "funding:travel-grants",
+            "label": "Review full ISP Student Travel Grant details",
+            "url": "funding.html#travel-grants",
+            "count": 17
+          },
+          {
+            "target_id": "page:academics",
+            "label": "Confirm MS & PhD requirement rules",
+            "url": "academics.html#requirements",
+            "count": 12
+          }
+        ],
+        "admissions": [
+          {
+            "target_id": "page:funding",
+            "label": "Review PhD fellowships & Pitt2Pitt MS scholarships",
+            "url": "funding.html",
+            "count": 23
+          },
+          {
+            "target_id": "page:people",
+            "label": "Identify faculty with shared research interests",
+            "url": "people.html",
+            "count": 20
+          },
+          {
+            "target_id": "page:academics",
+            "label": "Check MS (30 cr.) vs. PhD (72 cr.) curriculum",
+            "url": "academics.html#requirements",
+            "count": 16
+          }
+        ]
+      },
+      "trending_queries": [
+        {
+          "query": "ISSP 2071",
+          "count": 26
+        },
+        {
+          "query": "permission number",
+          "count": 24
+        },
+        {
+          "query": "Pitt2Pitt",
+          "count": 21
+        },
+        {
+          "query": "travel grant",
+          "count": 18
+        },
+        {
+          "query": "AI",
+          "count": 16
+        },
+        {
+          "query": "advising hold",
+          "count": 14
+        }
+      ]
+    },
+    "prospective": {
+      "items": {
+        "funding:phd-funding": {
+          "views": 24,
+          "saves": 10,
+          "helpful": 11,
+          "score": 66,
+          "level": "high",
+          "label": "Top prospective PhD check (simulated)",
+          "cohort_hint": "prospective"
+        },
+        "funding:ms-funding": {
+          "views": 22,
+          "saves": 9,
+          "helpful": 10,
+          "score": 60,
+          "level": "high",
+          "label": "Top prospective MS check (simulated)",
+          "cohort_hint": "prospective"
+        },
+        "person:diane-litman": {
+          "views": 21,
+          "saves": 9,
+          "helpful": 0,
+          "score": 39,
+          "level": "high",
+          "label": "Viewed by prospective applicants (simulated)",
+          "cohort_hint": "prospective"
+        },
+        "person:peter-brusilovsky": {
+          "views": 20,
+          "saves": 8,
+          "helpful": 0,
+          "score": 36,
+          "level": "high",
+          "label": "Viewed by prospective applicants (simulated)",
+          "cohort_hint": "prospective"
+        },
+        "topic:machine-learning-and-reasoning": {
+          "views": 25,
+          "saves": 0,
+          "helpful": 0,
+          "score": 25,
+          "level": "high",
+          "label": "Popular applicant area (simulated)",
+          "cohort_hint": "prospective"
+        },
+        "topic:language-and-information-retrieval": {
+          "views": 19,
+          "saves": 0,
+          "helpful": 0,
+          "score": 19,
+          "level": "medium",
+          "label": "Active applicant area (simulated)",
+          "cohort_hint": "prospective"
+        }
+      },
+      "co_navigation": {
+        "index": [
+          {
+            "target_id": "page:admissions",
+            "label": "Admissions steps & SCI application portal",
+            "url": "admissions.html",
+            "count": 19
+          },
+          {
+            "target_id": "page:funding",
+            "label": "PhD automatic fellowships & Pitt2Pitt ($7,500/yr)",
+            "url": "funding.html",
+            "count": 18
+          },
+          {
+            "target_id": "page:people",
+            "label": "Find prospective faculty advisors by AI topic",
+            "url": "people.html",
+            "count": 16
+          }
+        ]
+      },
+      "trending_queries": [
+        {
+          "query": "Pitt2Pitt",
+          "count": 19
+        },
+        {
+          "query": "PhD fellowships",
+          "count": 17
+        },
+        {
+          "query": "AI",
+          "count": 15
+        },
+        {
+          "query": "30 credits",
+          "count": 12
+        },
+        {
+          "query": "72 credits",
+          "count": 11
+        }
+      ]
+    },
+    "ms": {
+      "items": {
+        "guide:registration": {
+          "views": 29,
+          "saves": 11,
+          "helpful": 14,
+          "score": 79,
+          "level": "high",
+          "label": "Most used by MS students (simulated)",
+          "cohort_hint": "ms"
+        },
+        "guide:permissions": {
+          "views": 26,
+          "saves": 9,
+          "helpful": 12,
+          "score": 68,
+          "level": "high",
+          "label": "Most used by MS students (simulated)",
+          "cohort_hint": "ms"
+        },
+        "course:infsci-2440": {
+          "views": 31,
+          "saves": 14,
+          "helpful": 10,
+          "score": 79,
+          "level": "high",
+          "label": "MS core priority (simulated)",
+          "cohort_hint": "ms"
+        },
+        "course:issp-2071": {
+          "views": 28,
+          "saves": 13,
+          "helpful": 9,
+          "score": 72,
+          "level": "high",
+          "label": "2026\u20132027 MS core (simulated)",
+          "cohort_hint": "ms"
+        },
+        "course:biost-2142": {
+          "views": 17,
+          "saves": 7,
+          "helpful": 6,
+          "score": 43,
+          "level": "medium",
+          "label": "MS statistics theory (simulated)",
+          "cohort_hint": "ms"
+        },
+        "funding:ms-funding": {
+          "views": 21,
+          "saves": 9,
+          "helpful": 10,
+          "score": 59,
+          "level": "high",
+          "label": "MS scholarships & Pitt2Pitt (simulated)",
+          "cohort_hint": "ms"
+        }
+      },
+      "co_navigation": {
+        "ms": [
+          {
+            "target_id": "page:courses",
+            "label": "Filter MS Core & Theory courses (30 credits)",
+            "url": "courses.html?degree=MS",
+            "count": 20
+          },
+          {
+            "target_id": "guide:registration",
+            "label": "Lift your term advising hold before enrolling",
+            "url": "resources.html#registration",
+            "count": 16
+          },
+          {
+            "target_id": "funding:ms-funding",
+            "label": "Review Pitt2Pitt & SCI graduate scholarships",
+            "url": "funding.html#ms-funding",
+            "count": 13
+          }
+        ]
+      },
+      "trending_queries": [
+        {
+          "query": "ISSP 2071",
+          "count": 21
+        },
+        {
+          "query": "permission number",
+          "count": 18
+        },
+        {
+          "query": "advising hold",
+          "count": 15
+        },
+        {
+          "query": "Pitt2Pitt",
+          "count": 14
+        },
+        {
+          "query": "BIOST 2142",
+          "count": 11
+        }
+      ]
+    },
+    "phd": {
+      "items": {
+        "course:issp-2078": {
+          "views": 22,
+          "saves": 11,
+          "helpful": 7,
+          "score": 58,
+          "level": "high",
+          "label": "PhD elective focus (simulated)",
+          "cohort_hint": "phd"
+        },
+        "course:issp-2170": {
+          "views": 20,
+          "saves": 9,
+          "helpful": 6,
+          "score": 50,
+          "level": "medium",
+          "label": "PhD core option (simulated)",
+          "cohort_hint": "phd"
+        },
+        "guide:travel-grants": {
+          "views": 19,
+          "saves": 10,
+          "helpful": 11,
+          "score": 61,
+          "level": "high",
+          "label": "PhD conference travel (simulated)",
+          "cohort_hint": "phd"
+        },
+        "guide:pche": {
+          "views": 12,
+          "saves": 4,
+          "helpful": 5,
+          "score": 30,
+          "level": "low",
+          "label": "CMU/PCHE cross-registration (simulated)",
+          "cohort_hint": "phd"
+        },
+        "funding:phd-funding": {
+          "views": 23,
+          "saves": 9,
+          "helpful": 11,
+          "score": 63,
+          "level": "high",
+          "label": "Fellowships & GSRs (simulated)",
+          "cohort_hint": "phd"
+        },
+        "funding:travel-grants": {
+          "views": 18,
+          "saves": 8,
+          "helpful": 9,
+          "score": 52,
+          "level": "medium",
+          "label": "$750\u2013$1,000 conference grant (simulated)",
+          "cohort_hint": "phd"
+        }
+      },
+      "co_navigation": {
+        "phd": [
+          {
+            "target_id": "page:courses",
+            "label": "PhD 2026\u20132027 seminars & electives",
+            "url": "courses.html?degree=PhD",
+            "count": 17
+          },
+          {
+            "target_id": "funding:travel-grants",
+            "label": "Apply for $750\u2013$1,000 conference travel support",
+            "url": "funding.html#travel-grants",
+            "count": 15
+          },
+          {
+            "target_id": "guide:pche",
+            "label": "PCHE cross-registration steps (CMU & regional)",
+            "url": "resources.html#pche",
+            "count": 10
+          }
+        ]
+      },
+      "trending_queries": [
+        {
+          "query": "travel grant",
+          "count": 17
+        },
+        {
+          "query": "preliminary exam",
+          "count": 14
+        },
+        {
+          "query": "PCHE cross-registration",
+          "count": 12
+        },
+        {
+          "query": "ISSP 2078",
+          "count": 11
+        },
+        {
+          "query": "GSR assistantship",
+          "count": 10
+        }
+      ]
+    },
+    "researcher": {
+      "items": {
+        "topic:health-and-biomedicine": {
+          "views": 21,
+          "saves": 0,
+          "helpful": 0,
+          "score": 21,
+          "level": "high",
+          "label": "Active collaboration area (simulated)",
+          "cohort_hint": "researcher"
+        },
+        "topic:machine-learning-and-reasoning": {
+          "views": 20,
+          "saves": 0,
+          "helpful": 0,
+          "score": 20,
+          "level": "high",
+          "label": "Active collaboration area (simulated)",
+          "cohort_hint": "researcher"
+        },
+        "person:yanshan-wang": {
+          "views": 16,
+          "saves": 6,
+          "helpful": 0,
+          "score": 28,
+          "level": "medium",
+          "label": "Biomedical AI collaboration (simulated)",
+          "cohort_hint": "researcher"
+        },
+        "person:milos-hauskrecht": {
+          "views": 18,
+          "saves": 7,
+          "helpful": 0,
+          "score": 32,
+          "level": "medium",
+          "label": "ML & clinical AI (simulated)",
+          "cohort_hint": "researcher"
+        }
+      },
+      "co_navigation": {
+        "people": [
+          {
+            "target_id": "page:research",
+            "label": "Review all 8 ISP research groups & centers",
+            "url": "research.html",
+            "count": 15
+          },
+          {
+            "target_id": "page:events",
+            "label": "Join Friday ISP Forums in 5317 Sennott Square",
+            "url": "events.html#forums",
+            "count": 12
+          },
+          {
+            "target_id": "page:about",
+            "label": "Connect with program leadership & secondary appointments",
+            "url": "about.html#leadership",
+            "count": 9
+          }
+        ]
+      },
+      "trending_queries": [
+        {
+          "query": "Biomedical Informatics",
+          "count": 14
+        },
+        {
+          "query": "NLP",
+          "count": 12
+        },
+        {
+          "query": "Computer Vision",
+          "count": 10
+        },
+        {
+          "query": "AI",
+          "count": 9
+        }
+      ]
+    }
+  },
+  "flag_alerts": {
+    "course:issp-2180": {
+      "target_id": "course:issp-2180",
+      "count": 3,
+      "status": "confirmed",
+      "reason_summary": "PeopleSoft PLAN rule verification flagged (check MS vs. PhD eligibility)",
+      "admin_note": "Simulated pilot note: check live PeopleSoft plan rule for ISSP 2180 / CS 2770 (matches TODO: confirm in 2026\u20132027 catalog).",
+      "is_demo": true
+    },
+    "course:issp-2071": {
+      "target_id": "course:issp-2071",
+      "count": 2,
+      "status": "open",
+      "reason_summary": "Prerequisite & live term check requested",
+      "admin_note": "Simulated pilot note: verify prerequisites and open term sections on courses.sci.pitt.edu.",
+      "is_demo": true
+    }
+  },
+  "peer_tips": [
+    {
+      "id": "demo-tip-reg",
+      "target_id": "page:resources",
+      "cohort": "ms",
+      "author_role": "Current MS student (simulated sample)",
+      "body": "Remember that advising holds repeat every term: send your advisor-approved schedule to Heidi Davis (hld46@pitt.edu) with your advisor CC\u2019d before your enrollment window opens.",
+      "is_demo": true
+    },
+    {
+      "id": "demo-tip-perm",
+      "target_id": "page:courses",
+      "cohort": "all",
+      "author_role": "Current PhD student (simulated sample)",
+      "body": "Before submitting an SCI permission number request, include your 7-digit PeopleSoft ID, the 5-digit class number, and written instructor approval so SCI Records can process it cleanly.",
+      "is_demo": true
+    },
+    {
+      "id": "demo-tip-travel",
+      "target_id": "page:funding",
+      "cohort": "phd",
+      "author_role": "Current PhD student (simulated sample)",
+      "body": "Submit ISP Student Travel Grant requests ($750\u2013$1,000/yr) to the ISP Director and Heidi Davis at least 1 month prior to the conference, and keep receipts for post-trip reimbursement with Bobbie Coyne.",
+      "is_demo": true
+    },
+    {
+      "id": "demo-tip-faculty",
+      "target_id": "page:people",
+      "cohort": "prospective",
+      "author_role": "Current PhD student (simulated sample)",
+      "body": "Use the Topic chips above and click matching Research Group or Course links to see both faculty advising areas and the graduate seminars they connect to.",
+      "is_demo": true
+    }
+  ]
+}

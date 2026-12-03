@@ -182,11 +182,12 @@ def render():
 <div><label for="people-category">Directory scope</label><select id="people-category" name="category">{cat_options}</select></div>
 <div><label for="people-topic">Research topic category</label><select id="people-topic" name="topic" aria-describedby="people-filter-help">{options(topics, 'All topics')}</select></div>
 <div><label for="people-school">Pitt school</label><select id="people-school" name="school" aria-describedby="people-filter-help">{options(schools, 'All schools')}<option value="unlisted">School not listed</option></select></div>
-<div><label for="people-sort">Sort by name</label><select id="people-sort" name="sort"><option value="last">Last name A–Z</option><option value="first">First name A–Z</option></select></div>
+<div><label for="people-sort">Sort by name</label><select id="people-sort" name="sort"><option value="last">Last name A–Z</option><option value="first">First name A–Z</option><option value="popular">Most saved by peers</option></select></div>
 <button type="button" id="people-reset">Reset / Show all people</button></form>
 <div class="topic-chip-section" id="topic-chip-bar">
 <p class="topic-chip-label"><strong>Filter by research area:</strong> Select a topic chip or click any topic tag on a faculty card.</p>
 <div class="topic-chips" role="group" aria-label="Research topic filter chips">{topic_chips_html}</div>
+<div class="topic-crosslinks" id="topic-cross-links" hidden></div>
 </div>
 <p id="people-filter-help">Partial-name and topic/research-area search work across all directory scopes. Curated topic chips and school filters highlight faculty appointments.</p>
 <div class="directory-status"><p id="people-count" role="status" aria-live="polite" aria-atomic="true">{len(people)} people in the directory</p><a href="#directory-notes">About this information ↓</a></div>

@@ -1,0 +1,101 @@
+/* Pitt ISP Social Navigation Pilot — Token-Only Styles (no raw hex/rgb/rgba) */
+
+.social-sr-live,.social-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Top Cohort Lens & Pilot Utility Strip */
+.social-pilot-shell{background:var(--pitt-new-sky);border-bottom:1px solid var(--pitt-gray);color:var(--pitt-medium-blue);font-size:13px}
+.social-pilot-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:7px}
+.social-cohort-group,.social-pilot-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.social-bar-label{font-weight:700;color:var(--pitt-royal);margin-right:2px}
+.social-cohort-btn,.social-ctrl-btn,.social-action-btn,.social-trending-chip{border:1px solid var(--pitt-royal);background:var(--pitt-white);color:var(--pitt-royal);padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;min-height:30px;line-height:1.2;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.social-cohort-btn:hover,.social-ctrl-btn:hover,.social-action-btn:hover,.social-trending-chip:hover{background:var(--pitt-new-sky);color:var(--pitt-medium-blue)}
+.social-cohort-btn[aria-pressed="true"],.social-ctrl-btn[aria-pressed="true"]:not(#social-demo-toggle):not(#social-privacy-toggle),.social-action-btn[aria-pressed="true"]{background:var(--pitt-royal);color:var(--pitt-white);border-color:var(--pitt-royal)}
+#social-demo-toggle[aria-pressed="true"]{background:var(--pitt-gold);color:var(--pitt-medium-blue);border-color:var(--pitt-medium-blue)}
+#social-privacy-toggle[aria-pressed="false"]{background:var(--pitt-white);color:var(--pitt-medium-blue);border-style:dashed}
+
+/* Explicit Demo Mode Preview Banner */
+.social-demo-banner{background:var(--pitt-medium-blue);color:var(--pitt-white);border-top:2px solid var(--pitt-gold);border-bottom:2px solid var(--pitt-gold);padding-block:8px}
+.social-demo-banner-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.social-demo-banner p{margin:0;font-size:13px;max-width:none;color:var(--pitt-white)}
+.social-demo-banner strong{color:var(--pitt-gold)}
+.social-demo-banner .social-ctrl-btn{background:var(--pitt-gold);color:var(--pitt-medium-blue);border-color:var(--pitt-gold)}
+
+/* Activity Meters & Badges (never color-only) */
+.social-cue-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:12px}
+.social-meter-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;background:var(--pitt-new-sky);color:var(--pitt-royal);border:1px solid var(--pitt-royal);font-size:11px;font-weight:700;line-height:1.3}
+.social-meter-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.social-meter-bar{width:4px;background:var(--pitt-white);border:1px solid var(--pitt-royal);display:inline-block}
+.social-meter-bar:nth-child(1){height:5px}
+.social-meter-bar:nth-child(2){height:8px}
+.social-meter-bar:nth-child(3){height:11px}
+.social-meter-badge[data-level="low"] .social-meter-bar:nth-child(1),
+.social-meter-badge[data-level="medium"] .social-meter-bar:nth-child(-n+2),
+.social-meter-badge[data-level="high"] .social-meter-bar{background:var(--pitt-royal)}
+.social-meter-badge[data-level="high"]{border-left:4px solid var(--pitt-gold)}
+
+.social-visited-badge{display:inline-block;padding:2px 7px;background:var(--pitt-white);color:var(--pitt-medium-blue);border:1px solid var(--pitt-gray);font-size:11px;font-weight:600}
+.social-flag-alert{display:block;margin-top:6px;padding:6px 10px;background:var(--pitt-gold);color:var(--pitt-medium-blue);border:1px solid var(--pitt-medium-blue);font-size:12px;font-weight:600;line-height:1.4}
+
+/* Inline Card / Row / Guide Action Bars */
+.social-inline-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.social-inline-actions .social-action-btn{font-size:12px;padding:4px 9px;min-height:30px}
+.social-flag-btn{border-color:var(--pitt-medium-blue);color:var(--pitt-medium-blue)}
+
+/* Trending Queries in Search Modal & Search Page */
+.search-trending-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:8px 10px;background:var(--pitt-new-sky);border-left:3px solid var(--pitt-royal)}
+.search-trending-label{font-size:12px;font-weight:700;color:var(--pitt-royal);margin-right:2px}
+
+/* Faculty Topic Cross-Links */
+.topic-crosslinks{margin-top:12px;padding:10px 14px;background:var(--pitt-white);border:1px solid var(--pitt-royal);border-left:4px solid var(--pitt-gold);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13px}
+.topic-crosslinks strong{color:var(--pitt-royal)}
+.topic-crosslinks a{font-weight:700}
+
+/* Co-Navigation Trails & Moderated Peer Tips Sections */
+.social-insights-band{background:var(--pitt-new-sky);border-top:3px solid var(--pitt-royal);border-bottom:1px solid var(--pitt-gray);padding-block:26px}
+.social-insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.social-insight-panel{background:var(--pitt-white);border-top:4px solid var(--pitt-royal);padding:18px 20px}
+.social-insight-panel h2{font-size:28px;margin-bottom:10px;color:var(--pitt-royal)}
+.social-insight-panel h3{font-size:22px;margin-bottom:8px;color:var(--pitt-royal)}
+.social-trail-list,.social-tips-list{list-style:none;padding:0;margin:12px 0 0}
+.social-trail-list li{border-top:1px solid var(--pitt-gray);padding:9px 0}
+.social-trail-list li:last-child{border-bottom:1px solid var(--pitt-gray)}
+.social-trail-link{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;text-decoration:none}
+.social-trail-link:hover{text-decoration:underline}
+.social-trail-count{font-size:12px;font-weight:700;color:var(--pitt-medium-blue);background:var(--pitt-new-sky);padding:2px 8px;border:1px solid var(--pitt-royal);white-space:nowrap}
+.social-tip-item{border-left:4px solid var(--pitt-gold);background:var(--pitt-new-sky);padding:10px 12px;margin-bottom:10px;font-size:14px}
+.social-tip-meta{display:block;font-size:12px;font-weight:700;color:var(--pitt-royal);margin-bottom:4px}
+.social-tip-footer{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+
+/* Modals (Shortlist, Flag, Tip) & Admin Moderation Cards */
+.social-modal-backdrop{position:fixed;inset:0;z-index:190;background:var(--pitt-medium-blue);padding:24px 16px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
+.social-modal{width:min(720px,100%);background:var(--pitt-white);color:var(--pitt-medium-blue);border:3px solid var(--pitt-gold);padding:20px;margin-top:20px}
+.social-modal-intro{font-size:14px;margin:0 0 12px}
+.social-plan-list{list-style:none;padding:0;margin:12px 0 0;max-height:46vh;overflow-y:auto;border-top:1px solid var(--pitt-gray)}
+.social-plan-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--pitt-gray)}
+.social-plan-item-info a{font-weight:700;text-decoration:none}
+.social-plan-item-info a:hover{text-decoration:underline}
+.social-plan-item-kind{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;padding:1px 6px;background:var(--pitt-new-sky);color:var(--pitt-royal);border:1px solid var(--pitt-royal);margin-right:8px}
+.social-form{display:flex;flex-direction:column;gap:10px}
+.social-form label{font-size:13px;font-weight:700;color:var(--pitt-royal)}
+.social-form select,.social-form textarea,.social-form input[type="text"],.social-admin-auth input,.social-mod-card input{font:inherit;font-size:14px;color:var(--pitt-medium-blue);background:var(--pitt-white);border:2px solid var(--pitt-royal);padding:8px 10px;width:100%}
+.social-form-target{font-weight:700;color:var(--pitt-royal);background:var(--pitt-new-sky);padding:8px 12px;border-left:4px solid var(--pitt-royal);margin:0}
+.social-mod-card{border:1px solid var(--pitt-royal);border-left:4px solid var(--pitt-royal);background:var(--pitt-new-sky);padding:14px 16px;margin-bottom:14px}
+.social-mod-meta{font-weight:700;color:var(--pitt-royal);margin:0 0 6px}
+.social-plan-fab{position:fixed;right:16px;bottom:16px;z-index:95;background:var(--pitt-gold);color:var(--pitt-medium-blue);border:2px solid var(--pitt-medium-blue);padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px}
+.social-plan-fab:hover{background:var(--pitt-white);color:var(--pitt-royal);border-color:var(--pitt-royal)}
+
+@media(max-width:760px){
+  .social-insights-grid{grid-template-columns:1fr}
+  .social-pilot-bar{gap:8px;padding-block:8px}
+  .social-cohort-group,.social-pilot-controls{width:100%}
+}
+@media(max-width:420px){
+  .social-cohort-btn,.social-ctrl-btn,.social-action-btn{padding:4px 8px;font-size:11px}
+  .social-modal{padding:14px;margin-top:8px}
+}
+@media(max-width:760px){
+  .social-plan-fab{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .social-meter-bar,.social-cohort-btn,.social-ctrl-btn{transition:none!important}
+}

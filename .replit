@@ -1,0 +1,19 @@
+modules = ["python-3.12"]
+run = ["bash", "-c", "python3 redesign/scripts/build.py && python3 -m uvicorn server.app:app --host 0.0.0.0 --port ${PORT:-8000}"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+build = ["bash", "-c", "pip install -r requirements.txt && python3 redesign/scripts/build.py"]
+run = ["bash", "-c", "python3 -m uvicorn server.app:app --host 0.0.0.0 --port ${PORT:-8000}"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 8000
+externalPort = 80
+
+[env]
+PYTHONPATH = "."
+SOCIAL_K_THRESHOLD = "3"
+SOCIAL_FLAG_THRESHOLD = "2"

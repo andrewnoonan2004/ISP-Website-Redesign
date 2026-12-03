@@ -371,6 +371,11 @@
       maxResults: 20,
       selectable: true,
     });
+    if (qVal.trim()) {
+      document.dispatchEvent(
+        new CustomEvent('isp:search-executed', { detail: { query: qVal.trim() } })
+      );
+    }
   }
 
   function isModalOpen() {
@@ -614,6 +619,11 @@
         maxResults: 50,
         selectable: false,
       });
+      if (qVal) {
+        document.dispatchEvent(
+          new CustomEvent('isp:search-executed', { detail: { query: qVal } })
+        );
+      }
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -670,4 +680,19 @@
     // Eagerly warm the search index in background so modal search is instantaneous
     loadIndex();
   }
+
+  window.__ispSetSearchQuery = (q, scope = 'auto') => {
+    const val = String(q || '').trim();
+    if ((scope === 'page' || (scope === 'auto' && !isModalOpen())) && pageInput && pageForm) {
+      pageInput.value = val;
+      pageInput.dispatchEvent(new Event('input', { bubbles: true }));
+      pageInput.focus();
+      return;
+    }
+    if (modalInput) {
+      modalInput.value = val;
+      updateModalSearch(true);
+      modalInput.focus();
+    }
+  };
 })();

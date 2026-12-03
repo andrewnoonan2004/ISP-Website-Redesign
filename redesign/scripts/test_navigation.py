@@ -88,7 +88,11 @@ class NavigationTests(unittest.TestCase):
                 if path.stem == 'courses'
                 else []
             )
-            for asset in ('styles.css', 'main.js', 'search.js', 'search-index.json', *extra):
+            for asset in (
+                'styles.css', 'main.js', 'search.js', 'search-index.json',
+                'social-nav.css', 'social-nav.js', 'social-targets.json', 'social-demo.json',
+                *extra,
+            ):
                 with self.subTest(page=path.name, asset=asset):
                     version = hashlib.sha256((ROOT / 'assets' / asset).read_bytes()).hexdigest()[:12]
                     self.assertIn(f'assets/{asset}?v={version}', markup)

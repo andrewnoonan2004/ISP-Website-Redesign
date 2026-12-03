@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{description}}">
 <meta name="search-index" content="assets/search-index.json">
+<meta name="social-api-base" content="">
+<meta name="social-targets" content="assets/social-targets.json">
+<meta name="social-demo-data" content="assets/social-demo.json">
 <title>{{title}} | Intelligent Systems Program | University of Pittsburgh</title>
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/social-nav.css">
 <script src="assets/main.js" defer></script>
 <script src="assets/search.js" defer></script>
+<script src="assets/social-nav.js" defer></script>
 {{page_assets}}
 </head>
 <body>
@@ -28,8 +33,31 @@
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner" id="main-navigation">{{nav}}</div></nav>
 </div>
 </div>
+<div class="social-pilot-shell" id="social-pilot-shell" hidden>
+<div class="wrap social-pilot-bar">
+<div class="social-cohort-group" role="group" aria-label="Peer cohort view">
+<span class="social-bar-label">Peer view:</span>
+<button type="button" class="social-cohort-btn" data-cohort="all" aria-pressed="true">All</button>
+<button type="button" class="social-cohort-btn" data-cohort="prospective" aria-pressed="false">Prospective</button>
+<button type="button" class="social-cohort-btn" data-cohort="ms" aria-pressed="false">MS</button>
+<button type="button" class="social-cohort-btn" data-cohort="phd" aria-pressed="false">PhD</button>
+<button type="button" class="social-cohort-btn" data-cohort="researcher" aria-pressed="false">Researcher</button>
+</div>
+<div class="social-pilot-controls">
+<button type="button" class="social-ctrl-btn" id="social-plan-open" aria-haspopup="dialog" aria-controls="social-plan-dialog">My ISP Plan (<span id="social-plan-count">0</span>)</button>
+<button type="button" class="social-ctrl-btn" id="social-demo-toggle" aria-pressed="false">Demo mode: Off</button>
+<button type="button" class="social-ctrl-btn" id="social-privacy-toggle" aria-pressed="true">Footprints: On</button>
+</div>
+</div>
+<div class="social-demo-banner" id="social-demo-banner" hidden>
+<div class="wrap social-demo-banner-inner">
+<p><strong>Usability Pilot Preview (Simulated Data):</strong> Showing sample peer activity cues, trails, and student notes for walkthrough testing. Interactions in Demo Mode are not recorded.</p>
+<button type="button" class="social-ctrl-btn" id="social-demo-exit">Switch to Live Pilot</button>
+</div>
+</div>
+</div>
 <main id="main" tabindex="-1">{{heading}}{{body}}</main>
-<footer><div class="wrap"><div class="grid"><div><h2>Intelligent Systems Program</h2><p>School of Computing and Information<br>University of Pittsburgh</p><p>6127 Sennott Square<br>210 South Bouquet Street<br>Pittsburgh, PA 15260</p><p><strong>Admissions:</strong> <a href="mailto:sciadmit@pitt.edu">sciadmit@pitt.edu</a> · <a href="tel:+14126245015">412-624-5015</a><br><strong>Program office:</strong> <a href="mailto:hld46@pitt.edu">hld46@pitt.edu</a> · <a href="tel:+14126248493">412-624-8493</a></p></div><div><p><strong>Explore ISP</strong></p><ul><li><a href="academics.html#requirements">Degree requirements</a></li><li><a href="courses.html">Courses &amp; prerequisites</a></li><li><a href="funding.html">Scholarships &amp; funding</a></li><li><a href="people.html">Faculty Explorer</a></li><li><a href="people.html?category=">Faculty and students</a></li><li><a href="research.html">Research areas</a></li><li><a href="admissions.html">Admissions</a></li></ul></div><div><p><strong>Stay connected</strong></p><ul><li><a href="resources.html">Student resources</a></li><li><a href="search.html">Site search</a></li><li><a href="events.html">Events and forums</a></li><li><a href="news.html">ISP news</a></li><li><a href="https://www.sci.pitt.edu/">Visit SCI ↗</a></li></ul></div></div><div class="fineprint"><span>Website preview · Some information is awaiting program review</span><a href="about.html#review-notes">Prototype review notes</a></div></div></footer>
+<footer><div class="wrap"><div class="grid"><div><h2>Intelligent Systems Program</h2><p>School of Computing and Information<br>University of Pittsburgh</p><p>6127 Sennott Square<br>210 South Bouquet Street<br>Pittsburgh, PA 15260</p><p><strong>Admissions:</strong> <a href="mailto:sciadmit@pitt.edu">sciadmit@pitt.edu</a> · <a href="tel:+14126245015">412-624-5015</a><br><strong>Program office:</strong> <a href="mailto:hld46@pitt.edu">hld46@pitt.edu</a> · <a href="tel:+14126248493">412-624-8493</a></p></div><div><p><strong>Explore ISP</strong></p><ul><li><a href="academics.html#requirements">Degree requirements</a></li><li><a href="courses.html">Courses &amp; prerequisites</a></li><li><a href="funding.html">Scholarships &amp; funding</a></li><li><a href="people.html">Faculty Explorer</a></li><li><a href="people.html?category=">Faculty and students</a></li><li><a href="research.html">Research areas</a></li><li><a href="admissions.html">Admissions</a></li></ul></div><div><p><strong>Stay connected</strong></p><ul id="footer-stay-connected"><li><a href="resources.html">Student resources</a></li><li><a href="search.html">Site search</a></li><li><a href="events.html">Events and forums</a></li><li><a href="news.html">ISP news</a></li><li><a href="https://www.sci.pitt.edu/">Visit SCI ↗</a></li></ul></div></div><div class="fineprint"><span>Website preview · Some information is awaiting program review</span><a href="about.html#review-notes">Prototype review notes</a></div></div></footer>
 <div class="search-modal-backdrop" id="site-search-backdrop" hidden>
 <div class="search-modal" id="site-search-dialog" role="dialog" aria-modal="true" aria-labelledby="site-search-title" tabindex="-1" hidden>
 <div class="search-modal-header">
@@ -52,9 +80,80 @@
 <button type="button" role="tab" class="search-cat-tab" data-category="Student Guides" aria-selected="false" aria-pressed="false">Student Guides</button>
 <button type="button" role="tab" class="search-cat-tab" data-category="Research" aria-selected="false" aria-pressed="false">Research &amp; News</button>
 </div>
+<div class="search-trending-bar" id="site-search-trending" hidden aria-label="Popular peer searches"></div>
 <p class="search-status" id="site-search-status" role="status" aria-live="polite" aria-atomic="true">Type a keyword or select a result below.</p>
 <ul class="search-results-list" id="site-search-results" data-search-results role="listbox" aria-label="Search results"></ul>
 </div>
 </div>
+<button type="button" class="social-plan-fab" id="social-plan-fab" aria-haspopup="dialog" aria-controls="social-plan-dialog" hidden>My ISP Plan (<span id="social-plan-fab-count">0</span>)</button>
+<div class="social-modal-backdrop" id="social-plan-backdrop" hidden>
+<div class="social-modal" id="social-plan-dialog" role="dialog" aria-modal="true" aria-labelledby="social-plan-title" tabindex="-1" hidden>
+<div class="search-modal-header">
+<h2 id="social-plan-title">My ISP Plan &amp; Saved Items</h2>
+<button type="button" class="search-modal-close" id="social-plan-close" aria-label="Close My ISP Plan">Close <span aria-hidden="true">✕</span></button>
+</div>
+<p class="social-modal-intro">Save courses, faculty profiles, funding options, and student guides here to prepare for advising meetings or share with peers.</p>
+<div class="req-actions">
+<button type="button" class="button" id="social-plan-copy">Copy shareable plan link</button>
+<button type="button" class="button button-secondary" id="social-plan-clear">Clear saved items</button>
+</div>
+<p class="search-status" id="social-plan-status" role="status" aria-live="polite">No saved items yet.</p>
+<ul class="social-plan-list" id="social-plan-list"></ul>
+</div>
+</div>
+<div class="social-modal-backdrop" id="social-flag-backdrop" hidden>
+<div class="social-modal" id="social-flag-dialog" role="dialog" aria-modal="true" aria-labelledby="social-flag-title" tabindex="-1" hidden>
+<div class="search-modal-header">
+<h2 id="social-flag-title">Flag Outdated Course Info</h2>
+<button type="button" class="search-modal-close" id="social-flag-close" aria-label="Close course flag dialog">Close <span aria-hidden="true">✕</span></button>
+</div>
+<form id="social-flag-form" class="social-form">
+<p id="social-flag-target-label" class="social-form-target"></p>
+<input type="hidden" id="social-flag-target-id" name="target_id">
+<label for="social-flag-reason">What appears out of date?</label>
+<select id="social-flag-reason" name="reason" required>
+<option value="prereq_changed">Prerequisite or enrollment plan rule changed in PeopleSoft</option>
+<option value="not_offered_this_term">Course is not offered this term in live SCI schedule</option>
+<option value="permission_rule_changed">Permission number contact or form changed</option>
+<option value="other_catalog_mismatch">Other catalog / schedule discrepancy</option>
+</select>
+<label for="social-flag-details">Optional details (do not include personal info)</label>
+<textarea id="social-flag-details" name="details" rows="3" maxlength="280" placeholder="Example: PeopleSoft lists Spring 2027 section permission required via SCI Qualtrics."></textarea>
+<div class="req-actions">
+<button type="submit" class="button">Submit verification flag</button>
+<button type="button" class="button button-secondary" id="social-flag-cancel">Cancel</button>
+</div>
+<p class="search-status" id="social-flag-status" role="status" aria-live="polite" hidden></p>
+</form>
+</div>
+</div>
+<div class="social-modal-backdrop" id="social-tip-backdrop" hidden>
+<div class="social-modal" id="social-tip-dialog" role="dialog" aria-modal="true" aria-labelledby="social-tip-title" tabindex="-1" hidden>
+<div class="search-modal-header">
+<h2 id="social-tip-title">Share a Peer Navigation Tip</h2>
+<button type="button" class="search-modal-close" id="social-tip-close" aria-label="Close peer tip dialog">Close <span aria-hidden="true">✕</span></button>
+</div>
+<form id="social-tip-form" class="social-form">
+<p id="social-tip-target-label" class="social-form-target"></p>
+<input type="hidden" id="social-tip-target-id" name="target_id">
+<label for="social-tip-role">Your ISP role</label>
+<select id="social-tip-role" name="author_role" required>
+<option value="Current MS student">Current MS student</option>
+<option value="Current PhD student">Current PhD student</option>
+<option value="ISP alumnus/a">ISP alumnus/a</option>
+<option value="ISP faculty / advisor">ISP faculty / advisor</option>
+<option value="Prospective applicant">Prospective applicant</option>
+</select>
+<label for="social-tip-body">Helpful navigation tip (15–320 characters; reviewed before publishing)</label>
+<textarea id="social-tip-body" name="body" rows="3" minlength="15" maxlength="320" required placeholder="Share a concise tip to help peers navigate this page, requirement, or resource."></textarea>
+<div class="req-actions">
+<button type="submit" class="button">Submit tip for review</button>
+<button type="button" class="button button-secondary" id="social-tip-cancel">Cancel</button>
+</div>
+<p class="search-status" id="social-tip-status" role="status" aria-live="polite" hidden></p>
+</form>
+</div>
+</div>
+<p class="social-sr-live" id="social-live-announcer" role="status" aria-live="polite" aria-atomic="true"></p>
 </body>
 </html>

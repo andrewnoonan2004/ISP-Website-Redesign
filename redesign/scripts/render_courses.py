@@ -101,6 +101,7 @@ def _render_course_row(course: dict, include_id: bool = True, row_class: str = '
     id_attr = f' id="course-{e(slug)}"' if include_id else ''
     data_attrs = (
         f'data-course-code="{e(code)}" '
+        f'data-target-id="course-{e(slug)}" '
         f'data-programs="{e("|".join(course["programs"]))}" '
         f'data-tracks="{e("|".join(course["tracks"]))}" '
         f'data-group="{e(course["group"])}" '
@@ -206,6 +207,7 @@ def render() -> str:
 <div><label for="course-degree">Degree program</label><select id="course-degree" name="degree"><option value="">All degrees (MS &amp; PhD)</option><option value="MS">MS (Master of Science)</option><option value="PhD">PhD (Doctor of Philosophy)</option></select></div>
 <div><label for="course-track">Curriculum track</label><select id="course-track" name="track"><option value="">All tracks</option><option value="General">General</option><option value="Biomedical Informatics">Biomedical Informatics</option></select></div>
 <div><label for="course-group">Requirement group</label><select id="course-group" name="group"><option value="">All requirement groups</option><option value="Core">Core</option><option value="Theory — Statistics">Theory — Statistics</option><option value="Theory — Computation &amp; Algorithms">Theory — Computation &amp; Algorithms</option><option value="Biomedical Informatics Core">Biomedical Informatics Core</option><option value="Approved Advanced Courses">Approved Advanced Courses (Electives)</option><option value="First-Year &amp; Research">First-Year &amp; Research</option></select></div>
+<div><label for="course-sort">Sort order</label><select id="course-sort" name="sort"><option value="">Catalog requirement order</option><option value="popular">Most explored by peers</option><option value="code">Course code A–Z</option></select></div>
 <button type="button" id="course-reset">Reset filters</button>
 </form>
 <div class="directory-status"><p id="course-count" role="status" aria-live="polite" aria-atomic="true">Showing all {len(courses)} courses ({e(edition)} catalog edition · Last verified {e(last_verified)})</p><a href="#permission-numbers">Need a permission number? ↓</a></div>

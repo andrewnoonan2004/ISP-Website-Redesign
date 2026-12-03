@@ -1,0 +1,3338 @@
+{
+  "version": 1,
+  "targets": {
+    "page:index": {
+      "id": "page:index",
+      "kind": "page",
+      "page": "index",
+      "title": "Home",
+      "url": "index.html"
+    },
+    "page:about": {
+      "id": "page:about",
+      "kind": "page",
+      "page": "about",
+      "title": "About ISP",
+      "url": "about.html"
+    },
+    "page:academics": {
+      "id": "page:academics",
+      "kind": "page",
+      "page": "academics",
+      "title": "Academics & Degree Requirements",
+      "url": "academics.html"
+    },
+    "page:ms": {
+      "id": "page:ms",
+      "kind": "page",
+      "page": "ms",
+      "title": "Master of Science (30 credits)",
+      "url": "ms.html"
+    },
+    "page:phd": {
+      "id": "page:phd",
+      "kind": "page",
+      "page": "phd",
+      "title": "Doctor of Philosophy (72 credits)",
+      "url": "phd.html"
+    },
+    "page:courses": {
+      "id": "page:courses",
+      "kind": "page",
+      "page": "courses",
+      "title": "Courses & Prerequisites (2026\u20132027)",
+      "url": "courses.html"
+    },
+    "page:funding": {
+      "id": "page:funding",
+      "kind": "page",
+      "page": "funding",
+      "title": "Scholarships, Fellowships & Funding",
+      "url": "funding.html"
+    },
+    "page:admissions": {
+      "id": "page:admissions",
+      "kind": "page",
+      "page": "admissions",
+      "title": "Admissions",
+      "url": "admissions.html"
+    },
+    "page:people": {
+      "id": "page:people",
+      "kind": "page",
+      "page": "people",
+      "title": "Faculty Explorer",
+      "url": "people.html"
+    },
+    "page:research": {
+      "id": "page:research",
+      "kind": "page",
+      "page": "research",
+      "title": "Research Areas",
+      "url": "research.html"
+    },
+    "page:events": {
+      "id": "page:events",
+      "kind": "page",
+      "page": "events",
+      "title": "Events & ISP Forums",
+      "url": "events.html"
+    },
+    "page:news": {
+      "id": "page:news",
+      "kind": "page",
+      "page": "news",
+      "title": "ISP News",
+      "url": "news.html"
+    },
+    "page:resources": {
+      "id": "page:resources",
+      "kind": "page",
+      "page": "resources",
+      "title": "Student Resources & Advising Guides",
+      "url": "resources.html"
+    },
+    "page:search": {
+      "id": "page:search",
+      "kind": "page",
+      "page": "search",
+      "title": "Site Search",
+      "url": "search.html"
+    },
+    "course:infsci-2440": {
+      "id": "course:infsci-2440",
+      "kind": "course",
+      "page": "courses",
+      "code": "INFSCI 2440",
+      "title": "INFSCI 2440: Artificial Intelligence",
+      "url": "courses.html#course-infsci-2440",
+      "programs": [
+        "MS"
+      ],
+      "tracks": [
+        "General"
+      ],
+      "group": "Core"
+    },
+    "course:issp-2071": {
+      "id": "course:issp-2071",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2071",
+      "title": "ISSP 2071: Human Language Technologies",
+      "url": "courses.html#course-issp-2071",
+      "programs": [
+        "MS"
+      ],
+      "tracks": [
+        "General"
+      ],
+      "group": "Core"
+    },
+    "course:infsci-2595": {
+      "id": "course:infsci-2595",
+      "kind": "course",
+      "page": "courses",
+      "code": "INFSCI 2595",
+      "title": "INFSCI 2595: Machine Learning",
+      "url": "courses.html#course-infsci-2595",
+      "programs": [
+        "MS"
+      ],
+      "tracks": [
+        "General"
+      ],
+      "group": "Core"
+    },
+    "course:issp-2130": {
+      "id": "course:issp-2130",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2130",
+      "title": "ISSP 2130: Information Storage and Retrieval",
+      "url": "courses.html#course-issp-2130",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General"
+      ],
+      "group": "Core"
+    },
+    "course:infsci-2160": {
+      "id": "course:infsci-2160",
+      "kind": "course",
+      "page": "courses",
+      "code": "INFSCI 2160",
+      "title": "INFSCI 2160: Data Mining",
+      "url": "courses.html#course-infsci-2160",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General"
+      ],
+      "group": "Core"
+    },
+    "course:issp-2160": {
+      "id": "course:issp-2160",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2160",
+      "title": "ISSP 2160: Foundations of Artificial Intelligence",
+      "url": "courses.html#course-issp-2160",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Core"
+    },
+    "course:issp-2170": {
+      "id": "course:issp-2170",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2170",
+      "title": "ISSP 2170: Machine Learning",
+      "url": "courses.html#course-issp-2170",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Core"
+    },
+    "course:issp-2180": {
+      "id": "course:issp-2180",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2180",
+      "title": "ISSP 2180: Computer Vision",
+      "url": "courses.html#course-issp-2180",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Core"
+    },
+    "course:biost-2041": {
+      "id": "course:biost-2041",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOST 2041",
+      "title": "BIOST 2041: Introduction to Statistical Methods 1",
+      "url": "courses.html#course-biost-2041",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Theory \u2014 Statistics"
+    },
+    "course:biost-2142": {
+      "id": "course:biost-2142",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOST 2142",
+      "title": "BIOST 2142: Applied Regression Analysis",
+      "url": "courses.html#course-biost-2142",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Theory \u2014 Statistics"
+    },
+    "course:bioinf-2118": {
+      "id": "course:bioinf-2118",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOINF 2118",
+      "title": "BIOINF 2118: Statistical Foundations of Biomedical Informatics",
+      "url": "courses.html#course-bioinf-2118",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Theory \u2014 Statistics"
+    },
+    "course:stat-2131": {
+      "id": "course:stat-2131",
+      "kind": "course",
+      "page": "courses",
+      "code": "STAT 2131",
+      "title": "STAT 2131: Applied Statistical Methods 1",
+      "url": "courses.html#course-stat-2131",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Theory \u2014 Statistics"
+    },
+    "course:stat-2132": {
+      "id": "course:stat-2132",
+      "kind": "course",
+      "page": "courses",
+      "code": "STAT 2132",
+      "title": "STAT 2132: Applied Statistical Methods 2",
+      "url": "courses.html#course-stat-2132",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Theory \u2014 Statistics"
+    },
+    "course:cs-1511": {
+      "id": "course:cs-1511",
+      "kind": "course",
+      "page": "courses",
+      "code": "CS 1511",
+      "title": "CS 1511: Introduction to Theory of Computation",
+      "url": "courses.html#course-cs-1511",
+      "programs": [
+        "MS"
+      ],
+      "tracks": [
+        "General"
+      ],
+      "group": "Theory \u2014 Computation & Algorithms"
+    },
+    "course:cs-2110": {
+      "id": "course:cs-2110",
+      "kind": "course",
+      "page": "courses",
+      "code": "CS 2110",
+      "title": "CS 2110: Theory of Computation",
+      "url": "courses.html#course-cs-2110",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General"
+      ],
+      "group": "Theory \u2014 Computation & Algorithms"
+    },
+    "course:cs-2150": {
+      "id": "course:cs-2150",
+      "kind": "course",
+      "page": "courses",
+      "code": "CS 2150",
+      "title": "CS 2150: Design and Analysis of Algorithms",
+      "url": "courses.html#course-cs-2150",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Theory \u2014 Computation & Algorithms"
+    },
+    "course:infsci-2591": {
+      "id": "course:infsci-2591",
+      "kind": "course",
+      "page": "courses",
+      "code": "INFSCI 2591",
+      "title": "INFSCI 2591: Algorithm Design",
+      "url": "courses.html#course-infsci-2591",
+      "programs": [
+        "MS"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Theory \u2014 Computation & Algorithms"
+    },
+    "course:issp-2083": {
+      "id": "course:issp-2083",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2083",
+      "title": "ISSP 2083: Biomedical Informatics Journal Club",
+      "url": "courses.html#course-issp-2083",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:issp-2016": {
+      "id": "course:issp-2016",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2016",
+      "title": "ISSP 2016: Foundations of Biomedical Informatics 1",
+      "url": "courses.html#course-issp-2016",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:bioinf-2105": {
+      "id": "course:bioinf-2105",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOINF 2105",
+      "title": "BIOINF 2105: Artificial Intelligence for Biomedical Informatics",
+      "url": "courses.html#course-bioinf-2105",
+      "programs": [
+        "MS"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:issp-2017": {
+      "id": "course:issp-2017",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2017",
+      "title": "ISSP 2017: Foundations of Biomedical Informatics 2",
+      "url": "courses.html#course-issp-2017",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:issp-2240": {
+      "id": "course:issp-2240",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2240",
+      "title": "ISSP 2240: Decision Analysis and Decision Support Systems",
+      "url": "courses.html#course-issp-2240",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:bioinf-2121": {
+      "id": "course:bioinf-2121",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOINF 2121",
+      "title": "BIOINF 2121: Human-Computer Interaction and Evaluation Methods",
+      "url": "courses.html#course-bioinf-2121",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:bioinf-2117": {
+      "id": "course:bioinf-2117",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOINF 2117",
+      "title": "BIOINF 2117: Applied Medical Informatics",
+      "url": "courses.html#course-bioinf-2117",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:bioinf-2016": {
+      "id": "course:bioinf-2016",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOINF 2016",
+      "title": "BIOINF 2016: Foundations of Translational Informatics",
+      "url": "courses.html#course-bioinf-2016",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:bioinf-2124": {
+      "id": "course:bioinf-2124",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOINF 2124",
+      "title": "BIOINF 2124: Principles of Global Health Informatics",
+      "url": "courses.html#course-bioinf-2124",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:bioinf-3998": {
+      "id": "course:bioinf-3998",
+      "kind": "course",
+      "page": "courses",
+      "code": "BIOINF 3998",
+      "title": "BIOINF 3998: Doctoral Teaching Practicum",
+      "url": "courses.html#course-bioinf-3998",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "Biomedical Informatics"
+      ],
+      "group": "Biomedical Informatics Core"
+    },
+    "course:issp-2020": {
+      "id": "course:issp-2020",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2020",
+      "title": "ISSP 2020: Topics in Intelligent Systems",
+      "url": "courses.html#course-issp-2020",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "First-Year & Research"
+    },
+    "course:issp-2030": {
+      "id": "course:issp-2030",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2030",
+      "title": "ISSP 2030: Advanced Topics in Intelligent Systems",
+      "url": "courses.html#course-issp-2030",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "First-Year & Research"
+    },
+    "course:infsci-3005": {
+      "id": "course:infsci-3005",
+      "kind": "course",
+      "page": "courses",
+      "code": "INFSCI 3005",
+      "title": "INFSCI 3005: Introduction to the Doctoral Program",
+      "url": "courses.html#course-infsci-3005",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "First-Year & Research"
+    },
+    "course:issp-2000": {
+      "id": "course:issp-2000",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2000",
+      "title": "ISSP 2000: MS Research",
+      "url": "courses.html#course-issp-2000",
+      "programs": [
+        "MS"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "First-Year & Research"
+    },
+    "course:issp-3000": {
+      "id": "course:issp-3000",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 3000",
+      "title": "ISSP 3000: Dissertation Research",
+      "url": "courses.html#course-issp-3000",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "First-Year & Research"
+    },
+    "course:ftdj-0000": {
+      "id": "course:ftdj-0000",
+      "kind": "course",
+      "page": "courses",
+      "code": "FTDJ 0000",
+      "title": "FTDJ 0000: Full-Time Dissertation Study",
+      "url": "courses.html#course-ftdj-0000",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "First-Year & Research"
+    },
+    "course:smsj-0000": {
+      "id": "course:smsj-0000",
+      "kind": "course",
+      "page": "courses",
+      "code": "SMSJ 0000",
+      "title": "SMSJ 0000: Summer Milestone Study",
+      "url": "courses.html#course-smsj-0000",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "First-Year & Research"
+    },
+    "course:issp-2230": {
+      "id": "course:issp-2230",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2230",
+      "title": "ISSP 2230: Introduction to Natural Language Processing",
+      "url": "courses.html#course-issp-2230",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2078": {
+      "id": "course:issp-2078",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2078",
+      "title": "ISSP 2078: Introduction to Deep Learning",
+      "url": "courses.html#course-issp-2078",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2125": {
+      "id": "course:issp-2125",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2125",
+      "title": "ISSP 2125: Network Science and Analysis",
+      "url": "courses.html#course-issp-2125",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2185": {
+      "id": "course:issp-2185",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2185",
+      "title": "ISSP 2185: FATE: Fairness, Accountability, Transparency, and Ethics in AI",
+      "url": "courses.html#course-issp-2185",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2419": {
+      "id": "course:issp-2419",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2419",
+      "title": "ISSP 2419: Applied Legal Data Analytics and AI",
+      "url": "courses.html#course-issp-2419",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2756": {
+      "id": "course:issp-2756",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2756",
+      "title": "ISSP 2756: Principles of Data Mining",
+      "url": "courses.html#course-issp-2756",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2165": {
+      "id": "course:issp-2165",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2165",
+      "title": "ISSP 2165: Advanced Topics in Data Mining: Social and Heterogeneous Graph Mining",
+      "url": "courses.html#course-issp-2165",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2221": {
+      "id": "course:issp-2221",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2221",
+      "title": "ISSP 2221: Human Information Processing",
+      "url": "courses.html#course-issp-2221",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2280": {
+      "id": "course:issp-2280",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2280",
+      "title": "ISSP 2280: Adaptive Information Systems",
+      "url": "courses.html#course-issp-2280",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-2430": {
+      "id": "course:issp-2430",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 2430",
+      "title": "ISSP 2430: Social Computing",
+      "url": "courses.html#course-issp-2430",
+      "programs": [
+        "MS",
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-3120": {
+      "id": "course:issp-3120",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 3120",
+      "title": "ISSP 3120: Advanced Topics in Natural Language Processing",
+      "url": "courses.html#course-issp-3120",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-3535": {
+      "id": "course:issp-3535",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 3535",
+      "title": "ISSP 3535: Advanced Topics in Machine Learning",
+      "url": "courses.html#course-issp-3535",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "course:issp-3565": {
+      "id": "course:issp-3565",
+      "kind": "course",
+      "page": "courses",
+      "code": "ISSP 3565",
+      "title": "ISSP 3565: Advanced Topics in Artificial Intelligence",
+      "url": "courses.html#course-issp-3565",
+      "programs": [
+        "PhD"
+      ],
+      "tracks": [
+        "General",
+        "Biomedical Informatics"
+      ],
+      "group": "Approved Advanced Courses"
+    },
+    "person:raphael-adewale": {
+      "id": "person:raphael-adewale",
+      "kind": "person",
+      "page": "people",
+      "title": "Raphael Adewale",
+      "url": "people.html#person-raphael-adewale",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:hua-ai": {
+      "id": "person:hua-ai",
+      "kind": "person",
+      "page": "people",
+      "title": "Hua Ai",
+      "url": "people.html#person-hua-ai",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:bamidele-ajisogun": {
+      "id": "person:bamidele-ajisogun",
+      "kind": "person",
+      "page": "people",
+      "title": "Bamidele Ajisogun",
+      "url": "people.html#person-bamidele-ajisogun",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:uma-sisira-akella": {
+      "id": "person:uma-sisira-akella",
+      "kind": "person",
+      "page": "people",
+      "title": "Uma Sisira Akella",
+      "url": "people.html#person-uma-sisira-akella",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:cem-akkaya": {
+      "id": "person:cem-akkaya",
+      "kind": "person",
+      "page": "people",
+      "title": "Cem Akkaya",
+      "url": "people.html#person-cem-akkaya",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:simon-bin-akter": {
+      "id": "person:simon-bin-akter",
+      "kind": "person",
+      "page": "people",
+      "title": "Simon Bin Akter",
+      "url": "people.html#person-simon-bin-akter",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:patricia-albacete": {
+      "id": "person:patricia-albacete",
+      "kind": "person",
+      "page": "people",
+      "title": "Patricia Albacete",
+      "url": "people.html#person-patricia-albacete",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:vincent-aleven": {
+      "id": "person:vincent-aleven",
+      "kind": "person",
+      "page": "people",
+      "title": "Vincent Aleven",
+      "url": "people.html#person-vincent-aleven",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:constantin-aliferis": {
+      "id": "person:constantin-aliferis",
+      "kind": "person",
+      "page": "people",
+      "title": "Constantin Aliferis",
+      "url": "people.html#person-constantin-aliferis",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:saeed-amizadeh": {
+      "id": "person:saeed-amizadeh",
+      "kind": "person",
+      "page": "people",
+      "title": "Saeed Amizadeh",
+      "url": "people.html#person-saeed-amizadeh",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:saman-amirpour-amraii": {
+      "id": "person:saman-amirpour-amraii",
+      "kind": "person",
+      "page": "people",
+      "title": "Saman Amirpour Amraii",
+      "url": "people.html#person-saman-amirpour-amraii",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:seshan-ananthasubramanian": {
+      "id": "person:seshan-ananthasubramanian",
+      "kind": "person",
+      "page": "people",
+      "title": "Seshan Ananthasubramanian",
+      "url": "people.html#person-seshan-ananthasubramanian",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:joshua-w-anderson": {
+      "id": "person:joshua-w-anderson",
+      "kind": "person",
+      "page": "people",
+      "title": "Joshua W Anderson",
+      "url": "people.html#person-joshua-w-anderson",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:bryan-andrews": {
+      "id": "person:bryan-andrews",
+      "kind": "person",
+      "page": "people",
+      "title": "Bryan Andrews",
+      "url": "people.html#person-bryan-andrews",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:annanya": {
+      "id": "person:annanya",
+      "kind": "person",
+      "page": "people",
+      "title": "Annanya",
+      "url": "people.html#person-annanya",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:john-aronis": {
+      "id": "person:john-aronis",
+      "kind": "person",
+      "page": "people",
+      "title": "John Aronis",
+      "url": "people.html#person-john-aronis",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yuya-asano": {
+      "id": "person:yuya-asano",
+      "kind": "person",
+      "page": "people",
+      "title": "Yuya Asano",
+      "url": "people.html#person-yuya-asano",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:kevin-ashley": {
+      "id": "person:kevin-ashley",
+      "kind": "person",
+      "page": "people",
+      "title": "Kevin Ashley",
+      "url": "people.html#person-kevin-ashley",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "AI and law",
+        "Learning and education",
+        "Language and information retrieval"
+      ]
+    },
+    "person:jeya-balaji-balasubramanian": {
+      "id": "person:jeya-balaji-balasubramanian",
+      "kind": "person",
+      "page": "people",
+      "title": "Jeya Balaji Balasubramanian",
+      "url": "people.html#person-jeya-balaji-balasubramanian",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:maneesh-bilalpur": {
+      "id": "person:maneesh-bilalpur",
+      "kind": "person",
+      "page": "people",
+      "title": "Maneesh Bilalpur",
+      "url": "people.html#person-maneesh-bilalpur",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:barry-blumenfeld": {
+      "id": "person:barry-blumenfeld",
+      "kind": "person",
+      "page": "people",
+      "title": "Barry Blumenfeld",
+      "url": "people.html#person-barry-blumenfeld",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:richard-boyce": {
+      "id": "person:richard-boyce",
+      "kind": "person",
+      "page": "people",
+      "title": "Richard Boyce",
+      "url": "people.html#person-richard-boyce",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Health and biomedicine",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:peter-brusilovsky": {
+      "id": "person:peter-brusilovsky",
+      "kind": "person",
+      "page": "people",
+      "title": "Peter Brusilovsky",
+      "url": "people.html#person-peter-brusilovsky",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Human-computer interaction",
+        "Learning and education",
+        "Recommender systems"
+      ]
+    },
+    "person:bruce-buchanan": {
+      "id": "person:bruce-buchanan",
+      "kind": "person",
+      "page": "people",
+      "title": "Bruce Buchanan",
+      "url": "people.html#person-bruce-buchanan",
+      "categories": [
+        "Emeriti faculty"
+      ],
+      "topics": []
+    },
+    "person:kyle-buettner": {
+      "id": "person:kyle-buettner",
+      "kind": "person",
+      "page": "people",
+      "title": "Kyle Buettner",
+      "url": "people.html#person-kyle-buettner",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:giuseppe-carenini": {
+      "id": "person:giuseppe-carenini",
+      "kind": "person",
+      "page": "people",
+      "title": "Giuseppe Carenini",
+      "url": "people.html#person-giuseppe-carenini",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:steve-casner": {
+      "id": "person:steve-casner",
+      "kind": "person",
+      "page": "people",
+      "title": "Steve Casner",
+      "url": "people.html#person-steve-casner",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:violetta-cavalli-sforza": {
+      "id": "person:violetta-cavalli-sforza",
+      "kind": "person",
+      "page": "people",
+      "title": "Violetta Cavalli-Sforza",
+      "url": "people.html#person-violetta-cavalli-sforza",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:min-chi": {
+      "id": "person:min-chi",
+      "kind": "person",
+      "page": "people",
+      "title": "Min Chi",
+      "url": "people.html#person-min-chi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:gil-citro": {
+      "id": "person:gil-citro",
+      "kind": "person",
+      "page": "people",
+      "title": "Gil Citro",
+      "url": "people.html#person-gil-citro",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:raquel-coelho": {
+      "id": "person:raquel-coelho",
+      "kind": "person",
+      "page": "people",
+      "title": "Raquel Coelho",
+      "url": "people.html#person-raquel-coelho",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Learning and education",
+        "Language and information retrieval"
+      ]
+    },
+    "person:michael-colaresi": {
+      "id": "person:michael-colaresi",
+      "kind": "person",
+      "page": "people",
+      "title": "Michael Colaresi",
+      "url": "people.html#person-michael-colaresi",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Social computing",
+        "Machine learning and reasoning",
+        "Language and information retrieval"
+      ]
+    },
+    "person:christina-conati": {
+      "id": "person:christina-conati",
+      "kind": "person",
+      "page": "people",
+      "title": "Christina Conati",
+      "url": "people.html#person-christina-conati",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:saba-dadsetan": {
+      "id": "person:saba-dadsetan",
+      "kind": "person",
+      "page": "people",
+      "title": "Saba Dadsetan",
+      "url": "people.html#person-saba-dadsetan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:denver-dash": {
+      "id": "person:denver-dash",
+      "kind": "person",
+      "page": "people",
+      "title": "Denver Dash",
+      "url": "people.html#person-denver-dash",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:heidi-davis": {
+      "id": "person:heidi-davis",
+      "kind": "person",
+      "page": "people",
+      "title": "Heidi Davis",
+      "url": "people.html#person-heidi-davis",
+      "categories": [
+        "Staff"
+      ],
+      "topics": []
+    },
+    "person:arthur-decillis": {
+      "id": "person:arthur-decillis",
+      "kind": "person",
+      "page": "people",
+      "title": "Arthur DeCillis",
+      "url": "people.html#person-arthur-decillis",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:christopher-deitrick": {
+      "id": "person:christopher-deitrick",
+      "kind": "person",
+      "page": "people",
+      "title": "Christopher Deitrick",
+      "url": "people.html#person-christopher-deitrick",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:lingjia-deng": {
+      "id": "person:lingjia-deng",
+      "kind": "person",
+      "page": "people",
+      "title": "Lingjia Deng",
+      "url": "people.html#person-lingjia-deng",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:ravi-desai": {
+      "id": "person:ravi-desai",
+      "kind": "person",
+      "page": "people",
+      "title": "Ravi Desai",
+      "url": "people.html#person-ravi-desai",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:benoit-desjardins": {
+      "id": "person:benoit-desjardins",
+      "kind": "person",
+      "page": "people",
+      "title": "Benoit Desjardins",
+      "url": "people.html#person-benoit-desjardins",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yaohan-ding": {
+      "id": "person:yaohan-ding",
+      "kind": "person",
+      "page": "people",
+      "title": "Yaohan Ding",
+      "url": "people.html#person-yaohan-ding",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:marek-druzdzel": {
+      "id": "person:marek-druzdzel",
+      "kind": "person",
+      "page": "people",
+      "title": "Marek Druzdzel",
+      "url": "people.html#person-marek-druzdzel",
+      "categories": [
+        "Emeriti faculty"
+      ],
+      "topics": []
+    },
+    "person:na-du": {
+      "id": "person:na-du",
+      "kind": "person",
+      "page": "people",
+      "title": "Na Du",
+      "url": "people.html#person-na-du",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Human-computer interaction"
+      ]
+    },
+    "person:jessi-espino": {
+      "id": "person:jessi-espino",
+      "kind": "person",
+      "page": "people",
+      "title": "Jessi Espino",
+      "url": "people.html#person-jessi-espino",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yao-fan": {
+      "id": "person:yao-fan",
+      "kind": "person",
+      "page": "people",
+      "title": "Yao Fan",
+      "url": "people.html#person-yao-fan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:nya-feinstein": {
+      "id": "person:nya-feinstein",
+      "kind": "person",
+      "page": "people",
+      "title": "Nya Feinstein",
+      "url": "people.html#person-nya-feinstein",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:donald-freeman": {
+      "id": "person:donald-freeman",
+      "kind": "person",
+      "page": "people",
+      "title": "Donald Freeman",
+      "url": "people.html#person-donald-freeman",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:madhavi-ganapathiraju": {
+      "id": "person:madhavi-ganapathiraju",
+      "kind": "person",
+      "page": "people",
+      "title": "Madhavi Ganapathiraju",
+      "url": "people.html#person-madhavi-ganapathiraju",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Machine learning and reasoning",
+        "Health and biomedicine"
+      ]
+    },
+    "person:philip-ganchev": {
+      "id": "person:philip-ganchev",
+      "kind": "person",
+      "page": "people",
+      "title": "Philip Ganchev",
+      "url": "people.html#person-philip-ganchev",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:fengyi-gao": {
+      "id": "person:fengyi-gao",
+      "kind": "person",
+      "page": "people",
+      "title": "Fengyi Gao",
+      "url": "people.html#person-fengyi-gao",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:ilya-goldin": {
+      "id": "person:ilya-goldin",
+      "kind": "person",
+      "page": "people",
+      "title": "Ilya Goldin",
+      "url": "people.html#person-ilya-goldin",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:zhiwei-gong": {
+      "id": "person:zhiwei-gong",
+      "kind": "person",
+      "page": "people",
+      "title": "Zhiwei Gong",
+      "url": "people.html#person-zhiwei-gong",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:matthias-grabmair": {
+      "id": "person:matthias-grabmair",
+      "kind": "person",
+      "page": "people",
+      "title": "Matthias Grabmair",
+      "url": "people.html#person-matthias-grabmair",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:morgan-gray": {
+      "id": "person:morgan-gray",
+      "kind": "person",
+      "page": "people",
+      "title": "Morgan A. Gray",
+      "url": "people.html#person-morgan-gray",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:werner-hager": {
+      "id": "person:werner-hager",
+      "kind": "person",
+      "page": "people",
+      "title": "Werner Hager",
+      "url": "people.html#person-werner-hager",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:teng-han": {
+      "id": "person:teng-han",
+      "kind": "person",
+      "page": "people",
+      "title": "Teng Han",
+      "url": "people.html#person-teng-han",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:degan-hao": {
+      "id": "person:degan-hao",
+      "kind": "person",
+      "page": "people",
+      "title": "Degan Hao",
+      "url": "people.html#person-degan-hao",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:anthony-harris": {
+      "id": "person:anthony-harris",
+      "kind": "person",
+      "page": "people",
+      "title": "Anthony Harris",
+      "url": "people.html#person-anthony-harris",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:homa-baradaran-hashemi": {
+      "id": "person:homa-baradaran-hashemi",
+      "kind": "person",
+      "page": "people",
+      "title": "Homa Baradaran Hashemi",
+      "url": "people.html#person-homa-baradaran-hashemi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:milos-hauskrecht": {
+      "id": "person:milos-hauskrecht",
+      "kind": "person",
+      "page": "people",
+      "title": "Milos Hauskrecht",
+      "url": "people.html#person-milos-hauskrecht",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Machine learning and reasoning",
+        "Health and biomedicine"
+      ]
+    },
+    "person:daqing-he": {
+      "id": "person:daqing-he",
+      "kind": "person",
+      "page": "people",
+      "title": "Daqing He",
+      "url": "people.html#person-daqing-he",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Language and information retrieval",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:daniel-hennessy": {
+      "id": "person:daniel-hennessy",
+      "kind": "person",
+      "page": "people",
+      "title": "Daniel Hennessy",
+      "url": "people.html#person-daniel-hennessy",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:gerardina-hernandez": {
+      "id": "person:gerardina-hernandez",
+      "kind": "person",
+      "page": "people",
+      "title": "Gerardina Hernandez",
+      "url": "people.html#person-gerardina-hernandez",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:stephen-hirtle": {
+      "id": "person:stephen-hirtle",
+      "kind": "person",
+      "page": "people",
+      "title": "Stephen Hirtle",
+      "url": "people.html#person-stephen-hirtle",
+      "categories": [
+        "Emeriti faculty"
+      ],
+      "topics": []
+    },
+    "person:harry-hochheiser": {
+      "id": "person:harry-hochheiser",
+      "kind": "person",
+      "page": "people",
+      "title": "Harry Hochheiser",
+      "url": "people.html#person-harry-hochheiser",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Human-computer interaction",
+        "Health and biomedicine",
+        "Language and information retrieval"
+      ]
+    },
+    "person:paul-hoffmann": {
+      "id": "person:paul-hoffmann",
+      "kind": "person",
+      "page": "people",
+      "title": "Paul Hoffmann",
+      "url": "people.html#person-paul-hoffmann",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:william-hogan": {
+      "id": "person:william-hogan",
+      "kind": "person",
+      "page": "people",
+      "title": "William Hogan",
+      "url": "people.html#person-william-hogan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:roya-hosseini": {
+      "id": "person:roya-hosseini",
+      "kind": "person",
+      "page": "people",
+      "title": "Roya Hosseini",
+      "url": "people.html#person-roya-hosseini",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yufei-huang": {
+      "id": "person:yufei-huang",
+      "kind": "person",
+      "page": "people",
+      "title": "Yufei Huang",
+      "url": "people.html#person-yufei-huang",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Health and biomedicine"
+      ]
+    },
+    "person:yun-huang": {
+      "id": "person:yun-huang",
+      "kind": "person",
+      "page": "people",
+      "title": "Yun Huang",
+      "url": "people.html#person-yun-huang",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:fattaneh-jabbari": {
+      "id": "person:fattaneh-jabbari",
+      "kind": "person",
+      "page": "people",
+      "title": "Fattaneh Jabbari",
+      "url": "people.html#person-fattaneh-jabbari",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:pam-jordan": {
+      "id": "person:pam-jordan",
+      "kind": "person",
+      "page": "people",
+      "title": "Pam Jordan",
+      "url": "people.html#person-pam-jordan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:david-joslin": {
+      "id": "person:david-joslin",
+      "kind": "person",
+      "page": "people",
+      "title": "David Joslin",
+      "url": "people.html#person-david-joslin",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:sung-young-jung": {
+      "id": "person:sung-young-jung",
+      "kind": "person",
+      "page": "people",
+      "title": "Sung-Young Jung",
+      "url": "people.html#person-sung-young-jung",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:tushar-kansal": {
+      "id": "person:tushar-kansal",
+      "kind": "person",
+      "page": "people",
+      "title": "Tushar Kansal",
+      "url": "people.html#person-tushar-kansal",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:omid-kashefi": {
+      "id": "person:omid-kashefi",
+      "kind": "person",
+      "page": "people",
+      "title": "Omid Kashefi",
+      "url": "people.html#person-omid-kashefi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:anoosh-katibshahidi": {
+      "id": "person:anoosh-katibshahidi",
+      "kind": "person",
+      "page": "people",
+      "title": "Anoosh Katibshahidi",
+      "url": "people.html#person-anoosh-katibshahidi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:mehmet-kayaalp": {
+      "id": "person:mehmet-kayaalp",
+      "kind": "person",
+      "page": "people",
+      "title": "Mehmet Kayaalp",
+      "url": "people.html#person-mehmet-kayaalp",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:manurag-khullar": {
+      "id": "person:manurag-khullar",
+      "kind": "person",
+      "page": "people",
+      "title": "Manurag Khullar",
+      "url": "people.html#person-manurag-khullar",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:xiaohui-kong": {
+      "id": "person:xiaohui-kong",
+      "kind": "person",
+      "page": "people",
+      "title": "Xiaohui Kong",
+      "url": "people.html#person-xiaohui-kong",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:adriana-kovashka": {
+      "id": "person:adriana-kovashka",
+      "kind": "person",
+      "page": "people",
+      "title": "Adriana Kovashka",
+      "url": "people.html#person-adriana-kovashka",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Computer vision",
+        "Language and information retrieval"
+      ]
+    },
+    "person:branislav-kveton": {
+      "id": "person:branislav-kveton",
+      "kind": "person",
+      "page": "people",
+      "title": "Branislav Kveton",
+      "url": "people.html#person-branislav-kveton",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:alan-lesgold": {
+      "id": "person:alan-lesgold",
+      "kind": "person",
+      "page": "people",
+      "title": "Alan Lesgold",
+      "url": "people.html#person-alan-lesgold",
+      "categories": [
+        "Emeriti faculty"
+      ],
+      "topics": []
+    },
+    "person:michael-lewis": {
+      "id": "person:michael-lewis",
+      "kind": "person",
+      "page": "people",
+      "title": "Michael Lewis",
+      "url": "people.html#person-michael-lewis",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Human-computer interaction",
+        "Language and information retrieval"
+      ]
+    },
+    "person:huao-li": {
+      "id": "person:huao-li",
+      "kind": "person",
+      "page": "people",
+      "title": "Huao Li",
+      "url": "people.html#person-huao-li",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:jiren-li": {
+      "id": "person:jiren-li",
+      "kind": "person",
+      "page": "people",
+      "title": "Jiren Li",
+      "url": "people.html#person-jiren-li",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:lorraine-xiang-li": {
+      "id": "person:lorraine-xiang-li",
+      "kind": "person",
+      "page": "people",
+      "title": "Lorraine Xiang Li",
+      "url": "people.html#person-lorraine-xiang-li",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Language and information retrieval",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:yu-ru-lin": {
+      "id": "person:yu-ru-lin",
+      "kind": "person",
+      "page": "people",
+      "title": "Yu-Ru Lin",
+      "url": "people.html#person-yu-ru-lin",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Social computing"
+      ]
+    },
+    "person:diane-litman": {
+      "id": "person:diane-litman",
+      "kind": "person",
+      "page": "people",
+      "title": "Diane Litman",
+      "url": "people.html#person-diane-litman",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Language and information retrieval",
+        "Learning and education"
+      ]
+    },
+    "person:nick-littlefield": {
+      "id": "person:nick-littlefield",
+      "kind": "person",
+      "page": "people",
+      "title": "Nick Littlefield",
+      "url": "people.html#person-nick-littlefield",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:janet-liu": {
+      "id": "person:janet-liu",
+      "kind": "person",
+      "page": "people",
+      "title": "Janet Liu",
+      "url": "people.html#person-janet-liu",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Language and information retrieval"
+      ]
+    },
+    "person:tsai-ching-lu": {
+      "id": "person:tsai-ching-lu",
+      "kind": "person",
+      "page": "people",
+      "title": "Tsai-Ching Lu",
+      "url": "people.html#person-tsai-ching-lu",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:xinghua-lu": {
+      "id": "person:xinghua-lu",
+      "kind": "person",
+      "page": "people",
+      "title": "Xinghua Lu",
+      "url": "people.html#person-xinghua-lu",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Health and biomedicine",
+        "Language and information retrieval"
+      ]
+    },
+    "person:jun-luo": {
+      "id": "person:jun-luo",
+      "kind": "person",
+      "page": "people",
+      "title": "Jun Luo",
+      "url": "people.html#person-jun-luo",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:collin-f-lynch": {
+      "id": "person:collin-f-lynch",
+      "kind": "person",
+      "page": "people",
+      "title": "Collin F. Lynch",
+      "url": "people.html#person-collin-f-lynch",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:haiyi-ma": {
+      "id": "person:haiyi-ma",
+      "kind": "person",
+      "page": "people",
+      "title": "Haiyi Ma",
+      "url": "people.html#person-haiyi-ma",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:lili-ma": {
+      "id": "person:lili-ma",
+      "kind": "person",
+      "page": "people",
+      "title": "Lili Ma",
+      "url": "people.html#person-lili-ma",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:tristan-maidment": {
+      "id": "person:tristan-maidment",
+      "kind": "person",
+      "page": "people",
+      "title": "Tristan Maidment",
+      "url": "people.html#person-tristan-maidment",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:subramani-mani": {
+      "id": "person:subramani-mani",
+      "kind": "person",
+      "page": "people",
+      "title": "Subramani Mani",
+      "url": "people.html#person-subramani-mani",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:noboru-matsuda": {
+      "id": "person:noboru-matsuda",
+      "kind": "person",
+      "page": "people",
+      "title": "Noboru Matsuda",
+      "url": "people.html#person-noboru-matsuda",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:john-mcintyre": {
+      "id": "person:john-mcintyre",
+      "kind": "person",
+      "page": "people",
+      "title": "John McIntyre",
+      "url": "people.html#person-john-mcintyre",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:bruce-mclaren": {
+      "id": "person:bruce-mclaren",
+      "kind": "person",
+      "page": "people",
+      "title": "Bruce McLaren",
+      "url": "people.html#person-bruce-mclaren",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:zeyuan-meng": {
+      "id": "person:zeyuan-meng",
+      "kind": "person",
+      "page": "people",
+      "title": "Zeyuan Meng",
+      "url": "people.html#person-zeyuan-meng",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:thahir-p-mohamed": {
+      "id": "person:thahir-p-mohamed",
+      "kind": "person",
+      "page": "people",
+      "title": "Thahir P. Mohamed",
+      "url": "people.html#person-thahir-p-mohamed",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:behrang-mohit": {
+      "id": "person:behrang-mohit",
+      "kind": "person",
+      "page": "people",
+      "title": "Behrang Mohit",
+      "url": "people.html#person-behrang-mohit",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:stefano-monti": {
+      "id": "person:stefano-monti",
+      "kind": "person",
+      "page": "people",
+      "title": "Stefano Monti",
+      "url": "people.html#person-stefano-monti",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:neil-kunal-munjal": {
+      "id": "person:neil-kunal-munjal",
+      "kind": "person",
+      "page": "people",
+      "title": "Neil Kunal Munjal",
+      "url": "people.html#person-neil-kunal-munjal",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:paul-munro": {
+      "id": "person:paul-munro",
+      "kind": "person",
+      "page": "people",
+      "title": "Paul Munro",
+      "url": "people.html#person-paul-munro",
+      "categories": [
+        "Emeriti faculty"
+      ],
+      "topics": []
+    },
+    "person:nihal-murali": {
+      "id": "person:nihal-murali",
+      "kind": "person",
+      "page": "people",
+      "title": "Nihal Murali",
+      "url": "people.html#person-nihal-murali",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:chas-murray": {
+      "id": "person:chas-murray",
+      "kind": "person",
+      "page": "people",
+      "title": "Chas Murray",
+      "url": "people.html#person-chas-murray",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:mahdi-pakadaman-naeini": {
+      "id": "person:mahdi-pakadaman-naeini",
+      "kind": "person",
+      "page": "people",
+      "title": "Mahdi Pakadaman Naeini",
+      "url": "people.html#person-mahdi-pakadaman-naeini",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:abhay-nandiraju": {
+      "id": "person:abhay-nandiraju",
+      "kind": "person",
+      "page": "people",
+      "title": "Abhay Nandiraju",
+      "url": "people.html#person-abhay-nandiraju",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:arun-balajiee-lekshmi-narayanan": {
+      "id": "person:arun-balajiee-lekshmi-narayanan",
+      "kind": "person",
+      "page": "people",
+      "title": "Arun Balajiee Lekshmi Narayanan",
+      "url": "people.html#person-arun-balajiee-lekshmi-narayanan",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:giacomo-nebbia": {
+      "id": "person:giacomo-nebbia",
+      "kind": "person",
+      "page": "people",
+      "title": "Giacomo Nebbia",
+      "url": "people.html#person-giacomo-nebbia",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:hatice-osmanbeyoglu": {
+      "id": "person:hatice-osmanbeyoglu",
+      "kind": "person",
+      "page": "people",
+      "title": "Hatice Osmanbeyoglu",
+      "url": "people.html#person-hatice-osmanbeyoglu",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": []
+    },
+    "person:nathaniel-paine": {
+      "id": "person:nathaniel-paine",
+      "kind": "person",
+      "page": "people",
+      "title": "Nathaniel Paine",
+      "url": "people.html#person-nathaniel-paine",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:anandeep-pannu": {
+      "id": "person:anandeep-pannu",
+      "kind": "person",
+      "page": "people",
+      "title": "Anandeep Pannu",
+      "url": "people.html#person-anandeep-pannu",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:massimo-paolucci": {
+      "id": "person:massimo-paolucci",
+      "kind": "person",
+      "page": "people",
+      "title": "Massimo Paolucci",
+      "url": "people.html#person-massimo-paolucci",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:hyung-jung-hj-park": {
+      "id": "person:hyung-jung-hj-park",
+      "kind": "person",
+      "page": "people",
+      "title": "Hyung Jung (H.J.) Park",
+      "url": "people.html#person-hyung-jung-hj-park",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Health and biomedicine",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:richard-pelikan": {
+      "id": "person:richard-pelikan",
+      "kind": "person",
+      "page": "people",
+      "title": "Richard Pelikan",
+      "url": "people.html#person-richard-pelikan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:ellie-sagheb-hossein-pour": {
+      "id": "person:ellie-sagheb-hossein-pour",
+      "kind": "person",
+      "page": "people",
+      "title": "Ellie Sagheb Hossein Pour",
+      "url": "people.html#person-ellie-sagheb-hossein-pour",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:jialan-que": {
+      "id": "person:jialan-que",
+      "kind": "person",
+      "page": "people",
+      "title": "Jialan Que",
+      "url": "people.html#person-jialan-que",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:john-rafla": {
+      "id": "person:john-rafla",
+      "kind": "person",
+      "page": "people",
+      "title": "John Rafla",
+      "url": "people.html#person-john-rafla",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:matthew-ragoza": {
+      "id": "person:matthew-ragoza",
+      "kind": "person",
+      "page": "people",
+      "title": "Matthew Ragoza",
+      "url": "people.html#person-matthew-ragoza",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:zahra-rahimi": {
+      "id": "person:zahra-rahimi",
+      "kind": "person",
+      "page": "people",
+      "title": "Zahra Rahimi",
+      "url": "people.html#person-zahra-rahimi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:amin-rahimian": {
+      "id": "person:amin-rahimian",
+      "kind": "person",
+      "page": "people",
+      "title": "Amin Rahimian",
+      "url": "people.html#person-amin-rahimian",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Machine learning and reasoning",
+        "Social computing"
+      ]
+    },
+    "person:sailesh-ramakrishnan": {
+      "id": "person:sailesh-ramakrishnan",
+      "kind": "person",
+      "page": "people",
+      "title": "Sailesh Ramakrishnan",
+      "url": "people.html#person-sailesh-ramakrishnan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:shuangxia-ren": {
+      "id": "person:shuangxia-ren",
+      "kind": "person",
+      "page": "people",
+      "title": "Shuangxia Ren",
+      "url": "people.html#person-shuangxia-ren",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:michael-ringenberg": {
+      "id": "person:michael-ringenberg",
+      "kind": "person",
+      "page": "people",
+      "title": "Michael Ringenberg",
+      "url": "people.html#person-michael-ringenberg",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yagil-ronen": {
+      "id": "person:yagil-ronen",
+      "kind": "person",
+      "page": "people",
+      "title": "Yagil Ronen",
+      "url": "people.html#person-yagil-ronen",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:jonathan-rubin": {
+      "id": "person:jonathan-rubin",
+      "kind": "person",
+      "page": "people",
+      "title": "Jonathan Rubin",
+      "url": "people.html#person-jonathan-rubin",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:shaghayegh-sherry-sahebi": {
+      "id": "person:shaghayegh-sherry-sahebi",
+      "kind": "person",
+      "page": "people",
+      "title": "Shaghayegh (Sherry) Sahebi",
+      "url": "people.html#person-shaghayegh-sherry-sahebi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:jaromir-savelka": {
+      "id": "person:jaromir-savelka",
+      "kind": "person",
+      "page": "people",
+      "title": "Jaromir Savelka",
+      "url": "people.html#person-jaromir-savelka",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:christian-schunn": {
+      "id": "person:christian-schunn",
+      "kind": "person",
+      "page": "people",
+      "title": "Christian Schunn",
+      "url": "people.html#person-christian-schunn",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Learning and education",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:yanna-shen": {
+      "id": "person:yanna-shen",
+      "kind": "person",
+      "page": "people",
+      "title": "Yanna Shen",
+      "url": "people.html#person-yanna-shen",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:courtney-sheridan": {
+      "id": "person:courtney-sheridan",
+      "kind": "person",
+      "page": "people",
+      "title": "Courtney Sheridan",
+      "url": "people.html#person-courtney-sheridan",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:lanfei-shi": {
+      "id": "person:lanfei-shi",
+      "kind": "person",
+      "page": "people",
+      "title": "Lanfei Shi",
+      "url": "people.html#person-lanfei-shi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:ryan-shi": {
+      "id": "person:ryan-shi",
+      "kind": "person",
+      "page": "people",
+      "title": "Ryan Shi",
+      "url": "people.html#person-ryan-shi",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Social computing",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:harsh-sinha": {
+      "id": "person:harsh-sinha",
+      "kind": "person",
+      "page": "people",
+      "title": "Harsh Sinha",
+      "url": "people.html#person-harsh-sinha",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:sonish-sivarajkumar": {
+      "id": "person:sonish-sivarajkumar",
+      "kind": "person",
+      "page": "people",
+      "title": "Sonish Sivarajkumar",
+      "url": "people.html#person-sonish-sivarajkumar",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:amy-soller": {
+      "id": "person:amy-soller",
+      "kind": "person",
+      "page": "people",
+      "title": "Amy Soller",
+      "url": "people.html#person-amy-soller",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:thomas-spalthoff": {
+      "id": "person:thomas-spalthoff",
+      "kind": "person",
+      "page": "people",
+      "title": "Thomas Spalthoff",
+      "url": "people.html#person-thomas-spalthoff",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:daniel-steinberg": {
+      "id": "person:daniel-steinberg",
+      "kind": "person",
+      "page": "people",
+      "title": "Daniel Steinberg",
+      "url": "people.html#person-daniel-steinberg",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:matthew-stokes": {
+      "id": "person:matthew-stokes",
+      "kind": "person",
+      "page": "people",
+      "title": "Matthew Stokes",
+      "url": "people.html#person-matthew-stokes",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:jeffrey-sullivan": {
+      "id": "person:jeffrey-sullivan",
+      "kind": "person",
+      "page": "people",
+      "title": "Jeffrey Sullivan",
+      "url": "people.html#person-jeffrey-sullivan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:li-sun": {
+      "id": "person:li-sun",
+      "kind": "person",
+      "page": "people",
+      "title": "Li Sun",
+      "url": "people.html#person-li-sun",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yuriy-sverchkov": {
+      "id": "person:yuriy-sverchkov",
+      "kind": "person",
+      "page": "people",
+      "title": "Yuriy Sverchkov",
+      "url": "people.html#person-yuriy-sverchkov",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:ahmad-p-tafti": {
+      "id": "person:ahmad-p-tafti",
+      "kind": "person",
+      "page": "people",
+      "title": "Ahmad P Tafti",
+      "url": "people.html#person-ahmad-p-tafti",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Computer vision",
+        "Health and biomedicine",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:mohammadamin-tajgardoon": {
+      "id": "person:mohammadamin-tajgardoon",
+      "kind": "person",
+      "page": "people",
+      "title": "Mohammadamin Tajgardoon",
+      "url": "people.html#person-mohammadamin-tajgardoon",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:sanya-bathla-taneja": {
+      "id": "person:sanya-bathla-taneja",
+      "kind": "person",
+      "page": "people",
+      "title": "Sanya Bathla Taneja",
+      "url": "people.html#person-sanya-bathla-taneja",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:khushboo-thaker": {
+      "id": "person:khushboo-thaker",
+      "kind": "person",
+      "page": "people",
+      "title": "Khushboo Thaker",
+      "url": "people.html#person-khushboo-thaker",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:mahbaneh-eshaghzadeh-torbati": {
+      "id": "person:mahbaneh-eshaghzadeh-torbati",
+      "kind": "person",
+      "page": "people",
+      "title": "Mahbaneh Eshaghzadeh Torbati",
+      "url": "people.html#person-mahbaneh-eshaghzadeh-torbati",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:jozsef-toth": {
+      "id": "person:jozsef-toth",
+      "kind": "person",
+      "page": "people",
+      "title": "Jozsef Toth",
+      "url": "people.html#person-jozsef-toth",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:gaurav-trivedi": {
+      "id": "person:gaurav-trivedi",
+      "kind": "person",
+      "page": "people",
+      "title": "Gaurav Trivedi",
+      "url": "people.html#person-gaurav-trivedi",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:ioannis-tsamardinos": {
+      "id": "person:ioannis-tsamardinos",
+      "kind": "person",
+      "page": "people",
+      "title": "Ioannis Tsamardinos",
+      "url": "people.html#person-ioannis-tsamardinos",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:dana-l-tudorascu": {
+      "id": "person:dana-l-tudorascu",
+      "kind": "person",
+      "page": "people",
+      "title": "Dana L Tudorascu",
+      "url": "people.html#person-dana-l-tudorascu",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Health and biomedicine"
+      ]
+    },
+    "person:deniz-sonmez-unal": {
+      "id": "person:deniz-sonmez-unal",
+      "kind": "person",
+      "page": "people",
+      "title": "Deniz Sonmez Unal",
+      "url": "people.html#person-deniz-sonmez-unal",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:sigalit-ur": {
+      "id": "person:sigalit-ur",
+      "kind": "person",
+      "page": "people",
+      "title": "Sigalit Ur",
+      "url": "people.html#person-sigalit-ur",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:shyam-visweswaran": {
+      "id": "person:shyam-visweswaran",
+      "kind": "person",
+      "page": "people",
+      "title": "Shyam Visweswaran",
+      "url": "people.html#person-shyam-visweswaran",
+      "categories": [
+        "Faculty",
+        "Alumni"
+      ],
+      "topics": [
+        "Health and biomedicine",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:michael-wagner": {
+      "id": "person:michael-wagner",
+      "kind": "person",
+      "page": "people",
+      "title": "Michael Wagner",
+      "url": "people.html#person-michael-wagner",
+      "categories": [
+        "Alumni",
+        "Emeriti faculty"
+      ],
+      "topics": []
+    },
+    "person:erin-walker": {
+      "id": "person:erin-walker",
+      "kind": "person",
+      "page": "people",
+      "title": "Erin Walker",
+      "url": "people.html#person-erin-walker",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Learning and education",
+        "Human-computer interaction"
+      ]
+    },
+    "person:phillip-walker": {
+      "id": "person:phillip-walker",
+      "kind": "person",
+      "page": "people",
+      "title": "Phillip Walker",
+      "url": "people.html#person-phillip-walker",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:haiqin-wang": {
+      "id": "person:haiqin-wang",
+      "kind": "person",
+      "page": "people",
+      "title": "Haiqin Wang",
+      "url": "people.html#person-haiqin-wang",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:mengdi-wang": {
+      "id": "person:mengdi-wang",
+      "kind": "person",
+      "page": "people",
+      "title": "Mengdi Wang",
+      "url": "people.html#person-mengdi-wang",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:shuguang-wang": {
+      "id": "person:shuguang-wang",
+      "kind": "person",
+      "page": "people",
+      "title": "Shuguang Wang",
+      "url": "people.html#person-shuguang-wang",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:wei-wang": {
+      "id": "person:wei-wang",
+      "kind": "person",
+      "page": "people",
+      "title": "Wei Wang",
+      "url": "people.html#person-wei-wang",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yanshan-wang": {
+      "id": "person:yanshan-wang",
+      "kind": "person",
+      "page": "people",
+      "title": "Yanshan Wang",
+      "url": "people.html#person-yanshan-wang",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Health and biomedicine",
+        "Language and information retrieval",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:arthur-ward": {
+      "id": "person:arthur-ward",
+      "kind": "person",
+      "page": "people",
+      "title": "Arthur Ward",
+      "url": "people.html#person-arthur-ward",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:chuck-webster": {
+      "id": "person:chuck-webster",
+      "kind": "person",
+      "page": "people",
+      "title": "Chuck Webster",
+      "url": "people.html#person-chuck-webster",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:eric-williams": {
+      "id": "person:eric-williams",
+      "kind": "person",
+      "page": "people",
+      "title": "Eric Williams",
+      "url": "people.html#person-eric-williams",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:theresa-wilson": {
+      "id": "person:theresa-wilson",
+      "kind": "person",
+      "page": "people",
+      "title": "Theresa Wilson",
+      "url": "people.html#person-theresa-wilson",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:quinn-wolter": {
+      "id": "person:quinn-wolter",
+      "kind": "person",
+      "page": "people",
+      "title": "Quinn Wolter",
+      "url": "people.html#person-quinn-wolter",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:ian-wong": {
+      "id": "person:ian-wong",
+      "kind": "person",
+      "page": "people",
+      "title": "Ian Wong",
+      "url": "people.html#person-ian-wong",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:shandong-wu": {
+      "id": "person:shandong-wu",
+      "kind": "person",
+      "page": "people",
+      "title": "Shandong Wu",
+      "url": "people.html#person-shandong-wu",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Computer vision",
+        "Health and biomedicine",
+        "Machine learning and reasoning"
+      ]
+    },
+    "person:huihui-xu": {
+      "id": "person:huihui-xu",
+      "kind": "person",
+      "page": "people",
+      "title": "Huihui Xu",
+      "url": "people.html#person-huihui-xu",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yanwu-xu": {
+      "id": "person:yanwu-xu",
+      "kind": "person",
+      "page": "people",
+      "title": "Yanwu Xu",
+      "url": "people.html#person-yanwu-xu",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:diyang-xue": {
+      "id": "person:diyang-xue",
+      "kind": "person",
+      "page": "people",
+      "title": "Diyang Xue",
+      "url": "people.html#person-diyang-xue",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:yang-ye": {
+      "id": "person:yang-ye",
+      "kind": "person",
+      "page": "people",
+      "title": "Yang Ye",
+      "url": "people.html#person-yang-ye",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:ye-ye": {
+      "id": "person:ye-ye",
+      "kind": "person",
+      "page": "people",
+      "title": "Ye Ye",
+      "url": "people.html#person-ye-ye",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:changwon-yoo": {
+      "id": "person:changwon-yoo",
+      "kind": "person",
+      "page": "people",
+      "title": "Changwon Yoo",
+      "url": "people.html#person-changwon-yoo",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:jonathan-young": {
+      "id": "person:jonathan-young",
+      "kind": "person",
+      "page": "people",
+      "title": "Jonathan Young",
+      "url": "people.html#person-jonathan-young",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:r-michael-young": {
+      "id": "person:r-michael-young",
+      "kind": "person",
+      "page": "people",
+      "title": "R. Michael Young",
+      "url": "people.html#person-r-michael-young",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:ke-yu": {
+      "id": "person:ke-yu",
+      "kind": "person",
+      "page": "people",
+      "title": "Ke Yu",
+      "url": "people.html#person-ke-yu",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:changhe-yuan": {
+      "id": "person:changhe-yuan",
+      "kind": "person",
+      "page": "people",
+      "title": "Changhe Yuan",
+      "url": "people.html#person-changhe-yuan",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:hang-zhang": {
+      "id": "person:hang-zhang",
+      "kind": "person",
+      "page": "people",
+      "title": "Hang Zhang",
+      "url": "people.html#person-hang-zhang",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:jun-zhang": {
+      "id": "person:jun-zhang",
+      "kind": "person",
+      "page": "people",
+      "title": "Jun Zhang",
+      "url": "people.html#person-jun-zhang",
+      "categories": [
+        "Alumni"
+      ],
+      "topics": []
+    },
+    "person:li-zhang": {
+      "id": "person:li-zhang",
+      "kind": "person",
+      "page": "people",
+      "title": "Li Zhang",
+      "url": "people.html#person-li-zhang",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "person:leming-zhou": {
+      "id": "person:leming-zhou",
+      "kind": "person",
+      "page": "people",
+      "title": "Leming Zhou",
+      "url": "people.html#person-leming-zhou",
+      "categories": [
+        "Faculty"
+      ],
+      "topics": [
+        "Machine learning and reasoning",
+        "Security and privacy"
+      ]
+    },
+    "person:zhengbo-zhou": {
+      "id": "person:zhengbo-zhou",
+      "kind": "person",
+      "page": "people",
+      "title": "Zhengbo Zhou",
+      "url": "people.html#person-zhengbo-zhou",
+      "categories": [
+        "Graduate students"
+      ],
+      "topics": []
+    },
+    "topic:ai-and-law": {
+      "id": "topic:ai-and-law",
+      "kind": "topic",
+      "page": "people",
+      "title": "AI and law",
+      "url": "people.html?topic=AI%20and%20law",
+      "research_group_url": "research--artificial-intelligence-and-law-group.html",
+      "research_group_title": "Artificial Intelligence and Law Group",
+      "courses_query": "Legal"
+    },
+    "topic:computer-vision": {
+      "id": "topic:computer-vision",
+      "kind": "topic",
+      "page": "people",
+      "title": "Computer vision",
+      "url": "people.html?topic=Computer%20vision",
+      "research_group_url": "research--computer-vision-group.html",
+      "research_group_title": "Computer Vision Group",
+      "courses_query": "Vision"
+    },
+    "topic:health-and-biomedicine": {
+      "id": "topic:health-and-biomedicine",
+      "kind": "topic",
+      "page": "people",
+      "title": "Health and biomedicine",
+      "url": "people.html?topic=Health%20and%20biomedicine",
+      "research_group_url": "research--biomedical-informatics-group.html",
+      "research_group_title": "Biomedical Informatics Group",
+      "courses_query": "Biomedical"
+    },
+    "topic:human-computer-interaction": {
+      "id": "topic:human-computer-interaction",
+      "kind": "topic",
+      "page": "people",
+      "title": "Human-computer interaction",
+      "url": "people.html?topic=Human-computer%20interaction",
+      "research_group_url": "research--intelligent-tutoring-systems-and-educational-technology-group.html",
+      "research_group_title": "Intelligent Tutoring Systems & Educational Technology Group",
+      "courses_query": "Interactive"
+    },
+    "topic:language-and-information-retrieval": {
+      "id": "topic:language-and-information-retrieval",
+      "kind": "topic",
+      "page": "people",
+      "title": "Language and information retrieval",
+      "url": "people.html?topic=Language%20and%20information%20retrieval",
+      "research_group_url": "research--natural-language-processing-and-information-retreival-group.html",
+      "research_group_title": "Natural Language Processing & Information Retrieval Group",
+      "courses_query": "Language"
+    },
+    "topic:learning-and-education": {
+      "id": "topic:learning-and-education",
+      "kind": "topic",
+      "page": "people",
+      "title": "Learning and education",
+      "url": "people.html?topic=Learning%20and%20education",
+      "research_group_url": "research--intelligent-tutoring-systems-and-educational-technology-group.html",
+      "research_group_title": "Intelligent Tutoring Systems & Educational Technology Group",
+      "courses_query": "ISSP 2130"
+    },
+    "topic:machine-learning-and-reasoning": {
+      "id": "topic:machine-learning-and-reasoning",
+      "kind": "topic",
+      "page": "people",
+      "title": "Machine learning and reasoning",
+      "url": "people.html?topic=Machine%20learning%20and%20reasoning",
+      "research_group_url": "research--machine-learning-and-decision-making-group.html",
+      "research_group_title": "Machine Learning & Decision Making Group",
+      "courses_query": "Machine Learning"
+    },
+    "topic:recommender-systems": {
+      "id": "topic:recommender-systems",
+      "kind": "topic",
+      "page": "people",
+      "title": "Recommender systems",
+      "url": "people.html?topic=Recommender%20systems",
+      "research_group_url": "research--ai-and-society-group.html",
+      "research_group_title": "AI and Society Group",
+      "courses_query": "Information Storage"
+    },
+    "topic:security-and-privacy": {
+      "id": "topic:security-and-privacy",
+      "kind": "topic",
+      "page": "people",
+      "title": "Security and privacy",
+      "url": "people.html?topic=Security%20and%20privacy",
+      "research_group_url": "research--ai-and-society-group.html",
+      "research_group_title": "AI and Society Group",
+      "courses_query": "Ethics"
+    },
+    "topic:social-computing": {
+      "id": "topic:social-computing",
+      "kind": "topic",
+      "page": "people",
+      "title": "Social computing",
+      "url": "people.html?topic=Social%20computing",
+      "research_group_url": "research--ai-and-society-group.html",
+      "research_group_title": "AI and Society Group",
+      "courses_query": "Network Science"
+    },
+    "guide:registration": {
+      "id": "guide:registration",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Lift an advising hold",
+      "url": "resources.html#registration"
+    },
+    "guide:permissions": {
+      "id": "guide:permissions",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Request a course permission number",
+      "url": "resources.html#permissions"
+    },
+    "guide:aar": {
+      "id": "guide:aar",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Retrieve your Academic Advising Report (AAR)",
+      "url": "resources.html#aar"
+    },
+    "guide:substitutions": {
+      "id": "guide:substitutions",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Course substitutions and transfer credits",
+      "url": "resources.html#substitutions"
+    },
+    "guide:travel-grants": {
+      "id": "guide:travel-grants",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Travel grants and research computing",
+      "url": "resources.html#travel-grants"
+    },
+    "guide:change-advisor": {
+      "id": "guide:change-advisor",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Change your advisor",
+      "url": "resources.html#change-advisor"
+    },
+    "guide:pche": {
+      "id": "guide:pche",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Take a course at another university (PCHE cross-registration)",
+      "url": "resources.html#pche"
+    },
+    "guide:graduation": {
+      "id": "guide:graduation",
+      "kind": "guide",
+      "page": "resources",
+      "title": "Prepare for graduation",
+      "url": "resources.html#graduation"
+    },
+    "funding:phd-funding": {
+      "id": "funding:phd-funding",
+      "kind": "funding",
+      "page": "funding",
+      "title": "PhD Fellowships, GSR Assistantships & Training Grants",
+      "url": "funding.html#phd-funding"
+    },
+    "funding:ms-funding": {
+      "id": "funding:ms-funding",
+      "kind": "funding",
+      "page": "funding",
+      "title": "MS Scholarships, Pitt2Pitt ($7,500/yr) & PittFund$Me",
+      "url": "funding.html#ms-funding"
+    },
+    "funding:travel-grants": {
+      "id": "funding:travel-grants",
+      "kind": "funding",
+      "page": "funding",
+      "title": "ISP Student Conference Travel Grants ($750\u2013$1,000/yr)",
+      "url": "funding.html#travel-grants"
+    },
+    "funding:external-and-university-aid": {
+      "id": "funding:external-and-university-aid",
+      "kind": "funding",
+      "page": "funding",
+      "title": "External Fellowships & Official Pitt Funding Portals",
+      "url": "funding.html#external-and-university-aid"
+    }
+  },
+  "topic_crosslinks": {
+    "AI and law": {
+      "slug": "ai-and-law",
+      "research_group_url": "research--artificial-intelligence-and-law-group.html",
+      "research_group_title": "Artificial Intelligence and Law Group",
+      "courses_query": "Legal"
+    },
+    "Computer vision": {
+      "slug": "computer-vision",
+      "research_group_url": "research--computer-vision-group.html",
+      "research_group_title": "Computer Vision Group",
+      "courses_query": "Vision"
+    },
+    "Health and biomedicine": {
+      "slug": "health-and-biomedicine",
+      "research_group_url": "research--biomedical-informatics-group.html",
+      "research_group_title": "Biomedical Informatics Group",
+      "courses_query": "Biomedical"
+    },
+    "Human-computer interaction": {
+      "slug": "human-computer-interaction",
+      "research_group_url": "research--intelligent-tutoring-systems-and-educational-technology-group.html",
+      "research_group_title": "Intelligent Tutoring Systems & Educational Technology Group",
+      "courses_query": "Interactive"
+    },
+    "Language and information retrieval": {
+      "slug": "language-and-information-retrieval",
+      "research_group_url": "research--natural-language-processing-and-information-retreival-group.html",
+      "research_group_title": "Natural Language Processing & Information Retrieval Group",
+      "courses_query": "Language"
+    },
+    "Learning and education": {
+      "slug": "learning-and-education",
+      "research_group_url": "research--intelligent-tutoring-systems-and-educational-technology-group.html",
+      "research_group_title": "Intelligent Tutoring Systems & Educational Technology Group",
+      "courses_query": "ISSP 2130"
+    },
+    "Machine learning and reasoning": {
+      "slug": "machine-learning-and-reasoning",
+      "research_group_url": "research--machine-learning-and-decision-making-group.html",
+      "research_group_title": "Machine Learning & Decision Making Group",
+      "courses_query": "Machine Learning"
+    },
+    "Recommender systems": {
+      "slug": "recommender-systems",
+      "research_group_url": "research--ai-and-society-group.html",
+      "research_group_title": "AI and Society Group",
+      "courses_query": "Information Storage"
+    },
+    "Security and privacy": {
+      "slug": "security-and-privacy",
+      "research_group_url": "research--ai-and-society-group.html",
+      "research_group_title": "AI and Society Group",
+      "courses_query": "Ethics"
+    },
+    "Social computing": {
+      "slug": "social-computing",
+      "research_group_url": "research--ai-and-society-group.html",
+      "research_group_title": "AI and Society Group",
+      "courses_query": "Network Science"
+    }
+  },
+  "allowed_queries": [
+    "ISSP 2071",
+    "ISSP 2170",
+    "ISSP 2180",
+    "ISSP 2078",
+    "ISSP 2083",
+    "ISSP 2016",
+    "ISSP 2020",
+    "ISSP 2030",
+    "ISSP 2125",
+    "ISSP 2185",
+    "ISSP 2419",
+    "ISSP 2756",
+    "INFSCI 2440",
+    "INFSCI 2595",
+    "INFSCI 2591",
+    "BIOST 2142",
+    "Pitt2Pitt",
+    "permission number",
+    "advising hold",
+    "travel grant",
+    "PhD fellowships",
+    "GSR assistantship",
+    "30 credits",
+    "72 credits",
+    "prerequisites",
+    "PeopleSoft",
+    "AAR",
+    "PCHE cross-registration",
+    "AI",
+    "NLP",
+    "ML",
+    "Computer Vision",
+    "HCI",
+    "Biomedical Informatics",
+    "Brusilovsky",
+    "Litman",
+    "Ashley",
+    "Hauskrecht",
+    "Kovashka",
+    "preliminary exam"
+  ]
+}

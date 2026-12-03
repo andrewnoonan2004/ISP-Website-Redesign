@@ -322,11 +322,16 @@ if (directory) {
 
     const sortKey = sort.value === 'first' ? 'name' : 'sortName';
     [...cards]
-      .sort((a, b) =>
-        a.dataset[sortKey].localeCompare(b.dataset[sortKey], 'en', {
+      .sort((a, b) => {
+        if (sort.value === 'popular') {
+          const diff =
+            Number(b.dataset.peerScore || 0) - Number(a.dataset.peerScore || 0);
+          if (diff !== 0) return diff;
+        }
+        return a.dataset[sortKey].localeCompare(b.dataset[sortKey], 'en', {
           sensitivity: 'base',
-        })
-      )
+        });
+      })
       .forEach((card) => grid.append(card));
 
     syncScopeTabsAndChips();
@@ -426,6 +431,16 @@ if (directory) {
       }
       if (url.href !== location.href) history[historyMode](null, '', url);
     }
+    document.dispatchEvent(
+      new CustomEvent('isp:people-filtered', {
+        detail: {
+          topic: topic.value,
+          topicQuery: rawTopicQ,
+          nameQuery: rawName,
+          category: category.value,
+        },
+      })
+    );
   }
 
   function revealPerson() {
@@ -590,6 +605,11 @@ if (directory) {
     revealPerson();
   });
   window.addEventListener('hashchange', revealPerson);
+  document.addEventListener('isp:social-updated', () => {
+    if (sort.value === 'popular') {
+      filterPeople();
+    }
+  });
   readUrl();
   filterPeople();
   revealPerson();

@@ -1,6 +1,55 @@
 # ISP Website Redesign — Change Log (`CHANGES.md`)
 
-This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-11-25`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, and `docs/screenshots/after-2026-11-25/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+This document records all content, navigation, layout, search, imagery, Faculty Explorer, and Social Navigation Replit Pilot changes implemented across the redesign (`2026-11-23` through `2026-12-03`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, and `docs/screenshots/after-2026-12-03/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+
+---
+
+## 2026-12-03 Update — Non-Static Social Navigation Replit Pilot (`social-nav-pilot` branch)
+
+> **Goal:** Pilot privacy-preserving **social navigation** features on a non-static branch (`social-nav-pilot`) hosted on **Replit** with **FastAPI + Uvicorn + PostgreSQL (`psycopg`)**, while keeping `main` (GitHub Pages) 100% static and untouched. Full operational and API documentation lives in [`REPLIT_SOCIAL_NAV.md`](REPLIT_SOCIAL_NAV.md).
+
+### 1. Replit & Backend Stack (`server/`, `.replit`, `replit.nix`, `requirements.txt`, `.gitignore`)
+- **Non-Static Pilot Branch (`social-nav-pilot`):** Branched from `main` (`03e6e46`). Because `.github/workflows/pages.yml` builds only on `main`, pushing `social-nav-pilot` isolates the pilot deployment while sharing `redesign/` build tooling and tests.
+- **FastAPI + Uvicorn + Dual Storage (`server/app.py`, `server/store.py`, `server/__init__.py`):**
+  - Connects to **Replit PostgreSQL** (`DATABASE_URL` via `psycopg`) in production and automatically falls back to local SQLite (`server/data/social_nav.db`, git-ignored) for development and automated tests.
+  - Serves `redesign/dist/` at both `/` and `/ISP-Website-Redesign/`, dynamically injecting `<meta name="social-api-base" content="/api/social">` (or `/ISP-Website-Redesign/api/social`) at response time while keeping static `redesign/dist/` builds inert (`content=""`).
+  - Implements 14-day exponential decay (`exp(-age / 14d)`), `k`-anonymity suppression (`k = 3` default via `SOCIAL_K_THRESHOLD`), daily salted HMAC-SHA256 `session_hash` with zero raw IP storage, sliding-window rate limiting, `DNT: 1` / `Sec-GPC: 1` enforcement, and Bearer-token (`ADMIN_TOKEN`) moderation routes including `/admin/social`.
+- **Replit Configuration (`.replit`, `replit.nix`, `requirements.txt`, `.gitignore`):** Configures Python 3.12, build command (`python3 redesign/scripts/build.py`), Uvicorn runtime on port `8000 -> 80`, PostgreSQL Nix dependency, and `.db` / `.env` ignores.
+
+### 2. Target Registry, Simulated Demo Dataset & All 6 Social Navigation Features (`redesign/`)
+- **Target Registry & Demo Mode Builder (`redesign/scripts/build_social_targets.py`, `redesign/scripts/test_social_nav.py`, `redesign/scripts/build.py`):**
+  - Generates `redesign/assets/social-targets.json` (272 canonical targets across pages, 47 courses, 190 people profiles, 10 topics with structural `topic_crosslinks`, 8 resource guides, and 4 funding sections, plus 40 PII-safe `allowed_queries`) and `redesign/assets/social-demo.json` (`is_demo: true`).
+  - Integrated target generation and SHA-256 `?v=` cache-busting (`social-nav.css`, `social-nav.js`, `social-targets.json`, `social-demo.json`) into `redesign/scripts/build.py` and updated `redesign/scripts/test_navigation.py`.
+- **UI & Progressive Controller (`redesign/src/layout.html`, `redesign/assets/social-nav.css`, `redesign/assets/social-nav.js`):**
+  - **(1) Cohort Lens (`#social-pilot-shell`):** Lets users scope signals across `All`, `Prospective`, `MS`, `PhD`, and `Researcher` (`?cohort=...` + `localStorage`).
+  - **(2) Activity / Popularity Cues (`courses.html`, `people.html`, `resources.html`):** Token-only (`var(--pitt-*)`) 3-bar activity meter paired with non-color text/ARIA labels, session `Previously viewed` badges, and `Most explored by peers` / `Most saved by peers` sort options. Removed overlapping bottom-right floating action button on `<= 760px` mobile viewports where `#social-plan-open` is already visible in the top bar.
+  - **(3) Trending Searches (`#site-search-trending`, `#search-page-trending`):** Renders allow-listed peer search chips inside the site search modal (`redesign/src/layout.html`) and search page (`redesign/src/pages/search.html`, `redesign/assets/search.js`).
+  - **(4) Co-Navigation Trails & Topic Cross-Links (`#social-insights-band`, `#topic-cross-links`):** Displays `Where peers go next` paths on page bottoms and surfaces Research Group + Course links when selecting a research topic chip in Faculty Explorer (`redesign/scripts/render_people.py`, `redesign/assets/people.js`). Fixed `#topic-cross-links` live-region interaction so `#people-count` remains clean for screen readers and E2E selectors (`T1-F5-05`, `T4-02`).
+  - **(5) Personal Shortlist (`My ISP Plan`):** `+ Save to plan` triggers, focus-trapped `#social-plan-dialog` modal, and `?plan=...` shareable plan URL import.
+  - **(6) Direct Social Signals & Moderation:** `Helpful (N)` buttons on `resources.html` & `funding.html`, crowdsourced course freshness flag modal (`#social-flag-dialog`), moderated peer tip modal (`#social-tip-dialog`), and `/admin/social` moderation + JSON export console.
+  - **Demo Mode (`?demo=1`) & Privacy Toggle:** Switching `Demo mode: On` or adding `?demo=1` loads `social-demo.json` with a high-contrast `#social-demo-banner` (**Usability Pilot Preview (Simulated Data)**) and records zero live events. Visitors can pause telemetry anytime via `Footprints: Paused` (`#social-privacy-toggle`).
+- **Updated Page Templates & Styles (`redesign/scripts/render_courses.py`, `redesign/assets/courses.js`, `redesign/assets/styles.css`, `redesign/src/pages/search.html`, `redesign/assets/search.js`):** Added `data-target-id` hooks, `#course-sort` selector, custom social events (`isp:social-updated`, `isp:people-filtered`, `isp:search-executed`), and footer moderation link hook.
+
+### 3. Automated Testing & Live E2E Coverage (`server/test_server.py`, `server/run_pilot_e2e.py`, `tests/e2e/social_nav_pilot.test.mjs`)
+- **`server/test_server.py`:** 6 backend/FastAPI tests covering health, HTML `<meta name="social-api-base">` injection at `/` and `/ISP-Website-Redesign/`, `k`-anonymity reveal/suppression, `DNT`/`Sec-GPC` opt-out, search query allow-list PII protection, co-navigation trails, flag/tip moderation auth, demo endpoint, and PostgreSQL placeholder translation (`Ran 6 tests ... OK`).
+- **`server/run_pilot_e2e.py` + `tests/e2e/social_nav_pilot.test.mjs`:** Launches an isolated FastAPI + Uvicorn server and headless Chromium browser to run 7 multi-step E2E scenarios (`SN-01` through `SN-09` — passing all 7/7 tests), verifying live metadata injection, skip-link focus order, `k`-anonymity, cohort scoping, topic cross-links, `Helpful (1)`, focus-trapped `My ISP Plan`, `?plan=` sharing, flag/tip -> `/admin/social` moderation -> live course alert, Demo Mode & paused footprints zero-write invariants, WCAG AA contrast, and zero horizontal overflow down to `320px`.
+- **Static Regression Suite (`redesign/scripts/build.py` + `tests/e2e/` Tiers 1–4):** Verified 80 generated HTML pages, all 27 Python unit tests, token-only CSS & WCAG contrast lint (`redesign/scripts/check.py`), zero JS syntax errors (`node --check`), and static `redesign/dist/` isolation.
+
+### 4. Visual Verification Screenshots (`docs/screenshots/after-2026-12-03/`)
+
+| Viewport / Scenario | Description | Screenshot |
+| --- | --- | --- |
+| Desktop `1440×900` (Full Page) | Home page served by FastAPI pilot (`index.html?cohort=ms`) with cohort bar, hero, live co-navigation trail (`Where MS peers go next`), and footer moderation link | [01-home-live-pilot-desktop-1440.png](docs/screenshots/after-2026-12-03/01-home-live-pilot-desktop-1440.png) |
+| Desktop `1440×900` | Home page in Demo Mode (`index.html?demo=1`) showing simulated data banner, pre-loaded plan count, and Switch to Live Pilot button | [02-home-demo-mode-desktop-1440.png](docs/screenshots/after-2026-12-03/02-home-demo-mode-desktop-1440.png) |
+| Desktop `1440×900` | Courses catalog (`courses.html?cohort=ms`) showing confirmed advisor-reviewed freshness warning on `ISSP 2180`, `+ Save to plan`, and `Flag outdated` buttons | [03-courses-social-footprints-desktop-1440.png](docs/screenshots/after-2026-12-03/03-courses-social-footprints-desktop-1440.png) |
+| Desktop `1440×900` | Focus-trapped Course Freshness Flag modal (`#social-flag-dialog`) opened for `ISSP 2180` | [04-courses-flag-modal-desktop-1440.png](docs/screenshots/after-2026-12-03/04-courses-flag-modal-desktop-1440.png) |
+| Desktop `1440×900` | Registration guides (`resources.html?cohort=ms`) showing `Growing interest` 3-bar activity meter, `+ Save to plan`, and toggled `Helpful (1)` state | [05-resources-guides-helpful-desktop-1440.png](docs/screenshots/after-2026-12-03/05-resources-guides-helpful-desktop-1440.png) |
+| Desktop `1440×900` | Faculty Explorer (`people.html`) with `MS` cohort active and `Machine learning and reasoning` topic chip surfacing structural Research Group & Course cross-links (`#topic-cross-links`) | [06-people-social-crosslinks-desktop-1440.png](docs/screenshots/after-2026-12-03/06-people-social-crosslinks-desktop-1440.png) |
+| Desktop `1440×900` | Site Search page (`search.html?cohort=ms`) rendering `Popular peer searches` allow-listed chips (`permission number (3)`, `ISSP 2071 (3)`) | [07-search-trending-chips-desktop-1440.png](docs/screenshots/after-2026-12-03/07-search-trending-chips-desktop-1440.png) |
+| Desktop `1440×900` | Focus-trapped `My ISP Plan & Saved Items` modal (`#social-plan-dialog`) with shareable `?plan=` link builder and saved guide item | [08-shortlist-my-isp-plan-modal-1440.png](docs/screenshots/after-2026-12-03/08-shortlist-my-isp-plan-modal-1440.png) |
+| Desktop `1440×900` (Full Page) | Bearer-token moderation & JSON export console (`/admin/social`) displaying live KPI cards, confirmed `ISSP 2180` flag, and approved peer tip | [09-admin-moderation-console-1440.png](docs/screenshots/after-2026-12-03/09-admin-moderation-console-1440.png) |
+| Mobile `375×812` | Mobile Courses page (`courses.html?demo=1`) showing responsive cohort/demo controls, simulated banner, sticky section categories, and zero horizontal overflow | [10-mobile-courses-social-375.png](docs/screenshots/after-2026-12-03/10-mobile-courses-social-375.png) |
+| Mobile `320×568` | Small mobile Home view (`index.html?demo=1`) showing clean wrapped cohort controls and banner above the hero headline with zero overlap or overflow | [11-mobile-home-social-320.png](docs/screenshots/after-2026-12-03/11-mobile-home-social-320.png) |
 
 ---
 
