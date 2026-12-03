@@ -10,7 +10,7 @@ import threading
 import time
 from typing import Any
 
-from fastapi import APIRouter, FastAPI, Header, HTTPException, Query, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
@@ -293,14 +293,26 @@ def create_app(
     rate_limit_per_min: int | None = None,
 ) -> FastAPI:
     resolved_dist = Path(dist_dir) if dist_dir else DEFAULT_DIST_DIR
-    if not resolved_dist.exists():
+    hosted = os.environ.get('VERCEL') == '1'
+    if not hosted and not resolved_dist.exists():
         fallback = REPO_ROOT / 'redesign'
         resolved_dist = fallback
 
-    resolved_store = store or SocialStore()
     resolved_admin_token = (
         os.environ.get('ADMIN_TOKEN', '') if admin_token is None else str(admin_token)
     ).strip()
+    database_url = os.environ.get('DATABASE_URL', '').strip()
+    live_enabled = not hosted or (
+        database_url.startswith(('postgresql://', 'postgres://'))
+        and bool(resolved_admin_token)
+        and bool(os.environ.get('SOCIAL_HASH_SALT', '').strip())
+    )
+    if store is not None:
+        resolved_store = store
+    elif live_enabled:
+        resolved_store = SocialStore()
+    else:
+        resolved_store = SocialStore(database_url='', sqlite_path=':memory:')
     k_val = int(
         os.environ.get('SOCIAL_K_THRESHOLD', '3') if k_threshold is None else k_threshold
     )
@@ -319,6 +331,10 @@ def create_app(
 
     app = FastAPI(title='Pitt ISP Social Navigation Pilot', docs_url=None, redoc_url=None)
     app.state.store = resolved_store
+
+    def require_live() -> None:
+        if not live_enabled:
+            raise HTTPException(status_code=503, detail='Live social navigation is disabled.')
 
     def require_admin(authorization: str | None, x_admin_token: str | None) -> None:
         if not resolved_admin_token:
@@ -359,7 +375,7 @@ def create_app(
     def health() -> dict[str, Any]:
         return {
             'ok': True,
-            'backend': resolved_store.backend,
+            'backend': resolved_store.backend if live_enabled else 'demo',
             'k_threshold': k_val,
             'flag_threshold': flag_val,
             'targets_count': len(resolved_store.targets),
@@ -373,6 +389,7 @@ def create_app(
     ) -> dict[str, Any]:
         if mode.lower() == 'demo':
             return resolved_store.load_demo_payload(page_slug=page, cohort=cohort)
+        require_live()
         return resolved_store.get_signals(
             page_slug=page,
             cohort=cohort,
@@ -380,7 +397,7 @@ def create_app(
             flag_threshold=flag_val,
         )
 
-    @api.post('/event')
+    @api.post('/event', dependencies=[Depends(require_live)])
     def post_event(payload: EventIn, request: Request) -> dict[str, Any]:
         if has_privacy_opt_out(request):
             return {'ok': True, 'recorded': False, 'reason': 'privacy_signal'}
@@ -398,7 +415,7 @@ def create_app(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    @api.post('/flag')
+    @api.post('/flag', dependencies=[Depends(require_live)])
     def post_flag(payload: FlagIn, request: Request) -> dict[str, Any]:
         sess = resolve_session_token(request, payload.session_id)
         enforce_rate_limit(request, sess)
@@ -413,7 +430,7 @@ def create_app(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    @api.post('/tip')
+    @api.post('/tip', dependencies=[Depends(require_live)])
     def post_tip(payload: TipIn, request: Request) -> dict[str, Any]:
         sess = resolve_session_token(request, payload.session_id)
         enforce_rate_limit(request, sess)
@@ -428,7 +445,7 @@ def create_app(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    @api.get('/admin/overview')
+    @api.get('/admin/overview', dependencies=[Depends(require_live)])
     def admin_overview(
         authorization: str | None = Header(default=None),
         x_admin_token: str | None = Header(default=None),
@@ -436,7 +453,7 @@ def create_app(
         require_admin(authorization, x_admin_token)
         return resolved_store.get_admin_overview()
 
-    @api.post('/admin/flags/{flag_id}')
+    @api.post('/admin/flags/{flag_id}', dependencies=[Depends(require_live)])
     def admin_flag(
         flag_id: int,
         payload: ModerateFlagIn,
@@ -451,7 +468,7 @@ def create_app(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    @api.post('/admin/tips/{tip_id}')
+    @api.post('/admin/tips/{tip_id}', dependencies=[Depends(require_live)])
     def admin_tip(
         tip_id: int,
         payload: ModerateTipIn,
@@ -469,11 +486,11 @@ def create_app(
     app.include_router(api, prefix='/api/social')
     app.include_router(api, prefix=f'{SUBPATH_PREFIX}/api/social')
 
-    @app.get('/admin/social', response_class=HTMLResponse)
+    @app.get('/admin/social', response_class=HTMLResponse, dependencies=[Depends(require_live)])
     def admin_console_root() -> HTMLResponse:
         return HTMLResponse(_render_admin_html('/api/social', '/'))
 
-    @app.get(f'{SUBPATH_PREFIX}/admin/social', response_class=HTMLResponse)
+    @app.get(f'{SUBPATH_PREFIX}/admin/social', response_class=HTMLResponse, dependencies=[Depends(require_live)])
     def admin_console_subpath() -> HTMLResponse:
         return HTMLResponse(_render_admin_html(f'{SUBPATH_PREFIX}/api/social', f'{SUBPATH_PREFIX}/'))
 
@@ -496,7 +513,7 @@ def create_app(
         if not candidate.is_file():
             raise HTTPException(status_code=404, detail='Not found')
 
-        if candidate.suffix.lower() == '.html':
+        if candidate.suffix.lower() == '.html' and live_enabled:
             raw_html = candidate.read_text(encoding='utf-8')
             injected = raw_html.replace(
                 '<meta name="social-api-base" content="">',

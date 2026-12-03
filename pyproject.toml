@@ -1,0 +1,5 @@
+[tool.vercel]
+entrypoint = "server.app:app"
+
+[tool.vercel.scripts]
+build = "python3 redesign/scripts/build.py"

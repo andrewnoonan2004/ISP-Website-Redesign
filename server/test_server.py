@@ -1,9 +1,11 @@
 """Unit and integration tests for the FastAPI + dual SQLite/PostgreSQL social navigation server."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -67,6 +69,25 @@ class SocialNavServerTests(unittest.TestCase):
         admin_sub = self.client.get('/ISP-Website-Redesign/admin/social')
         self.assertEqual(admin_sub.status_code, 200)
         self.assertIn('href="/ISP-Website-Redesign/assets/styles.css"', admin_sub.text)
+
+    def test_vercel_preview_without_live_configuration(self):
+        with patch.dict(os.environ, {'VERCEL': '1'}, clear=True):
+            app = create_app()
+        self.addCleanup(app.state.store.close)
+        with TestClient(app) as client:
+            for prefix in ('', '/ISP-Website-Redesign'):
+                with self.subTest(prefix=prefix):
+                    root = client.get(f'{prefix}/')
+                    self.assertEqual(root.status_code, 200)
+                    self.assertIn('<meta name="social-api-base" content="">', root.text)
+                    api = f'{prefix}/api/social'
+                    self.assertEqual(client.get(f'{api}/health').json()['backend'], 'demo')
+                    self.assertTrue(client.get(f'{api}/signals?mode=demo').json()['is_demo'])
+                    self.assertEqual(client.get(f'{api}/signals').status_code, 503)
+                    self.assertEqual(client.get(f'{prefix}/admin/social').status_code, 503)
+                    self.assertEqual(client.post(f'{api}/event', json={
+                        'event_type': 'view', 'target_id': 'page:index',
+                    }).status_code, 503)
 
     def test_k_anonymity_suppression_reveal_cohorts_and_privacy_signals(self):
         # 1. Privacy DNT / Sec-GPC headers suppress recording

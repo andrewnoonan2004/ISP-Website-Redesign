@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "server/app.py": {
+      "includeFiles": "redesign/{dist/**,assets/social-*.json}",
+      "excludeFiles": "{docs/**,www.isp.pitt.edu/**,Brand Guidelines/**,Design Assets/**,tests/**,redesign/src/**,redesign/scripts/**}"
+    }
+  }
+}
