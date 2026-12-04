@@ -1,5 +1,10 @@
 const stickyShell = document.getElementById('sticky-nav-shell');
 const pageJumps = document.querySelector('nav.page-jumps[aria-label="On this page"]');
+const stickyJumpsWrap = document.getElementById('sticky-page-jumps');
+const stickyJumpsNav = document.getElementById('sticky-jumps-nav');
+const stickyJumpsToggle = document.getElementById('sticky-jumps-toggle');
+const stickyJumpsLabel = document.getElementById('sticky-jumps-label');
+const stickyJumpsDrawer = document.getElementById('sticky-jumps-drawer');
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#main-navigation');
 const navGroups = [...document.querySelectorAll('#main-navigation .nav-group')];
@@ -12,11 +17,8 @@ function syncStickyHeights() {
     stickyNavHeight = Math.max(40, Math.floor(stickyShell.getBoundingClientRect().height));
     document.documentElement.style.setProperty('--sticky-nav-height', `${stickyNavHeight}px`);
   }
-  const jumpsHeight = pageJumps
-    ? Math.ceil(pageJumps.getBoundingClientRect().height)
-    : 0;
-  stickyOffsetHeight = stickyNavHeight + jumpsHeight;
-  document.documentElement.style.setProperty('--sticky-jumps-height', `${jumpsHeight}px`);
+  stickyOffsetHeight = stickyNavHeight;
+  document.documentElement.style.setProperty('--sticky-jumps-height', '0px');
   document.documentElement.style.setProperty('--sticky-offset-height', `${stickyOffsetHeight}px`);
 }
 syncStickyHeights();
@@ -28,7 +30,6 @@ if (document.fonts && document.fonts.ready) {
 if (typeof ResizeObserver === 'function') {
   const ro = new ResizeObserver(syncStickyHeights);
   if (stickyShell) ro.observe(stickyShell);
-  if (pageJumps) ro.observe(pageJumps);
 }
 
 // Multi-tab accessible category submenus (hover-intent on desktop + click/keyboard everywhere).
@@ -134,9 +135,7 @@ navGroups.forEach((group) => {
     if (event.target.closest('a[href]')) {
       controller.setExpanded(false, '');
       if (menu && menu.getAttribute('aria-expanded') === 'true') {
-        menu.setAttribute('aria-expanded', 'false');
-        menu.textContent = 'Menu';
-        if (navigation) navigation.classList.remove('open');
+        setMenuExpanded(false);
       }
     }
   });
@@ -158,18 +157,33 @@ document.addEventListener('click', (event) => {
   }
 });
 
+function closeStickyJumpsDrawer(restoreFocus = false) {
+  if (!stickyJumpsDrawer || !stickyJumpsToggle) return;
+  stickyJumpsDrawer.hidden = true;
+  stickyJumpsToggle.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) stickyJumpsToggle.focus();
+}
+
+let setMenuExpanded = () => {};
+
 if (menu && navigation) {
-  // Collapse mobile navigation only after its controls are available.
+  // Collapse mobile navigation (and desktop jump-mode menu override) when controls are available.
   navigation.classList.add('menu-ready');
   menu.hidden = false;
 
-  function setMenuExpanded(expanded) {
+  setMenuExpanded = function (expanded) {
     menu.setAttribute('aria-expanded', String(expanded));
     menu.textContent = expanded ? 'Close menu' : 'Menu';
     navigation.classList.toggle('open', expanded);
+    if (stickyShell) {
+      const desktopJumpOverride =
+        expanded && window.innerWidth > 760 && stickyShell.classList.contains('is-jump-mode');
+      stickyShell.classList.toggle('menu-override', desktopJumpOverride);
+    }
+    if (expanded) closeStickyJumpsDrawer(false);
     if (!expanded) closeAllSubmenus();
     syncStickyHeights();
-  }
+  };
 
   menu.addEventListener('click', () => {
     const expanded = menu.getAttribute('aria-expanded') === 'true';
@@ -198,28 +212,86 @@ if (menu && navigation) {
   });
 }
 
-// Sticky "On this page" category bar: stuck indicator + active-section scrollspy.
+// Below-hero/heading "On this page" bar swaps into the single sticky bar on scroll.
 if (pageJumps) {
   const jumpEntries = [...pageJumps.querySelectorAll('a[href^="#"]')]
     .map((link) => {
       const id = decodeURIComponent((link.getAttribute('href') || '').slice(1));
       const target = id ? document.getElementById(id) : null;
-      return target ? { id, link, target } : null;
+      return target ? { id, label: link.textContent.trim(), link, stickyLinks: [], target } : null;
     })
     .filter(Boolean);
 
-  let activeLink = null;
+  if (jumpEntries.length && stickyJumpsNav && stickyJumpsDrawer && stickyJumpsToggle) {
+    stickyJumpsNav.replaceChildren();
+    stickyJumpsDrawer.replaceChildren();
+    jumpEntries.forEach((entry) => {
+      const desktopCopy = document.createElement('a');
+      desktopCopy.href = entry.link.getAttribute('href');
+      desktopCopy.textContent = entry.label;
+      stickyJumpsNav.appendChild(desktopCopy);
+
+      const mobileCopy = document.createElement('a');
+      mobileCopy.href = entry.link.getAttribute('href');
+      mobileCopy.textContent = entry.label;
+      mobileCopy.addEventListener('click', () => closeStickyJumpsDrawer(false));
+      stickyJumpsDrawer.appendChild(mobileCopy);
+
+      entry.stickyLinks.push(desktopCopy, mobileCopy);
+    });
+    stickyJumpsToggle.hidden = false;
+
+    stickyJumpsToggle.addEventListener('click', () => {
+      const nextOpen = stickyJumpsDrawer.hidden;
+      if (nextOpen && menu && menu.getAttribute('aria-expanded') === 'true') {
+        setMenuExpanded(false);
+      }
+      stickyJumpsDrawer.hidden = !nextOpen;
+      stickyJumpsToggle.setAttribute('aria-expanded', String(nextOpen));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !stickyJumpsDrawer.hidden) {
+        closeStickyJumpsDrawer(true);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!stickyJumpsDrawer.hidden && !event.target.closest('#sticky-nav-shell')) {
+        closeStickyJumpsDrawer(false);
+      }
+    });
+  }
+
+  let activeEntry = null;
   let scrollTicking = false;
 
   const updatePageJumpsState = () => {
     scrollTicking = false;
     const jumpsRect = pageJumps.getBoundingClientRect();
-    const isStuck = window.scrollY > 8 && jumpsRect.top <= stickyNavHeight + 2;
-    pageJumps.classList.toggle('is-stuck', isStuck);
+    const inJumpMode = Boolean(
+      stickyShell &&
+        stickyJumpsWrap &&
+        jumpEntries.length &&
+        window.scrollY > 16 &&
+        jumpsRect.bottom <= stickyNavHeight + 4
+    );
+
+    if (stickyShell && stickyJumpsWrap) {
+      const wasJumpMode = stickyShell.classList.contains('is-jump-mode');
+      stickyShell.classList.toggle('is-jump-mode', inJumpMode);
+      stickyJumpsWrap.hidden = !inJumpMode;
+      if (wasJumpMode && !inJumpMode) {
+        closeStickyJumpsDrawer(false);
+        if (window.innerWidth > 760 && menu && menu.getAttribute('aria-expanded') === 'true') {
+          setMenuExpanded(false);
+        }
+      }
+    }
 
     if (!jumpEntries.length) return;
 
-    const threshold = stickyOffsetHeight + 48;
+    const threshold = stickyNavHeight + 48;
     const atBottom =
       window.scrollY > 40 &&
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
@@ -233,7 +305,7 @@ if (pageJumps) {
           current = entry;
         }
       }
-      if (!current && isStuck) {
+      if (!current && inJumpMode) {
         current = jumpEntries[0];
       }
       if (!current && location.hash.length > 1) {
@@ -242,26 +314,34 @@ if (pageJumps) {
       }
     }
 
-    const nextLink = current ? current.link : null;
-    if (nextLink !== activeLink) {
-      jumpEntries.forEach(({ link }) => {
-        const isCurrent = link === nextLink;
-        link.classList.toggle('is-active', isCurrent);
-        if (isCurrent) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
+    if (current !== activeEntry) {
+      jumpEntries.forEach((entry) => {
+        const isCurrent = entry === current;
+        [entry.link, ...entry.stickyLinks].forEach((el) => {
+          el.classList.toggle('is-active', isCurrent);
+          if (isCurrent) {
+            el.setAttribute('aria-current', 'location');
+          } else {
+            el.removeAttribute('aria-current');
+          }
+        });
       });
-      activeLink = nextLink;
+      activeEntry = current;
 
-      if (activeLink && pageJumps.scrollWidth > pageJumps.clientWidth + 4) {
-        const linkLeft = activeLink.offsetLeft;
-        const linkRight = linkLeft + activeLink.offsetWidth;
-        const viewLeft = pageJumps.scrollLeft;
-        const viewRight = viewLeft + pageJumps.clientWidth;
-        if (linkLeft < viewLeft + 16 || linkRight > viewRight - 16) {
-          pageJumps.scrollLeft = Math.max(0, linkLeft - 24);
+      if (stickyJumpsLabel) {
+        stickyJumpsLabel.textContent = activeEntry ? activeEntry.label : 'On this page';
+      }
+
+      if (activeEntry) {
+        const activeDesktop = activeEntry.stickyLinks[0];
+        if (activeDesktop && stickyJumpsNav && stickyJumpsNav.scrollWidth > stickyJumpsNav.clientWidth + 4) {
+          const linkLeft = activeDesktop.offsetLeft;
+          const linkRight = linkLeft + activeDesktop.offsetWidth;
+          const viewLeft = stickyJumpsNav.scrollLeft;
+          const viewRight = viewLeft + stickyJumpsNav.clientWidth;
+          if (linkLeft < viewLeft + 16 || linkRight > viewRight - 16) {
+            stickyJumpsNav.scrollLeft = Math.max(0, linkLeft - 24);
+          }
         }
       }
     }
@@ -277,6 +357,17 @@ if (pageJumps) {
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', () => {
     syncStickyHeights();
+    if (window.innerWidth > 760) {
+      closeStickyJumpsDrawer(false);
+    }
+    if (stickyShell && stickyShell.classList.contains('is-jump-mode') && window.innerWidth > 760) {
+      stickyShell.classList.toggle(
+        'menu-override',
+        Boolean(menu && menu.getAttribute('aria-expanded') === 'true')
+      );
+    } else if (stickyShell) {
+      stickyShell.classList.remove('menu-override');
+    }
     scheduleUpdate();
   });
   window.addEventListener('hashchange', scheduleUpdate);

@@ -1,6 +1,41 @@
 # ISP Website Redesign — Change Log (`CHANGES.md`)
 
-This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-11-25`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, and `docs/screenshots/after-2026-11-25/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-12-03`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, and `docs/screenshots/after-2026-12-03/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+
+---
+
+## 2026-12-03 Update — Combined Masthead & Scroll-Swapping Single Sticky Bar (Option 1 + Option 3)
+
+> **Goal:** Combine the stacked top utility, masthead/menu, and "On this page" bars into a cleaner hierarchy above the fold while preserving scroll-following page section navigation.
+
+### 1. Combined Pitt / SCI / ISP Masthead (Option 1) (`redesign/src/layout.html`, `redesign/src/pages/index.html`, `redesign/assets/styles.css`)
+- **Removed the standalone `.university` utility bar** from `<header class="site-banner">`.
+- **Folded parent affiliation into the masthead:** Stacked `University of Pittsburgh · School of Computing and Information ↗` directly above `INTELLIGENT SYSTEMS PROGRAM` inside `.site-identity` (desktop `.masthead`) and `.sticky-identity` (mobile `<= 760px` header).
+- **Removed duplicate eyebrow text on the homepage hero (`redesign/src/pages/index.html`):** Shortened `University of Pittsburgh / Graduate study` to `Graduate study`, avoiding immediate repetition below the combined masthead.
+
+### 2. Below-Hero "On this page" Strip & Single Sticky Swap Bar (Option 3) (`redesign/src/pages/index.html`, `redesign/src/layout.html`, `redesign/assets/styles.css`, `redesign/assets/main.js`)
+- **Moved `nav.page-jumps` below `.home-hero`** on `index.html` (matching inner pages where `nav.page-jumps` sits below `.page-heading`) and changed `nav.page-jumps` from a second `position: sticky` bar to an inline New Sky (`--pitt-new-sky`) strip (`position: static`), eliminating double stacked sticky bars.
+- **Scroll-swapping single sticky bar (`.sticky-nav-shell.is-jump-mode`):** Once the visitor scrolls past `nav.page-jumps`, `#sticky-nav-shell` swaps in place into a single compact sticky bar:
+  - **Desktop (`> 760px`):** Displays `ISP` (`index.html`), the current page's section jump links (`#sticky-jumps-nav`) with active-section scrollspy (`aria-current="location"`), and `Search` + `Menu` controls. Clicking `Menu` opens the 10-tab main navigation dropdown (`menu-override`), with `Escape` and outside-click dismissal.
+  - **Mobile (`<= 760px`, verified down to `320px`):** Replaces `.sticky-identity` with `ISP` + a compact section dropdown button (`#sticky-jumps-toggle`, truncating gracefully on `<= 420px`) alongside `Search` and `Menu` on one row, opening `#sticky-jumps-drawer` on click.
+- **Updated scroll offsets:** Reduced `html` `scroll-padding-top` and anchored section `scroll-margin-top` to the single sticky bar height (`--sticky-nav-height`).
+
+### 3. Modified Files, Automated Checks & Verification Screenshots
+- **Modified source & asset files:** `redesign/src/layout.html`, `redesign/src/pages/index.html`, `redesign/assets/styles.css`, `redesign/assets/main.js`, `redesign/scripts/test_navigation.py`, plus rebuilt static HTML pages in `redesign/` (and `redesign/dist/`).
+- **Automated build, tests & lint (`python3 redesign/scripts/build.py`):**
+  - `test_navigation.py`: **13 tests OK** (including `test_combined_masthead_and_below_hero_scroll_swap_structure`)
+  - `test_people.py`: **7 tests OK**
+  - `test_courses.py`: **4 tests OK**
+  - `test_search.py`: **2 tests OK**
+  - `check.py`: **Lint passed across all 80 pages** (local links, anchors, heading order, `alt` text, Pitt CSS tokens, WCAG AA contrast)
+- **Verification Screenshots (`docs/screenshots/after-2026-12-03/`, captured in headless Mozilla Firefox 159.0.1 via WebDriver BiDi):**
+  - `docs/screenshots/after-2026-12-03/01-home-top-desktop-1440.png` (`1440×900`, `scrollW: 1428 <= 1440` — combined masthead, hero, and below-hero `On this page ↓` strip)
+  - `docs/screenshots/after-2026-12-03/02-home-top-tablet-760.png` (`760×900`, `scrollW: 748 <= 760` — single header bar above hero)
+  - `docs/screenshots/after-2026-12-03/03-home-top-mobile-375.png` (`375×812`, `scrollW: 363 <= 375` — single combined mobile header)
+  - `docs/screenshots/after-2026-12-03/04-home-top-mobile-320.png` (`320×568`, `scrollW: 308 <= 320` — minimum viewport check with zero horizontal overflow)
+  - `docs/screenshots/after-2026-12-03/05-home-scrolled-sticky-desktop-1440.png` (`1440×900`, `jumpMode: true` — single sticky bar with `Scholarships & funding` active + `Search` + `Menu`)
+  - `docs/screenshots/after-2026-12-03/06-home-scrolled-sticky-mobile-375.png` (`375×812`, `jumpMode: true` — single sticky mobile row with `ISP`, section dropdown, `Search`, and `Menu`)
+  - `docs/screenshots/after-2026-12-03/07-funding-scrolled-desktop-1440.png` (`1440×900`, `jumpMode: true` — inner page sticky jump bar on `funding.html`)
 
 ---
 

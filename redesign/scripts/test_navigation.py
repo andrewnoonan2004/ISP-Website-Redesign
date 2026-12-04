@@ -148,6 +148,22 @@ class NavigationTests(unittest.TestCase):
                 links = [n.attrs.get('href', '') for n in panel.walk() if n.tag == 'a']
                 self.assertGreaterEqual(len(links), 2, f'Expected >=2 category links in {slug} submenu')
 
+    def test_combined_masthead_and_below_hero_scroll_swap_structure(self):
+        markup = (ROOT / 'index.html').read_text()
+        self.assertNotIn('class="university"', markup)
+        self.assertIn('class="site-affiliation"', markup)
+        self.assertIn('class="sticky-affiliation"', markup)
+        self.assertIn('University of Pittsburgh', markup)
+        self.assertIn('School of Computing and Information', markup)
+        self.assertIn('id="sticky-page-jumps"', markup)
+        self.assertIn('id="sticky-jumps-nav"', markup)
+        self.assertIn('id="sticky-jumps-toggle"', markup)
+        self.assertIn('id="sticky-jumps-drawer"', markup)
+        hero_pos = markup.find('class="home-hero')
+        jumps_pos = markup.find('class="page-jumps')
+        self.assertGreater(hero_pos, 0)
+        self.assertGreater(jumps_pos, hero_pos)
+
 
 if __name__ == '__main__':
     unittest.main()

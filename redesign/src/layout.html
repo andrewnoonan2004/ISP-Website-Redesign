@@ -14,12 +14,19 @@
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-banner">
-<div class="university"><div class="wrap"><span>University of Pittsburgh</span><a href="https://www.sci.pitt.edu/">School of Computing and Information ↗</a></div></div>
-<div class="wrap masthead"><a class="site-name" href="index.html">Intelligent Systems Program</a><span class="mark-placeholder">Institutional mark placeholder<br>Awaiting University approval</span></div>
+<div class="wrap masthead"><div class="site-identity"><div class="site-affiliation"><span>University of Pittsburgh</span><span aria-hidden="true"> · </span><a href="https://www.sci.pitt.edu/">School of Computing and Information ↗</a></div><a class="site-name" href="index.html">Intelligent Systems Program</a></div><span class="mark-placeholder">Institutional mark placeholder<br>Awaiting University approval</span></div>
 </header>
 <div class="sticky-nav-shell" id="sticky-nav-shell">
 <div class="wrap sticky-nav-bar">
+<div class="sticky-identity">
+<div class="sticky-affiliation"><span>University of Pittsburgh</span><span aria-hidden="true"> · </span><a href="https://www.sci.pitt.edu/">School of Computing and Information ↗</a></div>
 <a class="sticky-site-name" href="index.html">Intelligent Systems Program</a>
+</div>
+<div class="sticky-jumps" id="sticky-page-jumps" hidden>
+<a class="sticky-home-short" href="index.html" aria-label="Intelligent Systems Program home">ISP</a>
+<nav class="sticky-jumps-nav" id="sticky-jumps-nav" aria-label="On this page (sticky)"></nav>
+<button type="button" class="sticky-jumps-toggle" id="sticky-jumps-toggle" aria-expanded="false" aria-controls="sticky-jumps-drawer" hidden><span id="sticky-jumps-label">On this page</span> <span aria-hidden="true">▾</span></button>
+</div>
 <div class="nav-actions">
 <button type="button" class="search-trigger" id="site-search-open" aria-label="Search site" aria-haspopup="dialog" aria-controls="site-search-dialog" hidden>Search <span class="search-shortcut" aria-hidden="true">/</span></button>
 <a class="search-fallback-link" id="site-search-link" href="search.html">Search</a>
@@ -27,6 +34,7 @@
 </div>
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner" id="main-navigation">{{nav}}</div></nav>
 </div>
+<div class="sticky-jumps-drawer" id="sticky-jumps-drawer" hidden></div>
 </div>
 <main id="main" tabindex="-1">{{heading}}{{body}}</main>
 <footer><div class="wrap"><div class="grid"><div><h2>Intelligent Systems Program</h2><p>School of Computing and Information<br>University of Pittsburgh</p><p>6127 Sennott Square<br>210 South Bouquet Street<br>Pittsburgh, PA 15260</p><p><strong>Admissions:</strong> <a href="mailto:sciadmit@pitt.edu">sciadmit@pitt.edu</a> · <a href="tel:+14126245015">412-624-5015</a><br><strong>Program office:</strong> <a href="mailto:hld46@pitt.edu">hld46@pitt.edu</a> · <a href="tel:+14126248493">412-624-8493</a></p></div><div><p><strong>Explore ISP</strong></p><ul><li><a href="academics.html#requirements">Degree requirements</a></li><li><a href="courses.html">Courses &amp; prerequisites</a></li><li><a href="funding.html">Scholarships &amp; funding</a></li><li><a href="people.html">Faculty Explorer</a></li><li><a href="people.html?category=">Faculty and students</a></li><li><a href="research.html">Research areas</a></li><li><a href="admissions.html">Admissions</a></li></ul></div><div><p><strong>Stay connected</strong></p><ul><li><a href="resources.html">Student resources</a></li><li><a href="search.html">Site search</a></li><li><a href="events.html">Events and forums</a></li><li><a href="news.html">ISP news</a></li><li><a href="https://www.sci.pitt.edu/">Visit SCI ↗</a></li></ul></div></div><div class="fineprint"><span>Website preview · Some information is awaiting program review</span><a href="about.html#review-notes">Prototype review notes</a></div></div></footer>
