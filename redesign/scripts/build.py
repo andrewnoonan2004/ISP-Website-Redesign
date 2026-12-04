@@ -191,7 +191,7 @@ for slug, (title, description) in PAGES.items():
         template = template.replace('{{' + key + '}}', value)
 
     # Keep returning visitors on matching markup, behavior and styles after a build.
-    for asset in ('styles.css', 'main.js', 'search.js', 'search-index.json', 'people.css', 'people.js', 'courses.js', 'pitt-campus.jpg'):
+    for asset in ('tokens.css', 'styles.css', 'main.js', 'search.js', 'search-index.json', 'people.css', 'people.js', 'courses.js', 'pitt-campus.jpg', 'pitt-campus.webp'):
         asset_path = ROOT / 'assets' / asset
         if asset_path.exists():
             version = hashlib.sha256(asset_path.read_bytes()).hexdigest()[:12]

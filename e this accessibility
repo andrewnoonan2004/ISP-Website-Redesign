@@ -1,0 +1,188 @@
+[33mcommit 4c8e24e5dc79ad1edf3bf533717aff706fc4c6b4[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: 9b0eb5d 25a167f
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Thu Nov 12 18:04:46 2026 +0000
+
+    Merge pull request #2 from andrewnoonan2004/ux-lab
+    
+    Merge ISP-Website-UX-Lab: preserve directory shortcut focus and add UX evaluation log
+
+[33mcommit 25a167f42e1c8487579b1cf571334781842cdecd[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Mon Nov 9 11:29:17 2026 +0000
+
+    docs: record verified empty-category behavior and footer regression correction
+
+[33mcommit fb24d19437fe4928244bf4022d48454a20c7c36a[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Mon Nov 9 11:29:03 2026 +0000
+
+    fix: restore all people destination for faculty and students link
+
+[33mcommit cd656b9707f60004f96c6c90b636697c1751a24d[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Mon Nov 9 11:18:50 2026 +0000
+
+    fix: resolve invalid directory category parameter in footer link
+
+[33mcommit 7bc5c0a67a1d1150026b32a3122065020db9f940[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Mon Nov 9 11:18:40 2026 +0000
+
+    docs: consolidate UX validation and remaining mobile test limits
+
+[33mcommit 8e602bd8abcb1b2f1f13586573ac670087f308d2[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Mon Nov 9 05:26:26 2026 +0000
+
+    docs: record admissions keyboard review without new experiment
+
+[33mcommit d53ddbe6cd6072ed9544c27c85ee4a47ca4f8725[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Sun Nov 8 23:31:28 2026 -0500
+
+    docs: record confirmed focus fix and live regression checks
+
+[33mcommit 67beaab18eb6c8abddbb65e57db577e636c956df[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Sun Nov 8 23:30:16 2026 -0500
+
+    fix: preserve keyboard focus after directory shortcuts
+
+[33mcommit 38a5f9be5073f5efe72beac438447dd285cbfeee[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Sun Nov 8 23:24:26 2026 -0500
+
+    docs: record baseline UX validation and pending focus investigation
+
+[33mcommit 9b0eb5d0c109b68fcc75022c313c77e5f8cbc684[m
+Author: andrewnoonan2004 <146989573+andrewnoonan2004@users.noreply.github.com>
+Date:   Sun Nov 8 01:17:58 2026 +0000
+
+    feat(usability): add consistent visual indicators for off-screen and collapsed content
+    
+    - Add 'On this page ↓' jump navigation bars (.page-jumps) with section anchors across all core multi-section pages
+    - Add explicit '+ Show details' / '− Hide details' and '+ Expand' / '− Collapse' state pills on summary/details elements
+    - Add preview metadata ('Includes: Department · Interests · Bio · Scholar · Email') to people cards to indicate hidden content before opening
+    - Add '#people-hidden-banner' and category counts in directory selector to inform users when filters hide people from the default view, with one-click category switch pills
+    - Add live expanded status badge ('X of 8 expanded · Y collapsed below') on the resources accordion
+    - Add horizontal overflow cue and scroll hint for wide tables
+
+[33mcommit fda94b0aa3f5f6cf908b62fd6072e87cebee43df[m
+Author: andrewnoonan2004 <146989573+andrewnoonan2004@users.noreply.github.com>
+Date:   Sun Nov 8 01:01:18 2026 +0000
+
+    Implement usability, accessibility, and 2026 program guide improvements
+
+[33mcommit ec5570cf5e7b017319496cf0ba75733a4829dc6b[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Thu Nov 5 22:02:13 2026 -0500
+
+    Delete docs directory
+
+[33mcommit 6bfc21c113b298cc67821979cb6922358ccee855[m
+Merge: 2903e51 2c00356
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Thu Nov 5 22:01:56 2026 -0500
+
+    Merge pull request #1 from andrewnoonan2004/codex/audio-feedback-grapevine
+    
+    Codex/audio feedback grapevine
+
+[33mcommit 2c00356f65bdfe9c00834ac01f255f8adbc40826[m[33m ([m[1;31morigin/codex/audio-feedback-grapevine[m[33m, [m[1;32mcodex/audio-feedback-grapevine[m[33m)[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Thu Nov 5 21:52:29 2026 -0500
+
+    Improve directory recovery and navigation after heuristic review
+
+[33mcommit 5c40b787f8b93dd220d34ff6446e6b06bd3714ca[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Thu Nov 5 21:25:44 2026 -0500
+
+    Add faculty expertise filters and compact website layouts
+
+[33mcommit 2903e51f7f7cf6be8a593a2545fc6431662d532c[m
+Author: Andrew Noonan <andrewnoonan87@protonmail.com>
+Date:   Thu Nov 5 13:46:45 2026 -0500
+
+    Fix UX navigation and clarify student guidance
+
+[33mcommit 87cdf00156063813f6cdc49f905a8d2f1c502542[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Wed Nov 4 16:40:14 2026 -0500
+
+    Update README with Figma design link
+    
+    Added a link to the Figma design in the README.
+
+[33mcommit 4fe9d957196549cb579533e2867d3ecfd8e6806a[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Wed Nov 4 16:33:02 2026 -0500
+
+    Update README with website link
+    
+    Added a link to the live website prototype in the README.
+
+[33mcommit e5f6bfd5a20c38fac3b1ba520c31501653c3a477[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Wed Nov 4 15:18:17 2026 -0500
+
+    Update edit and rebuild instructions in README
+    
+    Removed instructions to read AGENTS.md and BRAND.md before site changes.
+
+[33mcommit 422fcbbe2d31f7806b98455eedcb88470c229dbe[m
+Author: Andrew Noonan <andrewnoonan87@protonmail.com>
+Date:   Wed Nov 4 15:00:05 2026 -0500
+
+    Deploy redesigned ISP site with GitHub Pages Actions
+
+[33mcommit e7437d63fc7d507f4e3ff65fa5f8a7d4579a6f98[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Tue Nov 3 17:47:52 2026 -0500
+
+    Update directory path in README instructions
+
+[33mcommit 1a76320882683091be8325a868cfa07b5a7297f2[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Tue Nov 3 17:37:38 2026 -0500
+
+    Simplify readme by removing extensive sections
+    
+    Removed detailed current changes, verification status, and expanded local content sections from the readme.
+
+[33mcommit e78bdb89a4809b3250b0c6ba521bc1708404760f[m
+Author: Andrew Noonan <andrewnoonan87@protonmail.com>
+Date:   Tue Nov 3 17:32:37 2026 -0500
+
+    Expand redesigned site with local ISP content archives
+
+[33mcommit 5ed727c2cf3b881898536bc43f2264a9d1fb32a5[m
+Author: Andrew Noonan <andrewnoonan87@protonmail.com>
+Date:   Tue Nov 3 22:16:27 2026 +0000
+
+    add readme
+
+[33mcommit ceedcf1812277a563b8e241ac54a580cc808dcb1[m
+Author: Andrew Noonan <andrewnoonan87@protonmail.com>
+Date:   Tue Nov 3 22:13:26 2026 +0000
+
+    first pass AI redesign(human verification and input required
+
+[33mcommit ef63428feb29fbaf23452d67ae744ee7607a4928[m
+Author: Andrew Noonan <andrewnoonan87@protonmail.com>
+Date:   Tue Nov 3 21:02:31 2026 +0000
+
+    adding agents.md and brand.md
+
+[33mcommit ea552ab65aba91999158466a213ebeb20e17cf16[m
+Author: Andrew Noonan <andrewnoonan87@protonmail.com>
+Date:   Tue Nov 3 20:54:28 2026 +0000
+
+    adding scraped website, as well as branding guidelines and assets
+
+[33mcommit 18c2766f092cd2195e7060e65ed3b8f4ea8baa9e[m
+Author: andrewnoonan2004 <andrewnoonan87@proton.me>
+Date:   Tue Nov 3 15:44:11 2026 -0500
+
+    Initial commit

@@ -666,8 +666,5 @@
 
     updatePageSearch(false);
     loadIndex().then(() => updatePageSearch(false));
-  } else {
-    // Eagerly warm the search index in background so modal search is instantaneous
-    loadIndex();
   }
 })();
