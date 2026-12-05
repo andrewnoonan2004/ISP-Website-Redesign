@@ -6,6 +6,7 @@ import sys
 import html
 import hashlib
 import json
+import re
 
 from render_people import render as render_people_page
 import render_courses
@@ -38,53 +39,31 @@ IMPORTED_PARENTS = snapshot_content.parents()
 render_courses.write_page_fragment()
 build_search_index.write_search_index()
 
-NAV = ['about', 'academics', 'courses', 'funding', 'admissions', 'people', 'research', 'events', 'news', 'resources']
+NAV = ['academics', 'admissions', 'people', 'research', 'about']
 NAV_LABELS = {
-    'about': 'About',
     'academics': 'Academics',
-    'courses': 'Courses',
-    'funding': 'Funding',
-    'admissions': 'Admissions',
-    'people': 'Faculty Explorer',
+    'admissions': 'Admissions & Funding',
+    'people': 'Faculty',
     'research': 'Research',
-    'events': 'Events',
-    'news': 'News',
-    'resources': 'Resources',
+    'about': 'About',
 }
 
 
 NAV_SUBMENUS = {
-    'about': [
-        ('about.html#leadership', 'Leadership & contacts'),
-        ('about.html#spaces', 'Spaces & location'),
-        ('about.html#directors', 'Program directors (1986–present)'),
-        ('about.html#review-notes', 'Prototype review notes'),
-    ],
     'academics': [
         ('academics.html#requirements', 'Degree requirements (MS & PhD)'),
         ('ms.html#requirements', 'MS requirements (30 credits)'),
         ('phd.html#requirements', 'PhD requirements (72 credits)'),
+        ('courses.html', 'Courses & prerequisites (47)'),
         ('academics.html#compare', 'Compare degrees'),
-        ('courses.html', 'Courses & prerequisites'),
-        ('funding.html', 'Scholarships & funding'),
         ('academics.html#catalog-guidance', 'Catalog & live schedules'),
-    ],
-    'courses': [
-        ('courses.html#live-availability', 'Live availability & PeopleSoft'),
-        ('courses.html#course-explorer', 'Filterable course catalog (47)'),
-        ('courses.html#catalog-changes', '2026–2027 catalog updates'),
-        ('courses.html#permission-numbers', 'Permission numbers & cross-registration'),
-    ],
-    'funding': [
-        ('funding.html#funding-overview', 'At a glance'),
-        ('funding.html#phd-funding', 'PhD fellowships & assistantships'),
-        ('funding.html#ms-funding', 'MS scholarships & Pitt2Pitt'),
-        ('funding.html#travel-grants', 'Conference travel grants ($750–$1,000)'),
-        ('funding.html#external-and-university-aid', 'External fellowships & Pitt portals'),
     ],
     'admissions': [
         ('admissions.html#steps', 'Application steps (4)'),
-        ('admissions.html#funding', 'Scholarships, fellowships & financial aid'),
+        ('funding.html', 'Scholarships & funding overview'),
+        ('funding.html#phd-funding', 'PhD fellowships & assistantships'),
+        ('funding.html#ms-funding', 'MS scholarships & Pitt2Pitt ($7,500/yr)'),
+        ('funding.html#travel-grants', 'Conference travel grants ($750–$1,000)'),
         ('admissions.html#contact-admissions', 'Ask about your application'),
     ],
     'people': [
@@ -94,26 +73,32 @@ NAV_SUBMENUS = {
         ('people.html#directory-notes', 'About this information'),
     ],
     'research': [
-        ('research.html#faculty-explorer', 'Faculty directory'),
         ('research.html#areas', 'Research groups & centers (8)'),
+        ('research.html#faculty-explorer', 'Find faculty by topic'),
+        ('people.html', 'Faculty Explorer'),
     ],
-    'events': [
-        ('events.html#upcoming-events', 'Upcoming calendar'),
-        ('events.html#forums', 'ISP forums'),
-        ('events.html#archive', 'Past events archive (2022–2018)'),
-    ],
-    'news': [
-        ('news.html#featured-news', 'Featured stories (3)'),
-        ('news.html#archive', 'News archive (48 stories)'),
-    ],
-    'resources': [
-        ('resources.html#advising-guides', 'Registration & policies (8 guides)'),
-        ('resources.html#funding-resources', 'Scholarships, funding & travel grants'),
-        ('resources.html#campus-links', 'Campus spaces & links'),
-        ('resources.html#archive', 'Additional ISP archives (5)'),
+    'about': [
+        ('about.html#leadership', 'Leadership & contacts'),
+        ('resources.html', 'Student resources & policies'),
+        ('events.html', 'Events & forums'),
+        ('news.html', 'ISP news (48 stories)'),
+        ('about.html#spaces', 'Spaces & location'),
+        ('about.html#directors', 'Program directors (1986–present)'),
+        ('about.html#review-notes', 'Prototype review notes'),
     ],
 }
-NAV_END_ALIGNED = {'research', 'events', 'news', 'resources'}
+NAV_END_ALIGNED = {'research', 'about'}
+
+
+def extract_sticky_jumps(body: str) -> tuple[str, str]:
+    """Strip inline nav.page-jumps from body and return its anchor links for the sticky header."""
+    pattern = re.compile(r'<nav\s+class="page-jumps[^"]*"[^>]*>(.*?)</nav>\s*', re.S)
+    match = pattern.search(body)
+    if not match:
+        return '', body
+    links = ''.join(re.findall(r'<a\b[^>]*>.*?</a>', match.group(1), flags=re.S))
+    cleaned_body = body[:match.start()] + body[match.end():]
+    return links, cleaned_body
 
 
 def build_nav_html(active_slug: str) -> str:
@@ -144,9 +129,21 @@ ms_tables_html = render_courses.render_program_tables('MS')
 phd_tables_html = render_courses.render_program_tables('PhD')
 
 for slug, (title, description) in PAGES.items():
-    active = 'academics' if slug in ('ms', 'phd') else IMPORTED_PARENTS.get(slug, slug)
+    imported_parent = IMPORTED_PARENTS.get(slug)
+    if slug in ('academics', 'ms', 'phd', 'courses'):
+        active = 'academics'
+    elif slug in ('admissions', 'funding'):
+        active = 'admissions'
+    elif slug == 'people':
+        active = 'people'
+    elif slug == 'research' or imported_parent == 'research':
+        active = 'research'
+    elif slug in ('about', 'resources', 'events', 'news') or imported_parent in ('resources', 'events', 'news'):
+        active = 'about'
+    else:
+        active = ''
     nav = build_nav_html(active)
-    parent = 'academics' if slug in ('ms', 'phd', 'courses') else IMPORTED_PARENTS.get(slug)
+    parent = 'academics' if slug in ('ms', 'phd', 'courses') else ('admissions' if slug == 'funding' else imported_parent)
     parent_link = f' / <a href="{parent}.html">{html.escape(PAGES[parent][0])}</a>' if parent else ''
     heading = (
         ''
@@ -169,6 +166,8 @@ for slug, (title, description) in PAGES.items():
     if slug in ('research', 'news', 'events', 'resources'):
         body += snapshot_content.section(slug)
 
+    sticky_jumps_html, body = extract_sticky_jumps(body)
+
     if slug == 'people':
         page_assets = '<link rel="stylesheet" href="assets/people.css"><script src="assets/people.js" defer></script>'
     elif slug == 'courses':
@@ -184,6 +183,7 @@ for slug, (title, description) in PAGES.items():
             or 'Graduate education and research in applied artificial intelligence at the University of Pittsburgh.'
         ),
         'nav': nav,
+        'sticky_jumps': sticky_jumps_html,
         'heading': heading,
         'body': body,
         'page_assets': page_assets,
@@ -191,7 +191,7 @@ for slug, (title, description) in PAGES.items():
         template = template.replace('{{' + key + '}}', value)
 
     # Keep returning visitors on matching markup, behavior and styles after a build.
-    for asset in ('styles.css', 'main.js', 'search.js', 'search-index.json', 'people.css', 'people.js', 'courses.js', 'pitt-campus.jpg'):
+    for asset in ('styles.css', 'main.js', 'search.js', 'search-index.json', 'people.css', 'people.js', 'courses.js', 'pitt-campus.jpg', 'pitt-crest.png', 'pitt-institutional-mark-white.png'):
         asset_path = ROOT / 'assets' / asset
         if asset_path.exists():
             version = hashlib.sha256(asset_path.read_bytes()).hexdigest()[:12]

@@ -88,7 +88,15 @@ class NavigationTests(unittest.TestCase):
                 if path.stem == 'courses'
                 else []
             )
-            for asset in ('styles.css', 'main.js', 'search.js', 'search-index.json', *extra):
+            for asset in (
+                'styles.css',
+                'main.js',
+                'search.js',
+                'search-index.json',
+                'pitt-crest.png',
+                'pitt-institutional-mark-white.png',
+                *extra,
+            ):
                 with self.subTest(page=path.name, asset=asset):
                     version = hashlib.sha256((ROOT / 'assets' / asset).read_bytes()).hexdigest()[:12]
                     self.assertIn(f'assets/{asset}?v={version}', markup)
@@ -126,17 +134,13 @@ class NavigationTests(unittest.TestCase):
         nodes = list(content.Tree(markup).root.walk())
         by_id = {n.attrs['id']: n for n in nodes if 'id' in n.attrs}
         expected_tabs = (
-            'about',
             'academics',
-            'courses',
-            'funding',
             'admissions',
             'people',
             'research',
-            'events',
-            'news',
-            'resources',
+            'about',
         )
+        submenu_hrefs = set()
         for slug in expected_tabs:
             with self.subTest(tab=slug):
                 toggle = by_id.get(f'{slug}-submenu-toggle')
@@ -147,22 +151,31 @@ class NavigationTests(unittest.TestCase):
                 self.assertEqual(toggle.attrs.get('aria-controls'), f'nav-{slug}-menu')
                 links = [n.attrs.get('href', '') for n in panel.walk() if n.tag == 'a']
                 self.assertGreaterEqual(len(links), 2, f'Expected >=2 category links in {slug} submenu')
+                submenu_hrefs.update(href.split('#')[0] for href in links)
+        for consolidated_page in ('courses.html', 'funding.html', 'events.html', 'news.html', 'resources.html'):
+            self.assertIn(consolidated_page, submenu_hrefs, f'Missing submenu route to {consolidated_page}')
 
     def test_combined_masthead_and_below_hero_scroll_swap_structure(self):
-        markup = (ROOT / 'index.html').read_text()
-        self.assertNotIn('class="university"', markup)
-        self.assertIn('class="site-affiliation"', markup)
-        self.assertIn('class="sticky-affiliation"', markup)
-        self.assertIn('University of Pittsburgh', markup)
-        self.assertIn('School of Computing and Information', markup)
-        self.assertIn('id="sticky-page-jumps"', markup)
-        self.assertIn('id="sticky-jumps-nav"', markup)
-        self.assertIn('id="sticky-jumps-toggle"', markup)
-        self.assertIn('id="sticky-jumps-drawer"', markup)
-        hero_pos = markup.find('class="home-hero')
-        jumps_pos = markup.find('class="page-jumps')
-        self.assertGreater(hero_pos, 0)
-        self.assertGreater(jumps_pos, hero_pos)
+        for slug in ('index', 'admissions'):
+            with self.subTest(page=slug):
+                markup = (ROOT / f'{slug}.html').read_text()
+                self.assertNotIn('class="site-banner"', markup)
+                self.assertNotIn('class="university"', markup)
+                self.assertNotIn('class="page-jumps', markup)
+                self.assertIn('rel="icon"', markup)
+                self.assertIn('pitt-crest.png', markup)
+                self.assertIn('pitt-institutional-mark-white.png', markup)
+                self.assertIn('class="site-affiliation"', markup)
+                self.assertIn('University of Pittsburgh', markup)
+                self.assertIn('School of Computing and Information', markup)
+                self.assertIn('id="sticky-page-jumps"', markup)
+                self.assertIn('id="sticky-jumps-nav"', markup)
+                self.assertIn('id="sticky-jumps-toggle"', markup)
+                self.assertIn('id="sticky-jumps-drawer"', markup)
+                nodes = list(content.Tree(markup).root.walk())
+                jumps = next(n for n in nodes if n.attrs.get('id') == 'sticky-jumps-nav')
+                self.assertEqual(jumps.attrs.get('aria-label'), 'On this page')
+                self.assertGreaterEqual(len([n for n in jumps.walk() if n.tag == 'a']), 3)
 
 
 if __name__ == '__main__':

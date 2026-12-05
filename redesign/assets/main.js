@@ -1,5 +1,4 @@
 const stickyShell = document.getElementById('sticky-nav-shell');
-const pageJumps = document.querySelector('nav.page-jumps[aria-label="On this page"]');
 const stickyJumpsWrap = document.getElementById('sticky-page-jumps');
 const stickyJumpsNav = document.getElementById('sticky-jumps-nav');
 const stickyJumpsToggle = document.getElementById('sticky-jumps-toggle');
@@ -8,9 +7,10 @@ const stickyJumpsDrawer = document.getElementById('sticky-jumps-drawer');
 const menu = document.querySelector('.menu');
 const navigation = document.querySelector('#main-navigation');
 const navGroups = [...document.querySelectorAll('#main-navigation .nav-group')];
+const DESKTOP_NAV_MIN = 980;
 
-let stickyNavHeight = 48;
-let stickyOffsetHeight = 48;
+let stickyNavHeight = 66;
+let stickyOffsetHeight = 66;
 
 function syncStickyHeights() {
   if (stickyShell) {
@@ -99,19 +99,19 @@ navGroups.forEach((group) => {
   });
 
   group.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse' || window.innerWidth <= 760) return;
+    if (event.pointerType !== 'mouse' || window.innerWidth <= DESKTOP_NAV_MIN) return;
     clearTimers();
     if (controller.isOpen()) return;
     hoverOpenTimer = setTimeout(() => {
       hoverOpenTimer = null;
-      if (window.innerWidth > 760 && !controller.isOpen()) {
+      if (window.innerWidth > DESKTOP_NAV_MIN && !controller.isOpen()) {
         controller.setExpanded(true, 'hover');
       }
     }, 120);
   });
 
   group.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'mouse' || window.innerWidth <= 760) return;
+    if (event.pointerType !== 'mouse' || window.innerWidth <= DESKTOP_NAV_MIN) return;
     clearTimers();
     if (controller.isOpen() && openReason === 'hover') {
       hoverCloseTimer = setTimeout(() => {
@@ -177,7 +177,7 @@ if (menu && navigation) {
     navigation.classList.toggle('open', expanded);
     if (stickyShell) {
       const desktopJumpOverride =
-        expanded && window.innerWidth > 760 && stickyShell.classList.contains('is-jump-mode');
+        expanded && window.innerWidth > DESKTOP_NAV_MIN && stickyShell.classList.contains('is-jump-mode');
       stickyShell.classList.toggle('menu-override', desktopJumpOverride);
     }
     if (expanded) closeStickyJumpsDrawer(false);
@@ -212,32 +212,26 @@ if (menu && navigation) {
   });
 }
 
-// Below-hero/heading "On this page" bar swaps into the single sticky bar on scroll.
-if (pageJumps) {
-  const jumpEntries = [...pageJumps.querySelectorAll('a[href^="#"]')]
+// Scroll-swapped single sticky bar: reveals "On this page" jumps once past the hero/heading.
+if (stickyJumpsNav) {
+  const heroBanner = document.querySelector('.home-hero, .page-heading');
+  const jumpEntries = [...stickyJumpsNav.querySelectorAll('a[href^="#"]')]
     .map((link) => {
       const id = decodeURIComponent((link.getAttribute('href') || '').slice(1));
       const target = id ? document.getElementById(id) : null;
-      return target ? { id, label: link.textContent.trim(), link, stickyLinks: [], target } : null;
+      return target ? { id, label: link.textContent.trim(), stickyLinks: [link], target } : null;
     })
     .filter(Boolean);
 
-  if (jumpEntries.length && stickyJumpsNav && stickyJumpsDrawer && stickyJumpsToggle) {
-    stickyJumpsNav.replaceChildren();
+  if (jumpEntries.length && stickyJumpsDrawer && stickyJumpsToggle) {
     stickyJumpsDrawer.replaceChildren();
     jumpEntries.forEach((entry) => {
-      const desktopCopy = document.createElement('a');
-      desktopCopy.href = entry.link.getAttribute('href');
-      desktopCopy.textContent = entry.label;
-      stickyJumpsNav.appendChild(desktopCopy);
-
       const mobileCopy = document.createElement('a');
-      mobileCopy.href = entry.link.getAttribute('href');
+      mobileCopy.href = entry.stickyLinks[0].getAttribute('href');
       mobileCopy.textContent = entry.label;
       mobileCopy.addEventListener('click', () => closeStickyJumpsDrawer(false));
       stickyJumpsDrawer.appendChild(mobileCopy);
-
-      entry.stickyLinks.push(desktopCopy, mobileCopy);
+      entry.stickyLinks.push(mobileCopy);
     });
     stickyJumpsToggle.hidden = false;
 
@@ -268,22 +262,27 @@ if (pageJumps) {
 
   const updatePageJumpsState = () => {
     scrollTicking = false;
-    const jumpsRect = pageJumps.getBoundingClientRect();
+    const triggerPassed = heroBanner
+      ? heroBanner.getBoundingClientRect().bottom <= stickyNavHeight + 8
+      : window.scrollY > 180;
     const inJumpMode = Boolean(
       stickyShell &&
         stickyJumpsWrap &&
         jumpEntries.length &&
-        window.scrollY > 16 &&
-        jumpsRect.bottom <= stickyNavHeight + 4
+        window.scrollY > 40 &&
+        triggerPassed
     );
 
     if (stickyShell && stickyJumpsWrap) {
       const wasJumpMode = stickyShell.classList.contains('is-jump-mode');
       stickyShell.classList.toggle('is-jump-mode', inJumpMode);
       stickyJumpsWrap.hidden = !inJumpMode;
+      if (wasJumpMode !== inJumpMode) {
+        syncStickyHeights();
+      }
       if (wasJumpMode && !inJumpMode) {
         closeStickyJumpsDrawer(false);
-        if (window.innerWidth > 760 && menu && menu.getAttribute('aria-expanded') === 'true') {
+        if (window.innerWidth > DESKTOP_NAV_MIN && menu && menu.getAttribute('aria-expanded') === 'true') {
           setMenuExpanded(false);
         }
       }
@@ -317,7 +316,7 @@ if (pageJumps) {
     if (current !== activeEntry) {
       jumpEntries.forEach((entry) => {
         const isCurrent = entry === current;
-        [entry.link, ...entry.stickyLinks].forEach((el) => {
+        entry.stickyLinks.forEach((el) => {
           el.classList.toggle('is-active', isCurrent);
           if (isCurrent) {
             el.setAttribute('aria-current', 'location');
@@ -334,7 +333,7 @@ if (pageJumps) {
 
       if (activeEntry) {
         const activeDesktop = activeEntry.stickyLinks[0];
-        if (activeDesktop && stickyJumpsNav && stickyJumpsNav.scrollWidth > stickyJumpsNav.clientWidth + 4) {
+        if (activeDesktop && stickyJumpsNav.scrollWidth > stickyJumpsNav.clientWidth + 4) {
           const linkLeft = activeDesktop.offsetLeft;
           const linkRight = linkLeft + activeDesktop.offsetWidth;
           const viewLeft = stickyJumpsNav.scrollLeft;
@@ -357,10 +356,10 @@ if (pageJumps) {
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', () => {
     syncStickyHeights();
-    if (window.innerWidth > 760) {
+    if (window.innerWidth > DESKTOP_NAV_MIN) {
       closeStickyJumpsDrawer(false);
     }
-    if (stickyShell && stickyShell.classList.contains('is-jump-mode') && window.innerWidth > 760) {
+    if (stickyShell && stickyShell.classList.contains('is-jump-mode') && window.innerWidth > DESKTOP_NAV_MIN) {
       stickyShell.classList.toggle(
         'menu-override',
         Boolean(menu && menu.getAttribute('aria-expanded') === 'true')

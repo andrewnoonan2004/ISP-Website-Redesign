@@ -1,6 +1,47 @@
 # ISP Website Redesign — Change Log (`CHANGES.md`)
 
-This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-12-03`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, and `docs/screenshots/after-2026-12-03/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-12-04`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, `docs/screenshots/after-2026-12-03/`, and `docs/screenshots/after-2026-12-04/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+
+---
+
+## 2026-12-04 Update — Single Consolidated Header Bar (5 Tabs), Pitt Crest & Footer Mark, and Scroll-Only Section Jumps
+
+> **Goal:** Merge the masthead and 10-tab navigation bar into one single sticky bar with 5 consolidated top-level tabs, remove the separate inline `On this page ↓` bar (revealing section jumps inside the single sticky bar on scroll), and add the Pitt shield/castle crest and official white footer Institutional Mark.
+
+### 1. Single Consolidated Header Bar & 5-Tab Navigation (`redesign/src/layout.html`, `redesign/scripts/build.py`, `redesign/assets/styles.css`)
+- **Merged `<header class="site-banner">` and `#sticky-nav-shell` into one `<header class="sticky-nav-shell" id="sticky-nav-shell">`:** Places the Pitt crest, `University of Pittsburgh · School of Computing and Information ↗`, `INTELLIGENT SYSTEMS PROGRAM`, 5 top-level tabs, and `Search` on **one 68px sticky row** on desktop (`> 980px`, verified down to `1024px` with zero clipping or wrapping).
+- **Consolidated 10 tabs → 5 top-level tabs (`NAV` & `NAV_SUBMENUS` in `redesign/scripts/build.py`):**
+  - **Academics:** Degree requirements (MS & PhD), MS requirements (30 credits), PhD requirements (72 credits), Courses & prerequisites (47), Compare degrees, Catalog & live schedules.
+  - **Admissions & Funding:** Application steps (4), Scholarships & funding overview, PhD fellowships & assistantships, MS scholarships & Pitt2Pitt (\$7,500/yr), Conference travel grants (\$750–\$1,000), Ask about your application.
+  - **Faculty:** Search by name or topic, Research topic filters (10), Faculty & people directory (190), About this information.
+  - **Research:** Research groups & centers (8), Find faculty by topic, Faculty Explorer.
+  - **About:** Leadership & contacts, Student resources & policies, Events & forums, ISP news (48 stories), Spaces & location, Program directors (1986–present), Prototype review notes.
+- **Responsive breakpoint (`980px`):** Tablet/mobile (`<= 980px`) collapses the 5-tab bar cleanly into `Menu` + `Search` beside the crest and title, with zero horizontal overflow verified at `375×812` and `320×568`.
+
+### 2. Scroll-Only Section Jumps (`redesign/scripts/build.py`, `redesign/assets/main.js`, `redesign/assets/styles.css`)
+- **Removed the separate inline `nav.page-jumps` bar** from `<main>` across all generated pages (`extract_sticky_jumps()` in `build.py`), migrating each page's `#fragment` anchors directly into `#sticky-jumps-nav` (`aria-label="On this page"`).
+- **Scroll-swap behavior:** At the top of the page, only the single consolidated header + 5 tabs appear. Once scrolled past `.home-hero` / `.page-heading`, `#sticky-nav-shell.is-jump-mode` swaps in place (`54px`) to show `[Crest] ISP` + the page's section jump links with active scrollspy (or `#sticky-jumps-toggle` dropdown on `<= 980px`) + `Search` + `Menu`.
+
+### 3. Pitt Shield/Castle Crest, Favicons & Official White Footer Mark (`redesign/assets/`, `redesign/src/layout.html`, `redesign/src/pages/about.html`)
+- **Favicons & Header Crest:** Copied `favicon.ico`, `favicon-32x32.png`, `favicon-16x16.png`, `apple-touch-icon.png`, and `pitt-crest.png` (`android-chrome-192x192.png`) from `Design Assets/pitt_shield_castle_favicon_io/` into `redesign/assets/`. Paired `pitt-crest.png` beside the `INTELLIGENT SYSTEMS PROGRAM` title in `.header-brand` and `.sticky-home-short`, flagged in both the footer fineprint and `about.html#review-notes` as a prototype placeholder awaiting official UCM unit-lockup approval (`TODO: confirm`).
+- **Footer Institutional Mark:** Copied the official white Pitt mark (`pitt_shield_white.png`, `260×81`) from `www.isp.pitt.edu/themes/custom/pitt_twentytwenty/images/` to `redesign/assets/pitt-institutional-mark-white.png` and placed it standalone (`width: 220px`) in the dark Medium Blue (`--pitt-medium-blue`) footer.
+
+### 4. Automated Checks & Verification Screenshots
+- **Automated build, tests & lint (`python3 redesign/scripts/build.py`):**
+  - `test_navigation.py`: **13 tests OK** (updated for 5 consolidated tabs, submenu coverage of consolidated pages, crest/footer mark cache-busting, and removal of inline `nav.page-jumps`)
+  - `test_people.py`: **7 tests OK**
+  - `test_courses.py`: **4 tests OK**
+  - `test_search.py`: **2 tests OK**
+  - `check.py`: **Lint passed across all 80 pages**
+- **Verification Screenshots (`docs/screenshots/after-2026-12-04/`, captured in headless Mozilla Firefox 159.0.1 via WebDriver BiDi):**
+  - `docs/screenshots/after-2026-12-04/01-admissions-desktop-1440.png` (`1440×900`, `headerH: 68px`, `scrollW: 1428 <= 1440` — single consolidated header on Admissions)
+  - `docs/screenshots/after-2026-12-04/02-admissions-laptop-1024.png` (`1024×768`, `headerH: 68px`, `scrollW: 1012 <= 1024` — all 5 tabs fit cleanly on 1 bar)
+  - `docs/screenshots/after-2026-12-04/03-home-desktop-1440.png` (`1440×900`, `headerH: 68px`, `scrollW: 1428 <= 1440` — homepage top)
+  - `docs/screenshots/after-2026-12-04/04-home-mobile-375.png` (`375×812`, `scrollW: 363 <= 375` — mobile top with crest)
+  - `docs/screenshots/after-2026-12-04/05-home-mobile-320.png` (`320×568`, `scrollW: 308 <= 320` — minimum viewport check)
+  - `docs/screenshots/after-2026-12-04/06-admissions-scrolled-sticky-1440.png` (`1440×900`, `headerH: 54px`, `jumpMode: true` — scrolled sticky bar on Admissions)
+  - `docs/screenshots/after-2026-12-04/07-home-scrolled-sticky-375.png` (`375×812`, `headerH: 54px`, `jumpMode: true` — mobile sticky section dropdown)
+  - `docs/screenshots/after-2026-12-04/08-footer-mark-desktop-1440.png` (`1440×900` — dark footer with standalone white Pitt Institutional Mark)
 
 ---
 
