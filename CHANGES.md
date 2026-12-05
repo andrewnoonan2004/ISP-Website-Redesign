@@ -26,7 +26,11 @@ This document records all content, navigation, layout, search, imagery, and Facu
 - **Favicons & Header Crest:** Copied `favicon.ico`, `favicon-32x32.png`, `favicon-16x16.png`, `apple-touch-icon.png`, and `pitt-crest.png` (`android-chrome-192x192.png`) from `Design Assets/pitt_shield_castle_favicon_io/` into `redesign/assets/`. Paired `pitt-crest.png` beside the `INTELLIGENT SYSTEMS PROGRAM` title in `.header-brand` and `.sticky-home-short`, flagged in both the footer fineprint and `about.html#review-notes` as a prototype placeholder awaiting official UCM unit-lockup approval (`TODO: confirm`).
 - **Footer Institutional Mark:** Copied the official white Pitt mark (`pitt_shield_white.png`, `260×81`) from `www.isp.pitt.edu/themes/custom/pitt_twentytwenty/images/` to `redesign/assets/pitt-institutional-mark-white.png` and placed it standalone (`width: 220px`) in the dark Medium Blue (`--pitt-medium-blue`) footer.
 
-### 4. Automated Checks & Verification Screenshots
+### 4. Compacted Page Banner Spacing & High-Resolution Cathedral of Learning Hero Image (`redesign/assets/styles.css`, `redesign/assets/pitt-campus.jpg`, `redesign/assets/pitt-campus.webp`, `redesign/src/pages/index.html`)
+- **Collapsed vertical whitespace on inner pages (`redesign/assets/styles.css`):** Tightened `.sticky-nav-bar` (`min-height: 56px`, `60px` rendered height), compacted `.page-heading` (`padding: 10px 0 12px`, flex baseline alignment placing `h1` and subtitle `p` beside one another beneath `.breadcrumb` on desktop), and trimmed `.section` padding (`24px` desktop, `20px` at `<= 760px`). Verified `.page-heading` height dropped to `80px` (`1440×900`) and `73px` (`1024×768`) with zero clipping on long news titles.
+- **High-resolution Cathedral of Learning homepage hero (`redesign/assets/pitt-campus.jpg`, `redesign/assets/pitt-campus.webp`, `redesign/src/pages/index.html`):** Replaced the `300×300` hero photo with a `960×1152` (`5:6`) crop of Wikimedia Commons [`File:Cathedral_of_Learning_stitch_1.jpg`](https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning_stitch_1.jpg) (CC BY 3.0 by Notyourbroom), updated `width="960" height="1152"`, `alt` text, and attribution, and adjusted `.hero-figure` (`max-width: 360px`, `aspect-ratio: 5/6`; `300px` at `<= 760px`, `260px` at `<= 420px`) inside the Pitt Gold offset frame.
+
+### 5. Automated Checks & Verification Screenshots
 - **Automated build, tests & lint (`python3 redesign/scripts/build.py`):**
   - `test_navigation.py`: **13 tests OK** (updated for 5 consolidated tabs, submenu coverage of consolidated pages, crest/footer mark cache-busting, and removal of inline `nav.page-jumps`)
   - `test_people.py`: **7 tests OK**
@@ -34,14 +38,15 @@ This document records all content, navigation, layout, search, imagery, and Facu
   - `test_search.py`: **2 tests OK**
   - `check.py`: **Lint passed across all 80 pages**
 - **Verification Screenshots (`docs/screenshots/after-2026-12-04/`, captured in headless Mozilla Firefox 159.0.1 via WebDriver BiDi):**
-  - `docs/screenshots/after-2026-12-04/01-admissions-desktop-1440.png` (`1440×900`, `headerH: 68px`, `scrollW: 1428 <= 1440` — single consolidated header on Admissions)
-  - `docs/screenshots/after-2026-12-04/02-admissions-laptop-1024.png` (`1024×768`, `headerH: 68px`, `scrollW: 1012 <= 1024` — all 5 tabs fit cleanly on 1 bar)
-  - `docs/screenshots/after-2026-12-04/03-home-desktop-1440.png` (`1440×900`, `headerH: 68px`, `scrollW: 1428 <= 1440` — homepage top)
-  - `docs/screenshots/after-2026-12-04/04-home-mobile-375.png` (`375×812`, `scrollW: 363 <= 375` — mobile top with crest)
+  - `docs/screenshots/after-2026-12-04/01-admissions-desktop-1440.png` (`1440×900`, `headerH: 60px`, `bannerH: 80px`, `scrollW: 1428 <= 1440` — compact header & banner on Admissions)
+  - `docs/screenshots/after-2026-12-04/02-admissions-laptop-1024.png` (`1024×768`, `headerH: 60px`, `bannerH: 73px`, `scrollW: 1012 <= 1024` — compact 5-tab bar & banner)
+  - `docs/screenshots/after-2026-12-04/03-home-desktop-1440.png` (`1440×900`, `scrollW: 1428 <= 1440` — homepage top with `960×1152` Cathedral of Learning hero)
+  - `docs/screenshots/after-2026-12-04/04-home-mobile-375.png` (`375×812`, `scrollW: 363 <= 375` — mobile top with Cathedral hero & crest)
   - `docs/screenshots/after-2026-12-04/05-home-mobile-320.png` (`320×568`, `scrollW: 308 <= 320` — minimum viewport check)
   - `docs/screenshots/after-2026-12-04/06-admissions-scrolled-sticky-1440.png` (`1440×900`, `headerH: 54px`, `jumpMode: true` — scrolled sticky bar on Admissions)
   - `docs/screenshots/after-2026-12-04/07-home-scrolled-sticky-375.png` (`375×812`, `headerH: 54px`, `jumpMode: true` — mobile sticky section dropdown)
   - `docs/screenshots/after-2026-12-04/08-footer-mark-desktop-1440.png` (`1440×900` — dark footer with standalone white Pitt Institutional Mark)
+  - `docs/screenshots/after-2026-12-04/09-admissions-mobile-375.png` (`375×812`, `headerH: 80px`, `bannerH: 115px`, `scrollW: 363 <= 375` — compact mobile banner on Admissions)
 
 ---
 
