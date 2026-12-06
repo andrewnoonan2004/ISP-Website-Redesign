@@ -341,23 +341,13 @@ if (directory) {
     ].filter(Boolean);
 
     const hiddenCount = cards.length - visible;
-    count.textContent = `${visible} of ${cards.length} ${
-      visible === 1 ? 'person' : 'people'
-    } shown · ${active.join(' · ')}`;
+    count.textContent = `${visible} of ${cards.length} shown · ${active.join(' · ')}`;
 
     const hiddenBanner = directory.querySelector('#people-hidden-banner');
     const hiddenText = directory.querySelector('#people-hidden-text');
     if (hiddenBanner && hiddenText) {
       if (visible > 0 && hiddenCount > 0) {
-        const strong = document.createElement('strong');
-        strong.textContent = `Showing ${visible} ${
-          category.value || 'matching'
-        } ${visible === 1 ? 'profile' : 'profiles'} (${hiddenCount} additional ${
-          hiddenCount === 1 ? 'profile' : 'profiles'
-        } in other directory scopes).`;
-        const detail =
-          ' Use the directory scope tabs above or shortcuts below to switch scopes:';
-        hiddenText.replaceChildren(strong, detail);
+        hiddenText.textContent = `+${hiddenCount} other`;
         hiddenBanner.hidden = false;
         hiddenBanner.querySelectorAll('[data-switch-category]').forEach((btn) => {
           btn.hidden =
@@ -563,7 +553,7 @@ if (directory) {
         (t) => t.dataset.category === category.value
       );
       if (matchingScopeTab) matchingScopeTab.focus();
-      else category.focus();
+      else if (nameInput) nameInput.focus();
     });
   });
 

@@ -171,26 +171,23 @@ def render():
     )
 
     return f'''<nav class="page-jumps wrap" aria-label="On this page"><span>On this page ↓</span><a href="#explorer-title">Search by name or topic</a><a href="#topic-chip-bar">Research topic filters ({len(topics)})</a><a href="#people-results">Faculty &amp; people directory ({len(people)})</a><a href="#directory-notes">About this information</a></nav>
-<section class="section wrap people-directory" aria-labelledby="explorer-title">
-<div class="directory-intro"><div><p class="eyebrow">ISP community &amp; research advising</p><h2 id="explorer-title">Search faculty by partial name or research area</h2></div>
-<p>Search by partial first or last name (for example, <em>Brus</em>, <em>Lit</em>, <em>Kov</em>, or <em>HJ Park</em>), search by research topic or acronym (for example, <em>AI</em>, <em>NLP</em>, <em>ML</em>, <em>CV</em>, or <em>HCI</em>), or select a research area chip below.</p></div>
+<section class="section wrap people-directory" aria-labelledby="explorer-directory-heading">
+<div class="scope-bar" id="explorer-title"><h2 id="explorer-directory-heading" class="directory-sr">Search faculty by partial name or research area</h2><div class="scope-tabs" role="group" aria-label="Directory scope">{scope_tabs_html}</div><div class="directory-status"><p id="people-count" role="status" aria-live="polite" aria-atomic="true">{len(people)} people in the directory</p><div class="directory-status-actions"><div class="directory-hidden-inline" id="people-hidden-banner" hidden><span id="people-hidden-text"></span><button type="button" class="show-all-pill" data-switch-category="">Show all {len(people)} people</button></div><a href="#directory-notes">About ↓</a></div></div></div>
 <p id="people-feedback" hidden></p>
-<div class="scope-tabs" role="group" aria-label="Directory scope">{scope_tabs_html}</div>
+<div class="explorer-panel">
 <form class="directory-controls" role="search" aria-label="Faculty Explorer search and filters">
 <div class="directory-search"><label for="people-name">Partial name search</label><input type="search" id="people-name" name="name" placeholder="Try Brus, Lit, Kov, Yu Ru, or HJ Park" autocomplete="off"></div>
 <div class="directory-topic-search"><label for="people-topic-search">Topic or research area search</label><input type="search" id="people-topic-search" name="topic_q" placeholder="Try AI, NLP, ML, CV, HCI, or biomedicine" autocomplete="off"></div>
-<div><label for="people-category">Directory scope</label><select id="people-category" name="category">{cat_options}</select></div>
-<div><label for="people-topic">Research topic category</label><select id="people-topic" name="topic" aria-describedby="people-filter-help">{options(topics, 'All topics')}</select></div>
+<div class="directory-backing-selects" hidden><label for="people-category">Directory scope</label><select id="people-category" name="category">{cat_options}</select><label for="people-topic">Research topic category</label><select id="people-topic" name="topic" aria-describedby="people-filter-help">{options(topics, 'All topics')}</select></div>
 <div><label for="people-school">Pitt school</label><select id="people-school" name="school" aria-describedby="people-filter-help">{options(schools, 'All schools')}<option value="unlisted">School not listed</option></select></div>
 <div><label for="people-sort">Sort by name</label><select id="people-sort" name="sort"><option value="last">Last name A–Z</option><option value="first">First name A–Z</option></select></div>
-<button type="button" id="people-reset">Reset / Show all people</button></form>
+<button type="button" id="people-reset">Reset all</button></form>
 <div class="topic-chip-section" id="topic-chip-bar">
-<p class="topic-chip-label"><strong>Filter by research area:</strong> Select a topic chip or click any topic tag on a faculty card.</p>
+<span class="topic-chip-inline-label">Research areas:</span>
 <div class="topic-chips" role="group" aria-label="Research topic filter chips">{topic_chips_html}</div>
 </div>
-<p id="people-filter-help">Partial-name and topic/research-area search work across all directory scopes. Curated topic chips and school filters highlight faculty appointments.</p>
-<div class="directory-status"><p id="people-count" role="status" aria-live="polite" aria-atomic="true">{len(people)} people in the directory</p><a href="#directory-notes">About this information ↓</a></div>
-<div id="people-hidden-banner" hidden><p id="people-hidden-text"></p><div class="hidden-category-pills"><button type="button" data-switch-category="Graduate students">Graduate students ({cat_counts['Graduate students']})</button><button type="button" data-switch-category="Alumni">Alumni ({cat_counts['Alumni']})</button><button type="button" data-switch-category="Emeriti faculty">Emeriti faculty ({cat_counts['Emeriti faculty']})</button><button type="button" data-switch-category="Staff">Staff ({cat_counts['Staff']})</button><button type="button" class="show-all-pill" data-switch-category="">Show all {len(people)} people</button></div></div>
+</div>
+<p id="people-filter-help" class="directory-sr">Partial-name and topic/research-area search work across all directory scopes. Curated topic chips and school filters highlight faculty appointments.</p>
 <noscript><p>All profiles are listed below. Use your browser’s Find command to search for a name or research topic; profile details and links work without JavaScript.</p></noscript>
 <div id="people-empty" hidden><p id="people-empty-message"><strong>No people match these filters.</strong> Check the spelling or remove a filter. Missing topic or school information does not mean a person has no expertise or affiliation.</p><button type="button" id="people-search-all" hidden>Show matching people across all directories</button><button type="button" id="people-clear-search">Clear search filters</button> <button type="button" id="people-empty-reset">Reset / Show all people</button></div>
 <div class="people-grid" id="people-results">{''.join(cards)}</div>

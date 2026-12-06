@@ -1,6 +1,40 @@
 # ISP Website Redesign — Change Log (`CHANGES.md`)
 
-This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-12-04`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, `docs/screenshots/after-2026-12-03/`, and `docs/screenshots/after-2026-12-04/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-12-06`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, `docs/screenshots/after-2026-12-03/`, `docs/screenshots/after-2026-12-04/`, and `docs/screenshots/after-2026-12-06/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+
+---
+
+## 2026-12-06 Update — Consolidated Faculty Explorer View (Option B: Integrated Toolbar)
+
+> **Goal (`main` branch, GitHub Pages deployment):** Consolidate the Faculty Explorer control stack (`people.html`) atop the single-header / 5-tab / scroll-swap layout using the chosen **Option B (Integrated Toolbar)** so faculty profiles appear immediately above the fold without losing any search, scope, school, topic chip, or accessibility features.
+
+### 1. Integrated Scope + Status Row & 5-Column Filter Toolbar (`redesign/scripts/render_people.py`, `redesign/assets/people.css`, `redesign/assets/people.js`)
+- **Removed redundant intro/filter layers (`~580px` -> `205px` measured on `1440×900`, ~65% vertical reduction):**
+  - Removed the duplicate visual `.directory-intro` heading/paragraph above the controls (keeping an accessible `<h2 id="explorer-directory-heading" class="directory-sr">` heading inside `.scope-bar#explorer-title` for screen readers and valid fragment anchors).
+  - Integrated `.directory-status` (`30 of 190 shown · Faculty · Last name A–Z`, `+160 other`, `Show all 190 people`, and `About ↓`) directly beside the 6 `.scope-tabs` in a single `34px` desktop `.scope-bar` row.
+  - Replaced the multi-row filter box (`6` controls + standalone Reset row) with one compact `163px` `.explorer-panel` holding a 1-row labeled 5-column toolbar (`Partial name search`, `Topic or research area search`, `Pitt school`, `Sort by name`, and `Reset all`), while keeping `#people-category` and `#people-topic` synchronized as hidden backing `<select>` elements inside `.directory-backing-selects[hidden]` for URL state and test compatibility.
+  - Placed all 11 curated Research Area chips in 2 clean scannable rows inside `.explorer-panel` (`border-top: 1px solid var(--pitt-gray)`), separating `.topic-chip:hover` (`--pitt-new-sky`) from active `[aria-pressed="true"]` (`--pitt-royal`).
+  - Tightened `.person-card` spacing (`padding: 13px 15px`, `58×64px` avatar, `24px` card heading). Paired with the `60px` header and `99px` page heading banner on `1440×900`, the first row of faculty cards now renders at `y=389px–658px` (showing both Row 1 and Row 2 tops above the `900px` fold, and full Row 1 at `y=455px–675px` on `1024×768`).
+- **Mobile Responsiveness (`375×812` & `320×568`):** `.scope-tab` buttons wrap cleanly into a balanced 2-column grid with zero horizontal overflow (`scrollWidth === innerWidth`).
+
+### 2. Modified Files
+- [`redesign/scripts/render_people.py`](redesign/scripts/render_people.py) — Consolidated `.scope-bar`, `.directory-status`, 5-column `.explorer-panel`, and inline 2-row `.topic-chip-section`.
+- [`redesign/assets/people.css`](redesign/assets/people.css) — Token-only (`var(--pitt-*)`) Option B layout styles, distinct hover/active topic chip states, and dense responsive card grid.
+- [`redesign/assets/people.js`](redesign/assets/people.js) — Concise `#people-count` and `+N other` inline status text with visible-input focus fallback when switching scopes.
+- [`redesign/people.html`](redesign/people.html) — Rebuilt via `python3 redesign/scripts/build.py` (with `80` pages checked by `redesign/scripts/check.py`, `26` Python unit tests OK, and live Chromium E2E `F5`, `F8`, and `CHANGES.md` checks passing).
+
+### 3. Verification Screenshots (`docs/screenshots/after-2026-12-06/`)
+
+| Viewport / Scenario | State Verified | Screenshot |
+| --- | --- | --- |
+| Desktop `1440×900` | Default `Faculty (30)` view showing single-row `.scope-bar` (`34px`), Option B `.explorer-panel` (`163px`), Row 1 (`y=389–658px`), and Row 2 tops cleanly above the fold | [01-people-above-fold-desktop-1440.png](docs/screenshots/after-2026-12-06/01-people-above-fold-desktop-1440.png) |
+| Laptop `1024×768` | Compact 5-tab header (`60px`), tight `.page-heading`, Option B toolbar, and full Row 1 (`y=455–675px`) above `768px` fold with zero horizontal overflow | [02-people-laptop-1024.png](docs/screenshots/after-2026-12-06/02-people-laptop-1024.png) |
+| Desktop `1440×900` | Filtered search (`people.html?topic_q=AI`) displaying `24 of 190 shown`, `+166 other` scope shortcut, and matching cards above the fold | [03-people-filtered-ai-desktop-1440.png](docs/screenshots/after-2026-12-06/03-people-filtered-ai-desktop-1440.png) |
+| Desktop `1440×900` | Active topic chip (`Machine learning and reasoning`) with distinct active solid Pitt Royal highlight | [04-people-topic-chip-ml-desktop-1440.png](docs/screenshots/after-2026-12-06/04-people-topic-chip-ml-desktop-1440.png) |
+| Desktop `1440×900` (Scrolled) | `scrollY=600` verifying Option B directory seamlessly below the scroll-swapped sticky `On this page` header bar | [05-people-scrolled-jump-swap-1440.png](docs/screenshots/after-2026-12-06/05-people-scrolled-jump-swap-1440.png) |
+| Desktop `1440×900` | Clicking `Show all 190 people` reveals `190 of 190 shown` and cleanly hides the inline `+N other` prompt | [06-people-all-people-scope-1440.png](docs/screenshots/after-2026-12-06/06-people-all-people-scope-1440.png) |
+| Mobile `375×812` | Clean 2-column `.scope-tab` grid, concise status row, stacked controls, and zero horizontal overflow (`scrollW=375`) | [07-people-mobile-375.png](docs/screenshots/after-2026-12-06/07-people-mobile-375.png) |
+| Small Mobile `320×568` | Minimum mobile viewport verification (`scrollW=320`, zero overflow) | [08-people-mobile-320.png](docs/screenshots/after-2026-12-06/08-people-mobile-320.png) |
 
 ---
 
