@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from render_people import load_people, render
+from render_people import load_people, parse_role_and_affiliation, render
 from snapshot_content import Tree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +43,12 @@ class PeopleTests(unittest.TestCase):
 
     def test_source_text_cannot_inject_markup_or_attributes(self):
         person = next(load_people())
-        person.update(name='A <script>bad()</script> " & name', bio='<img src=x onerror=bad()>', topics=['A " topic'])
+        person.update(
+            name='A <script>bad()</script> " & name',
+            role='Professor <script>evil()</script> Department of CS',
+            bio='<img src=x onerror=bad()>',
+            topics=['A " topic'],
+        )
         with patch('render_people.load_people', return_value=iter([person])):
             output = render()
         self.assertIn('&lt;script&gt;', output)
@@ -95,6 +100,34 @@ class PeopleTests(unittest.TestCase):
         summaries = [n for n in nodes if n.tag == 'span' and n.attrs.get('class') == 'summary-meta']
         self.assertEqual(len(summaries), len(list(load_people())))
         self.assertTrue(all(s.text().startswith('Includes:') for s in summaries))
+
+    def test_titles_are_separated_from_departments_and_schools(self):
+        by_slug = {p['slug']: p for p in load_people()}
+        expected = {
+            'richard-boyce': ('Associate Professor', 'Department of Biomedical Informatics', 'School of Medicine'),
+            'peter-brusilovsky': ('Director, Intelligent Systems Program', 'Informatics and Networked Systems', 'School of Computing and Information'),
+            'kevin-ashley': ('Professor', '', 'School of Law'),
+            'michael-colaresi': ('William S. Dietrich II Professor', 'Department of Political Science', 'Dietrich School of Arts and Sciences'),
+            'yufei-huang': ('Professor · Leader, AI Research, UPMC Hillman Cancer Center', 'Department of Medicine', 'School of Medicine'),
+            'bruce-buchanan': ('Professor Emeritus', 'Department of Computer Science', ''),
+            'raquel-coelho': ('Assistant Professor', 'Informatics and Networked Systems', 'School of Computing and Information'),
+        }
+        for slug, want in expected.items():
+            with self.subTest(slug=slug):
+                self.assertEqual(parse_role_and_affiliation(by_slug[slug]), want)
+
+        markup = render()
+        nodes = list(Tree(markup).root.walk())
+        titles = [n for n in nodes if 'person-title' in n.attrs.get('class', '').split()]
+        affiliations = [n for n in nodes if 'person-affiliation' in n.attrs.get('class', '').split()]
+        self.assertGreater(len(titles), 100)
+        self.assertGreater(len(affiliations), 30)
+        for card in [n for n in nodes if n.tag == 'article' and 'Faculty' in n.attrs.get('data-categories', '').split('|')]:
+            card_titles = [n for n in card.walk() if 'person-title' in n.attrs.get('class', '').split()]
+            self.assertEqual(len(card_titles), 1, card.attrs.get('id'))
+            t_text = card_titles[0].text()
+            self.assertNotIn('Department of', t_text)
+            self.assertNotIn('School of', t_text)
 
 
 if __name__ == '__main__':

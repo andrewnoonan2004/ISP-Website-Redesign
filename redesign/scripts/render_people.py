@@ -2,9 +2,86 @@
 from pathlib import Path
 import html
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 e = html.escape
+
+
+def parse_role_and_affiliation(person):
+    """Split concatenated role/department/school strings into (title, dept_line, school_line)."""
+    role = (person.get('role') or '').strip()
+    schools = list(person.get('schools') or [])
+    departments = list(person.get('departments') or [])
+    categories = set(person.get('categories') or [])
+    is_faculty = 'Faculty' in categories
+    is_emeriti = 'Emeriti faculty' in categories
+
+    title = role
+    dept_line = ''
+
+    if is_faculty or is_emeriti:
+        m_mid = re.match(
+            r'^(.+?),\s*(Departments?\s+of\s+[A-Za-z &]+?)\s+(Leader,.*)$', role
+        )
+        if m_mid:
+            title = f'{m_mid.group(1).strip()} · {m_mid.group(3).strip()}'
+            dept_line = m_mid.group(2).strip()
+        else:
+            m_dept = re.match(r'^(.+?)(?:,\s*|\s+)(Departments?\s+of\s+.+)$', role)
+            m_swanson = re.match(
+                r'^(.+?)\s+Swanson School of Engineering,\s*(.+)$', role
+            )
+            m_shrs = re.match(r'^(.+?)\s+SHRS/(.+)$', role)
+            m_school = re.match(
+                r'^(.+?)(?:,\s*|\s+)((?:Dietrich\s+|Swanson\s+)?School\s+of\s+.+)$',
+                role,
+            )
+            if m_dept:
+                title, dept_line = m_dept.group(1).strip(), m_dept.group(2).strip()
+            elif m_swanson:
+                title, dept_line = (
+                    m_swanson.group(1).strip(),
+                    m_swanson.group(2).strip(),
+                )
+            elif m_shrs:
+                title, dept_line = m_shrs.group(1).strip(), m_shrs.group(2).strip()
+            elif m_school:
+                title = m_school.group(1).strip()
+                school_part = m_school.group(2).strip()
+                if not any(s.lower() == school_part.lower() for s in schools):
+                    dept_line = school_part
+            else:
+                for dept in departments:
+                    pat = re.compile(
+                        r'^(.+?)(?:,\s*|\s+)(' + re.escape(dept) + r')$', re.I
+                    )
+                    m_known = pat.match(role)
+                    if m_known:
+                        title, dept_line = (
+                            m_known.group(1).strip(),
+                            m_known.group(2).strip(),
+                        )
+                        break
+
+        if not dept_line and departments:
+            school_joined = ' '.join(schools).lower()
+            non_redundant = [
+                d
+                for d in departments
+                if f'school of {d.lower()}' not in school_joined
+            ]
+            if non_redundant:
+                dept_line = '; '.join(non_redundant)
+    elif 'Alumni' in categories and ',' in role:
+        first, rest = [part.strip() for part in role.split(',', 1)]
+        if first and rest and not first.startswith('('):
+            title, dept_line = first, rest
+
+    school_line = '; '.join(schools) or (
+        'School / department not listed' if is_faculty and not dept_line else ''
+    )
+    return title, dept_line, school_line
 
 
 def load_people():
@@ -104,10 +181,20 @@ def render():
             if is_faculty
             else ''
         )
-        school = '; '.join(person['schools']) or (
-            'School / department not listed' if is_faculty else ''
+        title, dept_line, school_line = parse_role_and_affiliation(person)
+        if title and title.startswith('('):
+            title_markup = f'<p class="person-role">{e(title)}</p>'
+        elif title:
+            title_markup = f'<p class="person-title">{e(title)}</p>'
+        else:
+            title_markup = ''
+        dept_html = f'<p class="person-dept">{e(dept_line)}</p>' if dept_line else ''
+        school_html = f'<p class="person-school">{e(school_line)}</p>' if school_line else ''
+        affiliation_markup = (
+            f'<div class="person-affiliation">{dept_html}{school_html}</div>'
+            if (dept_html or school_html)
+            else ''
         )
-        school_markup = f'<p class="person-school">{e(school)}</p>' if school else ''
         # Separate topic-search text (strictly excludes name & role so "Chair", "Haiyi", "Paine", "Lorraine" never leak into topic searches)
         topic_search_blob = ' '.join(
             person['topics']
@@ -139,8 +226,8 @@ def render():
         cards.append(
             f'''<article class="person-card" id="person-{e(slug)}" {data}>
 <div class="person-overview">{image}<div><p class="person-category">{e(' · '.join(person['categories']))}</p>
-<h3>{e(name)}</h3><p class="person-role">{e(person.get('role', ''))}</p></div></div>
-{school_markup}{topics_markup}
+<h3>{e(name)}</h3>{title_markup}</div></div>
+{affiliation_markup}{topics_markup}
 <details><summary><span>Profile and contacts<span class="directory-sr"> for {e(name)}</span><span class="summary-meta">Includes: {e(' · '.join(preview))}</span></span></summary>{''.join(details)}</details></article>'''
         )
 

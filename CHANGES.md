@@ -1,6 +1,38 @@
 # ISP Website Redesign — Change Log (`CHANGES.md`)
 
-This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-12-06`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, `docs/screenshots/after-2026-12-03/`, `docs/screenshots/after-2026-12-04/`, and `docs/screenshots/after-2026-12-06/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+This document records all content, navigation, layout, search, imagery, and Faculty Explorer changes implemented across the redesign (`2026-11-23` through `2026-12-07`), along with before-and-after visual screenshots (`docs/screenshots/before/`, `docs/screenshots/after-2026-11-23/`, `docs/screenshots/after-2026-11-24/`, `docs/screenshots/after-2026-11-25/`, `docs/screenshots/after-2026-12-03/`, `docs/screenshots/after-2026-12-04/`, `docs/screenshots/after-2026-12-06/`, and `docs/screenshots/after-2026-12-07/`), modified/created files, verification results, and open `TODO: confirm` items awaiting program verification.
+
+---
+
+## 2026-12-07 Update — Separated Academic Titles, Departments, and Schools on Faculty Explorer Cards
+
+> **Goal (`main` branch, GitHub Pages deployment):** Make academic and professional titles (e.g., `Professor`, `Associate Professor`, `Assistant Professor`, `William S. Dietrich II Professor`, `Director, Intelligent Systems Program`) visually distinct from department and school affiliations across Faculty Explorer cards (`people.html`) without modifying raw source JSON data.
+
+### 1. Structured Role & Affiliation Parsing and Visual Hierarchy (`redesign/scripts/render_people.py`, `redesign/assets/people.css`)
+- **Added [`parse_role_and_affiliation()`](redesign/scripts/render_people.py) in `redesign/scripts/render_people.py`:** Separates concatenated role/department/school strings into `(title, dept_line, school_line)` across Faculty, Emeriti faculty, and Alumni profiles while preserving `redesign/src/people.json` and `redesign/src/people-facets.json` verbatim:
+  - Extracts rank/leadership titles cleanly for faculty (`Associate Professor`, `Director, Intelligent Systems Program`, `William S. Dietrich II Professor`, `Professor · Leader, AI Research, UPMC Hillman Cancer Center`, `Professor Emeritus`).
+  - Populates missing department lines from `people-facets.json` (e.g., `Informatics and Networked Systems` for Peter Brusilovsky and Raquel Coelho; `Computer Science` for Lorraine Xiang Li and Ryan Shi; `Linguistics` for Janet Liu) while avoiding duplicate `School of Law` / `Law` or `Swanson School of Engineering` repetition.
+  - Separates comma-delimited Alumni titles from organization/degree lines (`General Manager of Predictive Modeling` / `Delta Airlines (PhD '09)`), while rendering degree-only Alumni entries (`(PhD '98)`) with `.person-role`.
+- **Card Visual Hierarchy (`redesign/assets/people.css`):**
+  - Renders `.person-title` in bold Pitt Royal (`14px`, `--pitt-royal`) anchored by a Pitt Gold (`3px solid var(--pitt-gold)`) left accent bar directly beneath `<h3>` inside `.person-overview` (meeting WCAG 2.1 AA contrast on both white and `:target` `--pitt-new-sky` card states).
+  - Groups `.person-dept` (`12.5px`, semibold `--pitt-medium-blue`) and `.person-school` (`12px` regular `--pitt-medium-blue`, or `12.5px` semibold when `:only-child`) inside `.person-affiliation` beneath a `1px solid var(--pitt-gray)` hairline divider separating identity/title from institutional affiliation and topic tags.
+
+### 2. Modified Files & Tests
+- [`redesign/scripts/render_people.py`](redesign/scripts/render_people.py) — Added `parse_role_and_affiliation()` and updated `render()` to output `.person-title` / `.person-role` and `.person-affiliation` (`.person-dept` + `.person-school`).
+- [`redesign/assets/people.css`](redesign/assets/people.css) — Styled separated title, department, and school typography using Pitt brand design tokens (`var(--pitt-*)`) only.
+- [`redesign/scripts/test_people.py`](redesign/scripts/test_people.py) — Added `test_titles_are_separated_from_departments_and_schools` covering 7 representative faculty/emeriti profiles, DOM structure assertions across all 30 faculty cards, and HTML escaping of `role`.
+- [`redesign/people.html`](redesign/people.html) — Rebuilt via `python3 redesign/scripts/build.py` (`80` pages checked cleanly by `check.py`, `27` Python unit tests OK).
+
+### 3. Verification Screenshots (`docs/screenshots/after-2026-12-07/`)
+
+| Viewport / Scenario | State Verified | Screenshot |
+| --- | --- | --- |
+| Desktop `1440×900` | Default `Faculty (30)` view showing prominent Pitt Royal + Pitt Gold `.person-title` bar separated by hairline divider from `.person-dept` and `.person-school` | [01-people-cards-desktop-1440.png](docs/screenshots/after-2026-12-07/01-people-cards-desktop-1440.png) |
+| Desktop `1440×900` (Grid Closeup) | Scrolled close-up (`scrollY=260`) of Rows 1–2 verifying consistent alignment across single-school (`Kevin Ashley`), department+school (`Richard Boyce`, `Peter Brusilovsky`), and endowed chair (`Michael Colaresi`) cards | [02-people-cards-grid-closeup-1440.png](docs/screenshots/after-2026-12-07/02-people-cards-grid-closeup-1440.png) |
+| Desktop `1440×900` | `Emeriti faculty (6)` scope verifying separated emeritus rank titles and department lines | [03-people-cards-emeriti-1440.png](docs/screenshots/after-2026-12-07/03-people-cards-emeriti-1440.png) |
+| Desktop `1440×900` | `All people (190)` scope verifying separated Alumni job title vs. affiliation/degree and Student role prominence | [04-people-cards-all-people-1440.png](docs/screenshots/after-2026-12-07/04-people-cards-all-people-1440.png) |
+| Mobile `375×812` | Mobile card stacking showing prominent title, hairline divider, department/school hierarchy, and zero horizontal overflow (`scrollW=375`) | [05-people-cards-mobile-375.png](docs/screenshots/after-2026-12-07/05-people-cards-mobile-375.png) |
+| Small Mobile `320×568` | Minimum viewport (`scrollW=320`, zero horizontal overflow) verifying clean wrapping on separated title and affiliation lines | [06-people-cards-mobile-320.png](docs/screenshots/after-2026-12-07/06-people-cards-mobile-320.png) |
 
 ---
 
