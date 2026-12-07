@@ -1,7 +1,6 @@
 const directory = document.querySelector('.people-directory');
 if (directory) {
-  const nameInput = directory.querySelector('#people-name');
-  const topicSearchInput = directory.querySelector('#people-topic-search');
+  const searchInput = directory.querySelector('#people-search');
   const category = directory.querySelector('#people-category');
   const topic = directory.querySelector('#people-topic');
   const school = directory.querySelector('#people-school');
@@ -175,6 +174,39 @@ if (directory) {
     });
   }
 
+  function matchesUnifiedQuery(card, rawQuery) {
+    const normQuery = normalizeText(rawQuery);
+    if (!normQuery) return true;
+    const { normName } = cardNameMap.get(card);
+
+    // Rule 1: Exact known TOPIC_SYNONYMS key (e.g. "AI", "NLP", "ML", "CV", "HCI", "biomedicine").
+    // Check word-boundary name match so "AI" matches "Hua Ai" without false-matching "Lorraine".
+    if (Object.prototype.hasOwnProperty.call(TOPIC_SYNONYMS, normQuery)) {
+      return (
+        matchesTopicQuery(card, normQuery) ||
+        matchesVariantInBlob(normName, normQuery)
+      );
+    }
+
+    // Rule 2: Full-query match on name OR full-query match on topic blob.
+    if (matchesNameQuery(card, normQuery) || matchesTopicQuery(card, normQuery)) {
+      return true;
+    }
+
+    // Rule 3: Multi-token AND across name OR topic (e.g. "Haus ML", "Brus HCI").
+    const tokens = normQuery.split(' ').filter(Boolean);
+    if (tokens.length <= 1) return false;
+    return tokens.every((token) => {
+      const isShortSynonym =
+        token.length <= 3 &&
+        Object.prototype.hasOwnProperty.call(TOPIC_SYNONYMS, token);
+      const nameMatch = isShortSynonym
+        ? matchesVariantInBlob(normName, token)
+        : matchesNameQuery(card, token);
+      return nameMatch || matchesTopicQuery(card, token);
+    });
+  }
+
   let editingSearch = false;
   let lastAllMatches = cards.length;
   let lastVisibleCount = cards.length;
@@ -192,8 +224,7 @@ if (directory) {
 
   function readUrl() {
     const params = new URLSearchParams(location.search);
-    if (nameInput) nameInput.value = '';
-    if (topicSearchInput) topicSearchInput.value = '';
+    if (searchInput) searchInput.value = '';
     topic.value = school.value = '';
     category.value = 'Faculty';
     sort.value = 'last';
@@ -216,8 +247,8 @@ if (directory) {
       );
       if (matchOpt) {
         topic.value = matchOpt.value;
-      } else if (topicSearchInput && val) {
-        topicSearchInput.value = val;
+      } else if (searchInput && val) {
+        searchInput.value = val;
       } else {
         invalid.push('Research topic category');
       }
@@ -241,25 +272,21 @@ if (directory) {
       }
     }
 
-    if (nameInput && params.has('name')) {
-      nameInput.value = params.get('name');
-    }
-    if (topicSearchInput && (params.has('topic_q') || params.has('area'))) {
-      topicSearchInput.value = params.get('topic_q') || params.get('area') || '';
-    }
-    // Backwards-compatible ?q= support (e.g. people.html?q=AI or people.html?q=Litman)
-    if (params.has('q') && !params.has('name') && !params.has('topic_q')) {
-      const qVal = params.get('q') || '';
-      const normQ = normalizeText(qVal);
-      const anyNameMatch =
-        normQ && cards.some((card) => matchesNameQuery(card, qVal));
-      const isTopicKeyword =
-        Object.prototype.hasOwnProperty.call(TOPIC_SYNONYMS, normQ) ||
-        !anyNameMatch;
-      if (isTopicKeyword && topicSearchInput) {
-        topicSearchInput.value = qVal;
-      } else if (nameInput) {
-        nameInput.value = qVal;
+    if (searchInput) {
+      if (params.has('q')) {
+        searchInput.value = params.get('q') || '';
+      } else if (
+        params.has('name') ||
+        params.has('topic_q') ||
+        params.has('area')
+      ) {
+        searchInput.value = [
+          params.get('name'),
+          params.get('topic_q') || params.get('area'),
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .trim();
       }
     }
 
@@ -272,7 +299,7 @@ if (directory) {
 
   function filterPeople(historyMode = null) {
     // Curated topic dropdown/chips and school dropdown cover faculty profiles only,
-    // while #people-topic-search works across ALL directory scopes (including Graduate students & Alumni).
+    // while #people-search works across ALL directory scopes (including Graduate students & Alumni).
     const facultyScope = !category.value || category.value === 'Faculty';
     if (!facultyScope) {
       topic.value = '';
@@ -280,16 +307,15 @@ if (directory) {
     }
     topic.disabled = !facultyScope;
     school.disabled = !facultyScope;
-    if (topicSearchInput) {
-      topicSearchInput.disabled = false;
+    if (searchInput) {
+      searchInput.disabled = false;
     }
 
     directory.querySelector('#people-filter-help').textContent = facultyScope
-      ? 'Partial-name and topic/research-area search work across all directory scopes. Curated topic chips and school filters highlight faculty appointments.'
-      : 'Partial-name and topic/research-area search remain active for this directory scope. Curated faculty topic chips and school dropdown are cleared for non-faculty views.';
+      ? 'Unified name and topic/research-area search works across all directory scopes. Curated topic chips and school filters highlight faculty appointments.'
+      : 'Unified name and topic/research-area search remains active for this directory scope. Curated faculty topic chips and school dropdown are cleared for non-faculty views.';
 
-    const rawName = nameInput ? nameInput.value.trim() : '';
-    const rawTopicQ = topicSearchInput ? topicSearchInput.value.trim() : '';
+    const rawQuery = searchInput ? searchInput.value.trim() : '';
 
     let visible = 0;
     let allMatches = 0;
@@ -299,9 +325,7 @@ if (directory) {
       const topics = card.dataset.topics.split('|').filter(Boolean);
       const schools = card.dataset.schools.split('|').filter(Boolean);
 
-      const nameOk = matchesNameQuery(card, rawName);
-      const topicQueryOk = matchesTopicQuery(card, rawTopicQ);
-      const queryMatch = nameOk && topicQueryOk;
+      const queryMatch = matchesUnifiedQuery(card, rawQuery);
       if (queryMatch) allMatches++;
 
       const categoryOk = !category.value || categories.includes(category.value);
@@ -334,9 +358,8 @@ if (directory) {
     const active = [
       category.value || 'All people',
       topic.value ? `Topic: ${topic.value}` : '',
-      rawTopicQ ? `Research area: “${rawTopicQ}”` : '',
+      rawQuery ? `Search: “${rawQuery}”` : '',
       school.value === 'unlisted' ? 'School not listed' : school.value,
-      rawName ? `Name: “${rawName}”` : '',
       sort.selectedOptions[0].textContent,
     ].filter(Boolean);
 
@@ -362,7 +385,7 @@ if (directory) {
     directory.querySelector('#people-empty').hidden = visible !== 0;
     const emptyMsg = directory.querySelector('#people-empty-message');
     const searchAllBtn = directory.querySelector('#people-search-all');
-    const hasSearchQuery = Boolean(rawName || rawTopicQ);
+    const hasSearchQuery = Boolean(rawQuery);
 
     if (visible === 0 && hasSearchQuery && allMatches > 0) {
       const strong = document.createElement('strong');
@@ -407,8 +430,7 @@ if (directory) {
       }
       // Keep the empty category explicit so All people survives reloading.
       url.searchParams.set('category', category.value);
-      if (rawName) url.searchParams.set('name', rawName);
-      if (rawTopicQ) url.searchParams.set('topic_q', rawTopicQ);
+      if (rawQuery) url.searchParams.set('q', rawQuery);
       if (topic.value) url.searchParams.set('topic', topic.value);
       if (school.value) url.searchParams.set('school', school.value);
       if (sort.value && sort.value !== 'last') {
@@ -434,8 +456,7 @@ if (directory) {
         category.value = '';
       }
       topic.value = school.value = '';
-      if (nameInput) nameInput.value = '';
-      if (topicSearchInput) topicSearchInput.value = '';
+      if (searchInput) searchInput.value = '';
       filterPeople();
     }
     const details = target.querySelector('details');
@@ -453,14 +474,13 @@ if (directory) {
     filterPeople('pushState');
   }
 
-  for (const input of [nameInput, topicSearchInput]) {
-    if (!input) continue;
-    input.addEventListener('input', () => {
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
       feedback.hidden = true;
       filterPeople(editingSearch ? 'replaceState' : 'pushState');
       editingSearch = true;
     });
-    input.addEventListener('blur', () => {
+    searchInput.addEventListener('blur', () => {
       editingSearch = false;
     });
   }
@@ -475,8 +495,7 @@ if (directory) {
       // If user clicks a scope tab while stuck in a 0-match empty state across the whole directory,
       // clear dead search filters so the selected scope immediately displays profiles.
       if (lastVisibleCount === 0 && lastAllMatches === 0) {
-        if (nameInput) nameInput.value = '';
-        if (topicSearchInput) topicSearchInput.value = '';
+        if (searchInput) searchInput.value = '';
         topic.value = '';
         school.value = '';
       }
@@ -499,8 +518,8 @@ if (directory) {
       }
       topic.value =
         topic.value === targetTopic && targetTopic !== '' ? '' : targetTopic;
-      if (topicSearchInput && targetTopic === '') {
-        topicSearchInput.value = '';
+      if (searchInput && targetTopic === '') {
+        searchInput.value = '';
       }
       changeFilters();
       chip.focus();
@@ -525,14 +544,13 @@ if (directory) {
   });
 
   function showEveryone() {
-    if (nameInput) nameInput.value = '';
-    if (topicSearchInput) topicSearchInput.value = '';
+    if (searchInput) searchInput.value = '';
     category.value = '';
     topic.value = '';
     school.value = '';
     sort.value = 'last';
     changeFilters();
-    if (nameInput) nameInput.focus();
+    if (searchInput) searchInput.focus();
   }
 
   directory.querySelector('#people-reset').addEventListener('click', showEveryone);
@@ -543,8 +561,7 @@ if (directory) {
   directory.querySelectorAll('[data-switch-category]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (lastVisibleCount === 0 && lastAllMatches === 0) {
-        if (nameInput) nameInput.value = '';
-        if (topicSearchInput) topicSearchInput.value = '';
+        if (searchInput) searchInput.value = '';
       }
       category.value = btn.dataset.switchCategory;
       topic.value = school.value = '';
@@ -553,24 +570,23 @@ if (directory) {
         (t) => t.dataset.category === category.value
       );
       if (matchingScopeTab) matchingScopeTab.focus();
-      else if (nameInput) nameInput.focus();
+      else if (searchInput) searchInput.focus();
     });
   });
 
   directory.querySelector('#people-search-all').addEventListener('click', () => {
     category.value = topic.value = school.value = '';
     changeFilters();
-    if (nameInput) nameInput.focus();
+    if (searchInput) searchInput.focus();
   });
 
   directory
     .querySelector('#people-clear-search')
     .addEventListener('click', () => {
-      if (nameInput) nameInput.value = '';
-      if (topicSearchInput) topicSearchInput.value = '';
+      if (searchInput) searchInput.value = '';
       topic.value = '';
       changeFilters();
-      if (nameInput) nameInput.focus();
+      if (searchInput) searchInput.focus();
     });
 
   window.addEventListener('popstate', () => {

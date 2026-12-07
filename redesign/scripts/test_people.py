@@ -81,8 +81,9 @@ class PeopleTests(unittest.TestCase):
         markup = render()
         nodes = list(Tree(markup).root.walk())
         self.assertTrue(any(n.attrs.get('id') == 'people-hidden-banner' for n in nodes))
-        self.assertTrue(any(n.attrs.get('id') == 'people-name' for n in nodes))
-        self.assertTrue(any(n.attrs.get('id') == 'people-topic-search' for n in nodes))
+        self.assertTrue(any(n.attrs.get('id') == 'people-search' for n in nodes))
+        search_inputs = [n for n in nodes if n.tag == 'input' and n.attrs.get('type') == 'search']
+        self.assertEqual(len(search_inputs), 1)
         scope_tabs = [n for n in nodes if n.tag == 'button' and n.attrs.get('class') == 'scope-tab']
         self.assertEqual(len(scope_tabs), 6)
         topic_chips = [n for n in nodes if n.tag == 'button' and n.attrs.get('class') == 'topic-chip']

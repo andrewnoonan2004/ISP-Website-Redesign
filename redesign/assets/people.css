@@ -14,7 +14,7 @@
 .directory-hidden-inline button{font:inherit;font-size:12px;font-weight:700;padding:2px 8px;cursor:pointer;border:1px solid var(--pitt-royal);background:var(--pitt-royal);color:var(--pitt-white);min-height:24px;white-space:nowrap}
 .directory-hidden-inline button:hover{background:var(--pitt-medium-blue)}
 .explorer-panel{background:var(--pitt-new-sky);border-top:3px solid var(--pitt-royal);padding:10px 12px;margin-bottom:12px}
-.directory-controls{display:grid;grid-template-columns:1.35fr 1.35fr 1.05fr 0.8fr auto;gap:8px;align-items:end}
+.directory-controls{display:grid;grid-template-columns:2.2fr 1.15fr 0.85fr auto;gap:8px;align-items:end}
 .directory-controls>div{min-width:0}
 .directory-controls label{display:block;font-size:12px;font-weight:700;color:var(--pitt-medium-blue);margin-bottom:3px}
 .directory-controls input,.directory-controls select,.directory-controls button{font:inherit;font-size:13px;color:var(--pitt-medium-blue);background:var(--pitt-white);border:1px solid var(--pitt-royal);border-radius:0;padding:6px 9px;width:100%;min-height:36px}
@@ -60,6 +60,6 @@
 .directory-controls select:disabled{background:var(--pitt-new-sky);cursor:not-allowed}
 #people-empty button{font:inherit;font-size:14px;min-height:44px;margin:4px 8px 4px 0;padding:10px 14px;cursor:pointer;border:1px solid var(--pitt-royal);background:var(--pitt-royal);color:var(--pitt-white)}
 @media(max-width:1100px){.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-status{justify-content:flex-start}}
-@media(max-width:1020px){.directory-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.directory-controls button{grid-column:1/-1}}
+@media(max-width:1020px){.directory-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.directory-search,.directory-controls button{grid-column:1/-1}}
 @media(max-width:760px){.scope-bar{align-items:stretch}.directory-status{justify-content:flex-start}}
 @media(max-width:560px){.people-grid,.directory-controls{grid-template-columns:1fr}.explorer-panel{padding:12px}.person-card{padding:14px}.scope-tab{flex:1 1 calc(50% - 5px);text-align:center;padding:5px 8px;font-size:12px}.topic-chips{flex-basis:100%}}

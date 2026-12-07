@@ -176,8 +176,7 @@ def render():
 <p id="people-feedback" hidden></p>
 <div class="explorer-panel">
 <form class="directory-controls" role="search" aria-label="Faculty Explorer search and filters">
-<div class="directory-search"><label for="people-name">Partial name search</label><input type="search" id="people-name" name="name" placeholder="Try Brus, Lit, Kov, Yu Ru, or HJ Park" autocomplete="off"></div>
-<div class="directory-topic-search"><label for="people-topic-search">Topic or research area search</label><input type="search" id="people-topic-search" name="topic_q" placeholder="Try AI, NLP, ML, CV, HCI, or biomedicine" autocomplete="off"></div>
+<div class="directory-search"><label for="people-search">Search by name or research area</label><input type="search" id="people-search" name="q" placeholder="Try Brus, Lit, Kov, AI, NLP, ML, CV, HCI, or biomedicine" autocomplete="off"></div>
 <div class="directory-backing-selects" hidden><label for="people-category">Directory scope</label><select id="people-category" name="category">{cat_options}</select><label for="people-topic">Research topic category</label><select id="people-topic" name="topic" aria-describedby="people-filter-help">{options(topics, 'All topics')}</select></div>
 <div><label for="people-school">Pitt school</label><select id="people-school" name="school" aria-describedby="people-filter-help">{options(schools, 'All schools')}<option value="unlisted">School not listed</option></select></div>
 <div><label for="people-sort">Sort by name</label><select id="people-sort" name="sort"><option value="last">Last name A–Z</option><option value="first">First name A–Z</option></select></div>
@@ -187,7 +186,7 @@ def render():
 <div class="topic-chips" role="group" aria-label="Research topic filter chips">{topic_chips_html}</div>
 </div>
 </div>
-<p id="people-filter-help" class="directory-sr">Partial-name and topic/research-area search work across all directory scopes. Curated topic chips and school filters highlight faculty appointments.</p>
+<p id="people-filter-help" class="directory-sr">Unified name and topic/research-area search works across all directory scopes. Curated topic chips and school filters highlight faculty appointments.</p>
 <noscript><p>All profiles are listed below. Use your browser’s Find command to search for a name or research topic; profile details and links work without JavaScript.</p></noscript>
 <div id="people-empty" hidden><p id="people-empty-message"><strong>No people match these filters.</strong> Check the spelling or remove a filter. Missing topic or school information does not mean a person has no expertise or affiliation.</p><button type="button" id="people-search-all" hidden>Show matching people across all directories</button><button type="button" id="people-clear-search">Clear search filters</button> <button type="button" id="people-empty-reset">Reset / Show all people</button></div>
 <div class="people-grid" id="people-results">{''.join(cards)}</div>
