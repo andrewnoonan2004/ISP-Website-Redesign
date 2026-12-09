@@ -9,7 +9,11 @@ if (directory) {
   const grid = directory.querySelector('.people-grid');
   const cards = [...grid.querySelectorAll('.person-card')];
   const scopeTabs = [...directory.querySelectorAll('.scope-tab[data-category]')];
-  const topicChips = [...directory.querySelectorAll('.topic-chip[data-topic-chip]')];
+  const topicChipBar = directory.querySelector('#topic-chip-bar');
+  const topicChipLabel = topicChipBar.querySelector('.topic-chip-inline-label');
+  const topicChipList = topicChipBar.querySelector('.topic-chips');
+  const topicChips = [...topicChipList.querySelectorAll('.topic-chip[data-topic-chip]')];
+  const topicSearchHint = topicChipBar.querySelector('.topic-search-hint');
   const feedback = directory.querySelector('#people-feedback');
 
   // Normalize diacritics, hyphens, dots, and parentheses into clean space-separated tokens
@@ -307,13 +311,16 @@ if (directory) {
     }
     topic.disabled = !facultyScope;
     school.disabled = !facultyScope;
+    topicChipLabel.hidden = topicChipList.hidden = !facultyScope;
+    topicChipLabel.textContent = category.value ? 'Research areas:' : 'Faculty research areas:';
+    topicSearchHint.hidden = facultyScope;
     if (searchInput) {
       searchInput.disabled = false;
     }
 
     directory.querySelector('#people-filter-help').textContent = facultyScope
       ? 'Unified name and topic/research-area search works across all directory scopes. Curated topic chips and school filters highlight faculty appointments.'
-      : 'Unified name and topic/research-area search remains active for this directory scope. Curated faculty topic chips and school dropdown are cleared for non-faculty views.';
+      : 'The search box matches names and documented research interests in this people type.';
 
     const rawQuery = searchInput ? searchInput.value.trim() : '';
 
@@ -516,9 +523,6 @@ if (directory) {
   topicChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const targetTopic = chip.dataset.topicChip;
-      if (targetTopic && category.value && category.value !== 'Faculty') {
-        category.value = 'Faculty';
-      }
       topic.value =
         topic.value === targetTopic && targetTopic !== '' ? '' : targetTopic;
       if (searchInput && targetTopic === '') {

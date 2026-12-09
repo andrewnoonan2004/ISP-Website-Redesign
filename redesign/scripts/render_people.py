@@ -271,6 +271,7 @@ def render():
 <div class="topic-chip-section" id="topic-chip-bar">
 <span class="topic-chip-inline-label">Research areas:</span>
 <div class="topic-chips" role="group" aria-label="Research topic filter chips">{topic_chips_html}</div>
+<p class="topic-search-hint" hidden>Use the search box to find documented research interests for this people type.</p>
 </div>
 </div>
 <p id="people-filter-help" class="directory-sr">Unified name and topic/research-area search works across all directory scopes. Curated topic chips and school filters highlight faculty appointments.</p>
