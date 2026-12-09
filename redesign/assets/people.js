@@ -485,26 +485,29 @@ if (directory) {
     });
   }
 
-  for (const control of [category, topic, school, sort]) {
+  for (const control of [topic, school, sort]) {
     control.addEventListener('change', changeFilters);
   }
 
-  // Directory scope tab buttons
+  function changeScope(value) {
+    // Clear filters when they match nobody across the entire directory.
+    if (lastVisibleCount === 0 && lastAllMatches === 0) {
+      if (searchInput) searchInput.value = '';
+      topic.value = '';
+      school.value = '';
+    }
+    category.value = value;
+    if (category.value && category.value !== 'Faculty') {
+      topic.value = '';
+      school.value = '';
+    }
+    changeFilters();
+  }
+
+  category.addEventListener('change', () => changeScope(category.value));
   scopeTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
-      // If user clicks a scope tab while stuck in a 0-match empty state across the whole directory,
-      // clear dead search filters so the selected scope immediately displays profiles.
-      if (lastVisibleCount === 0 && lastAllMatches === 0) {
-        if (searchInput) searchInput.value = '';
-        topic.value = '';
-        school.value = '';
-      }
-      category.value = btn.dataset.category;
-      if (category.value && category.value !== 'Faculty') {
-        topic.value = '';
-        school.value = '';
-      }
-      changeFilters();
+      changeScope(btn.dataset.category);
       btn.focus();
     });
   });
@@ -569,7 +572,8 @@ if (directory) {
       const matchingScopeTab = scopeTabs.find(
         (t) => t.dataset.category === category.value
       );
-      if (matchingScopeTab) matchingScopeTab.focus();
+      if (category.getClientRects().length) category.focus();
+      else if (matchingScopeTab) matchingScopeTab.focus();
       else if (searchInput) searchInput.focus();
     });
   });
